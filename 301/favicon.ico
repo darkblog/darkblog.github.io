@@ -1,0 +1,27 @@
+---
+permalink: /favicon.ico
+---
+
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="utf-8">
+  <title>در حال انتقال…</title>
+
+  <meta http-equiv="refresh" content="0; url=https://blunder.ir/blog/logo.svg">
+
+  <link rel="canonical" href="https://blunder.ir/blog/logo.svg">
+
+  <meta name="robots" content="noindex, follow">
+
+  <link rel="alternate" hreflang="fa" href="https://blunder.ir/blog/logo.svg">
+
+  <script>
+    window.location.replace("https://blunder.ir/blog/logo.svg");
+  </script>
+</head>
+<body>
+  <p>این صفحه منتقل شده است. اگر به‌طور خودکار هدایت نشدید،
+     <a href="https://blunder.ir/blog/logo.svg">اینجا کلیک کنید</a>.</p>
+</body>
+</html>
