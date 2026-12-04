@@ -1,6 +1,6 @@
 ---
 title: "کریم سنجابی: از ایل سنجابی تا وزارت خارجه ایران"
-tags: مشاهیر
+tags: زندگینامه
 image: /blog/karim-sanjabi.jpg
 ---
 
