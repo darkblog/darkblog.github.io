@@ -7,16 +7,24 @@ layout: null
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-{%- if page.image -%}
-  {%- assign post_image = page.image | absolute_url -%}
-<link rel="preload" href="{{ post_image }}" as="image" fetchpriority="high">
+{%- assign post_image = '' -%}
+{%- if page.image and page.image != '' -%}
+  {%- assign post_image = page.image -%}
+  {%- unless post_image contains '://' -%}
+    {%- assign post_image = 'https://blunder.ir' | append: post_image -%}
+  {%- endunless -%}
+<link rel="preload" href="{{ post_image | escape }}" as="image" fetchpriority="high">
 {%- endif -%}
-{%- assign published_iso = page.date | date_to_xmlschema -%}
-{%- assign modified_iso = page.last_modified_at | default: page.date | date_to_xmlschema -%}
-{%- assign desc = page.excerpt | strip_html | strip_newlines | strip | truncatewords: 25 -%}
+{%- assign pub_date = page.date | default: site.time -%}
+{%- assign mod_date = page.last_modified_at | default: pub_date -%}
+{%- assign published_iso = pub_date | date_to_xmlschema -%}
+{%- assign modified_iso = mod_date | date_to_xmlschema -%}
+{%- assign raw_desc = page.description | default: page.excerpt | default: site.description -%}
+{%- assign desc = raw_desc | strip_html | strip_newlines | strip | truncatewords: 25 -%}
+{%- assign canonical_url = page.url | prepend: 'https://blunder.ir' -%}
 <title>{{ page.title | escape }}</title>
 <meta name="description" content="{{ desc | escape_once }}">
-<link rel="canonical" href="{{ page.url | absolute_url }}">
+<link rel="canonical" href="{{ canonical_url | escape }}">
 <link rel="icon" type="image/svg+xml" href="https://blunder.ir/blog/icon.svg">
 <link rel="preload" href="https://blunder.ir/blog/yekan.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
 <meta name="theme-color" content="#000000">
@@ -26,23 +34,33 @@ layout: null
   "@type": "BlogPosting",
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": {{ page.url | absolute_url | jsonify }}
+    "@id": {{ canonical_url | jsonify }}
   },
   "headline": {{ page.title | jsonify }},
   "description": {{ desc | jsonify }},
   "datePublished": {{ published_iso | jsonify }},
-  "dateModified": {{ modified_iso | jsonify }},
+  "dateModified": {{ modified_iso | jsonify }}{%- if post_image != '' -%},
+  "image": {{ post_image | jsonify }}{%- endif -%},
   "author": {
     "@type": "Person",
     "name": "احسان چهری",
     "url": "https://www.facebook.com/ehsanchehri/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "بلاندر",
+    "url": "https://blunder.ir/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://blunder.ir/blog/icon.svg"
+    }
   }
 }
 </script>
 <style>
 *,*::before,*::after { -webkit-box-sizing: border-box; -moz-box-sizing: border-box; box-sizing: border-box; margin: 0; padding: 0; }
 [hidden] { display: none !important; }
-:root { --max-w: 767px; --header-h: 5rem; --fs-base: 1.125rem; --pad-x: clamp(1rem, 3vw, 1.5rem); --pad-x-lg: clamp(1rem, 3vw, 2rem); --bg-page: #ffffff; --bg-shell: #ffffff; --bg-card: transparent; --bg-elev: #f7f7f7; --border: #e4e4e7; --border-h: #d4d4d8; --text: #18181b; --text-body: #3f3f46; --text-muted: #71717a; --text-dim: #a1a1aa; --accent: #0d9488; --accent-bg: rgba(13, 148, 136, 0.10); --accent-ring: rgba(13, 148, 136, 0.25); --header-bg: #000000; --header-border: #2a2a2a; --header-text: #ffffff; --header-accent: #2dd4bf; --r-sm: 0.5rem; --r-md: 0.75rem; --r-lg: 1rem; --dur: 0.25s; --dur-fast: 0.15s; --safe-r: env(safe-area-inset-right, 0px); --safe-l: env(safe-area-inset-left, 0px); --safe-b: env(safe-area-inset-bottom, 0px); color-scheme: light; }
+:root { --max-w: 767px; --header-h: 5rem; --fs-base: 1.125rem; --pad-x: clamp(1rem, 3vw, 1.5rem); --pad-x-lg: clamp(1rem, 3vw, 2rem); --bg-page: #ffffff; --bg-shell: #ffffff; --bg-elev: #f7f7f7; --border: #e4e4e7; --border-h: #d4d4d8; --text: #18181b; --text-body: #3f3f46; --text-muted: #71717a; --accent: #0d9488; --accent-bg: rgba(13, 148, 136, 0.10); --accent-ring: rgba(13, 148, 136, 0.25); --header-bg: #000000; --header-border: #2a2a2a; --header-text: #ffffff; --header-accent: #2dd4bf; --r-sm: 0.5rem; --r-md: 0.75rem; --r-lg: 1rem; --dur: 0.25s; --dur-fast: 0.15s; --safe-r: env(safe-area-inset-right, 0px); --safe-l: env(safe-area-inset-left, 0px); --safe-b: env(safe-area-inset-bottom, 0px); color-scheme: light; }
 @font-face { font-family: 'Yekan'; font-style: normal; font-display: swap; font-weight: 100 900; src: url('https://blunder.ir/blog/yekan.woff2') format('woff2'); }
 html { scroll-padding-top: calc(var(--header-h) + 1rem); -webkit-text-size-adjust: 100%; -moz-text-size-adjust: 100%; -ms-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { font-family: 'Yekan', 'Yekan Bakh', 'Vazir', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', Tahoma, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; font-weight: 400; font-size: var(--fs-base); background-color: var(--bg-page); color: var(--text); line-height: 1.6; min-height: 100vh; min-height: 100dvh; display: flex; -webkit-box-orient: vertical; -webkit-box-direction: normal; -webkit-flex-direction: column; -ms-flex-direction: column; flex-direction: column; -webkit-box-align: center; -webkit-align-items: center; -ms-flex-align: center; align-items: center; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-synthesis: none; overflow-wrap: break-word; word-wrap: break-word; }
@@ -162,7 +180,7 @@ html.nav-open, html.nav-open body { overflow: hidden; }
 <body>
 <a class="skip-link" href="#main">پرش به محتوا</a>
 <div class="page-wrapper">
-  <input type="checkbox" id="menu-toggle" class="sr-only" aria-label="باز و بسته کردن منو" aria-expanded="false" aria-controls="mobileNav">
+  <input type="checkbox" id="menu-toggle" class="sr-only" aria-label="باز و بسته کردن منو">
   <header class="site-header">
     <div class="header-inner" id="headerDefault">
       <div class="header-actions">
@@ -211,64 +229,64 @@ html.nav-open, html.nav-open body { overflow: hidden; }
   </nav>
   <main id="main" class="main-content" tabindex="-1">
     <article>
-      {%- assign gy = page.date | date: "%Y" | plus: 0 -%}
-      {%- assign gm = page.date | date: "%m" | plus: 0 -%}
-      {%- assign gd = page.date | date: "%d" | plus: 0 -%}
-      {%- assign gy1600 = gy | minus: 1600 -%}
-      {%- assign gm0 = gm | minus: 1 -%}
-      {%- assign gd0 = gd | minus: 1 -%}
-      {%- case gm0 -%}
-        {%- when 0 -%}{%- assign g_days_before = 0 -%}
-        {%- when 1 -%}{%- assign g_days_before = 31 -%}
-        {%- when 2 -%}{%- assign g_days_before = 59 -%}
-        {%- when 3 -%}{%- assign g_days_before = 90 -%}
-        {%- when 4 -%}{%- assign g_days_before = 120 -%}
-        {%- when 5 -%}{%- assign g_days_before = 151 -%}
-        {%- when 6 -%}{%- assign g_days_before = 181 -%}
-        {%- when 7 -%}{%- assign g_days_before = 212 -%}
-        {%- when 8 -%}{%- assign g_days_before = 243 -%}
-        {%- when 9 -%}{%- assign g_days_before = 273 -%}
-        {%- when 10 -%}{%- assign g_days_before = 304 -%}
-        {%- when 11 -%}{%- assign g_days_before = 334 -%}
+      {%- assign gy = pub_date | date: "%Y" | plus: 0 -%}
+      {%- assign gm = pub_date | date: "%m" | plus: 0 -%}
+      {%- assign gd = pub_date | date: "%d" | plus: 0 -%}
+      {%- case gm -%}
+        {%- when 1 -%}{%- assign g_days_before = 0 -%}
+        {%- when 2 -%}{%- assign g_days_before = 31 -%}
+        {%- when 3 -%}{%- assign g_days_before = 59 -%}
+        {%- when 4 -%}{%- assign g_days_before = 90 -%}
+        {%- when 5 -%}{%- assign g_days_before = 120 -%}
+        {%- when 6 -%}{%- assign g_days_before = 151 -%}
+        {%- when 7 -%}{%- assign g_days_before = 181 -%}
+        {%- when 8 -%}{%- assign g_days_before = 212 -%}
+        {%- when 9 -%}{%- assign g_days_before = 243 -%}
+        {%- when 10 -%}{%- assign g_days_before = 273 -%}
+        {%- when 11 -%}{%- assign g_days_before = 304 -%}
+        {%- when 12 -%}{%- assign g_days_before = 334 -%}
       {%- endcase -%}
-      {%- assign part1 = gy1600 | times: 365 -%}
-      {%- assign gy3   = gy1600 | plus: 3 -%}
-      {%- assign gy99  = gy1600 | plus: 99 -%}
-      {%- assign gy399 = gy1600 | plus: 399 -%}
-      {%- assign part2 = gy3   | divided_by: 4 -%}
-      {%- assign part3 = gy99  | divided_by: 100 -%}
-      {%- assign part4 = gy399 | divided_by: 400 -%}
-      {%- assign g_day_no = part1 | plus: part2 | minus: part3 | plus: part4 | plus: gd0 | plus: g_days_before -%}
-      {%- assign gy_mod4   = gy | modulo: 4 -%}
-      {%- assign gy_mod100 = gy | modulo: 100 -%}
-      {%- assign gy_mod400 = gy | modulo: 400 -%}
-      {%- assign is_leap = false -%}
-      {%- if gy_mod4 == 0 and gy_mod100 != 0 -%}{%- assign is_leap = true -%}{%- endif -%}
-      {%- if gy_mod400 == 0 -%}{%- assign is_leap = true -%}{%- endif -%}
-      {%- if gm0 > 1 and is_leap -%}
-        {%- assign g_day_no = g_day_no | plus: 1 -%}
-      {%- endif -%}
-      {%- assign j_day_no = g_day_no | minus: 79 -%}
-      {%- assign j_np = j_day_no | divided_by: 12053 -%}
-      {%- assign j_day_no = j_day_no | modulo: 12053 -%}
-      {%- assign j_np33 = j_np | times: 33 -%}
-      {%- assign j_day_1461 = j_day_no | divided_by: 1461 -%}
-      {%- assign j_day_1461_4 = j_day_1461 | times: 4 -%}
-      {%- assign jy = 979 | plus: j_np33 | plus: j_day_1461_4 -%}
-      {%- assign j_day_no = j_day_no | modulo: 1461 -%}
-      {%- if j_day_no >= 366 -%}
-        {%- assign jd1 = j_day_no | minus: 1 -%}
-        {%- assign jy_inc = jd1 | divided_by: 365 -%}
-        {%- assign jy = jy | plus: jy_inc -%}
-        {%- assign j_day_no = jd1 | modulo: 365 -%}
-      {%- endif -%}
-      {%- if j_day_no < 186 -%}
-        {%- assign jm = j_day_no | divided_by: 31 | plus: 1 -%}
-        {%- assign jd = j_day_no | modulo: 31 | plus: 1 -%}
+      {%- if gy > 1600 -%}
+        {%- assign jy = 979 -%}
+        {%- assign gy_adj = gy | minus: 1600 -%}
       {%- else -%}
-        {%- assign jm_calc = j_day_no | minus: 186 -%}
-        {%- assign jm = jm_calc | divided_by: 30 | plus: 7 -%}
-        {%- assign jd = jm_calc | modulo: 30 | plus: 1 -%}
+        {%- assign jy = 0 -%}
+        {%- assign gy_adj = gy | minus: 621 -%}
+      {%- endif -%}
+      {%- if gm > 2 -%}
+        {%- assign gy2 = gy_adj | plus: 1 -%}
+      {%- else -%}
+        {%- assign gy2 = gy_adj -%}
+      {%- endif -%}
+      {%- assign gy2_3 = gy2 | plus: 3 -%}
+      {%- assign gy2_99 = gy2 | plus: 99 -%}
+      {%- assign gy2_399 = gy2 | plus: 399 -%}
+      {%- assign p1 = gy_adj | times: 365 -%}
+      {%- assign p2 = gy2_3 | divided_by: 4 -%}
+      {%- assign p3 = gy2_99 | divided_by: 100 -%}
+      {%- assign p4 = gy2_399 | divided_by: 400 -%}
+      {%- assign days = p1 | plus: p2 | minus: p3 | plus: p4 | minus: 80 | plus: gd | plus: g_days_before -%}
+      {%- assign d_33 = days | divided_by: 12053 -%}
+      {%- assign d_33_33 = d_33 | times: 33 -%}
+      {%- assign jy = jy | plus: d_33_33 -%}
+      {%- assign days = days | modulo: 12053 -%}
+      {%- assign d_4 = days | divided_by: 1461 -%}
+      {%- assign d_4_4 = d_4 | times: 4 -%}
+      {%- assign jy = jy | plus: d_4_4 -%}
+      {%- assign days = days | modulo: 1461 -%}
+      {%- if days > 365 -%}
+        {%- assign d_1 = days | minus: 1 -%}
+        {%- assign jy_inc = d_1 | divided_by: 365 -%}
+        {%- assign jy = jy | plus: jy_inc -%}
+        {%- assign days = d_1 | modulo: 365 -%}
+      {%- endif -%}
+      {%- if days < 186 -%}
+        {%- assign jm = days | divided_by: 31 | plus: 1 -%}
+        {%- assign jd = days | modulo: 31 | plus: 1 -%}
+      {%- else -%}
+        {%- assign days_rem = days | minus: 186 -%}
+        {%- assign jm = days_rem | divided_by: 30 | plus: 7 -%}
+        {%- assign jd = days_rem | modulo: 30 | plus: 1 -%}
       {%- endif -%}
       {%- case jm -%}
         {%- when 1  -%}{%- assign jm_name = "فروردین" -%}
@@ -319,13 +337,13 @@ html.nav-open, html.nav-open body { overflow: hidden; }
         </nav>
         <h1 class="post-title">{{ page.title | escape }}</h1>
       </header>
-      {% if page.image %}
+      {%- if post_image != '' -%}
       <figure class="post-featured-image">
-        <img src="{{ post_image }}" alt="{{ page.title | escape }}" width="1200" height="800" fetchpriority="high">
+        <img src="{{ post_image | escape }}" alt="{{ page.title | escape }}" width="1200" height="800" fetchpriority="high" decoding="async">
       </figure>
-      {% endif %}
+      {%- endif -%}
       <div class="post-meta">
-        <time class="post-meta__item" datetime="{{ published_iso }}" title="{{ page.date | date: '%Y-%m-%d' }}">
+        <time class="post-meta__item" datetime="{{ published_iso | escape }}" title="{{ pub_date | date: '%Y-%m-%d' | escape }}">
           <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
           <span>{{ jd_fa }} {{ jm_name }} {{ jy_fa }}</span>
         </time>
@@ -343,26 +361,28 @@ html.nav-open, html.nav-open body { overflow: hidden; }
       </div>
     </article>
     {%- assign related_total = 0 -%}
-    {%- for post in site.posts -%}
-      {%- if post.id != page.id -%}
-        {%- assign common_tags_count = 0 -%}
-        {%- for tag in post.tags -%}
-          {%- if page.tags contains tag -%}
-            {%- assign common_tags_count = common_tags_count | plus: 1 -%}
+    {%- if page.tags and page.tags.size > 0 -%}
+      {%- for post in site.posts -%}
+        {%- if post.url != page.url and post.tags -%}
+          {%- assign common_tags_count = 0 -%}
+          {%- for tag in post.tags -%}
+            {%- if page.tags contains tag -%}
+              {%- assign common_tags_count = common_tags_count | plus: 1 -%}
+            {%- endif -%}
+          {%- endfor -%}
+          {%- if common_tags_count > 0 -%}
+            {%- assign related_total = related_total | plus: 1 -%}
           {%- endif -%}
-        {%- endfor -%}
-        {%- if common_tags_count > 0 -%}
-          {%- assign related_total = related_total | plus: 1 -%}
         {%- endif -%}
-      {%- endif -%}
-    {%- endfor -%}
+      {%- endfor -%}
+    {%- endif -%}
     {%- if related_total > 0 -%}
     <section class="related-section" aria-labelledby="related-heading">
       <h2 id="related-heading" class="sr-only">پست‌های مرتبط</h2>
       <ul class="posts-list" id="relatedPostsList" role="list">
         {%- assign shown = 0 -%}
         {%- for post in site.posts -%}
-          {%- if post.id != page.id -%}
+          {%- if post.url != page.url and post.tags -%}
             {%- assign common_tags_count = 0 -%}
             {%- for tag in post.tags -%}
               {%- if page.tags contains tag -%}
@@ -397,7 +417,7 @@ html.nav-open, html.nav-open body { overflow: hidden; }
       [
       {%- assign first_item = true -%}
       {%- for post in site.posts -%}
-        {%- if post.id != page.id -%}
+        {%- if post.url != page.url and post.tags -%}
           {%- assign common_tags_count = 0 -%}
           {%- for tag in post.tags -%}
             {%- if page.tags contains tag -%}
@@ -475,11 +495,11 @@ html.nav-open, html.nav-open body { overflow: hidden; }
     var c = ch.charCodeAt(0);
     if (c >= 0x06F0 && c <= 0x06F9) return String.fromCharCode(c - 0x06F0 + 48);
     if (c >= 0x0660 && c <= 0x0669) return String.fromCharCode(c - 0x0660 + 48);
-    if (c === 0x064A || c === 0x0649 || c === 0x06CC || c === 0x0626) return 'ی';
-    if (c === 0x0643 || c === 0x06A9) return 'ک';
-    if (c === 0x0623 || c === 0x0625 || c === 0x0622 || c === 0x0671) return 'ا';
-    if (c === 0x0629) return 'ه';
-    if (c === 0x0624) return 'و';
+    if (c === 0x064A || c === 0x0649 || c === 0x06CC || c === 0x0626) return '\u06CC';
+    if (c === 0x0643 || c === 0x06A9) return '\u06A9';
+    if (c === 0x0623 || c === 0x0625 || c === 0x0622 || c === 0x0671) return '\u0627';
+    if (c === 0x0629) return '\u0647';
+    if (c === 0x0624) return '\u0648';
     if (c >= 0x064B && c <= 0x0652) return '';
     if (c === 0x0640 || c === 0x200C || c === 0x200D || c === 0x200E || c === 0x200F) return '';
     if (c === 32 || c === 9 || c === 10 || c === 13 || c === 0x00A0) return ' ';
@@ -537,17 +557,14 @@ html.nav-open, html.nav-open body { overflow: hidden; }
     relatedPostsCache = arr;
     return arr;
   }
-  var articleContent = document.querySelector('.article-content');
-  if (articleContent) {
-    var directChildren = articleContent.children;
-    for (var tIdx = 0; tIdx < directChildren.length; tIdx++) {
-      var childEl = directChildren[tIdx];
-      if (childEl && childEl.tagName === 'TABLE') {
-        var tableWrap = document.createElement('div');
-        tableWrap.className = 'table-wrap';
-        childEl.parentNode.insertBefore(tableWrap, childEl);
-        tableWrap.appendChild(childEl);
-      }
+  var articleTables = document.querySelectorAll('.article-content table');
+  for (var tIdx = 0; tIdx < articleTables.length; tIdx++) {
+    var tbl = articleTables[tIdx];
+    if (tbl && tbl.parentNode && !matchesSelector(tbl.parentNode, '.table-wrap')) {
+      var tableWrap = document.createElement('div');
+      tableWrap.className = 'table-wrap';
+      tbl.parentNode.insertBefore(tableWrap, tbl);
+      tableWrap.appendChild(tbl);
     }
   }
   function announce(msg) {
@@ -657,7 +674,6 @@ html.nav-open, html.nav-open body { overflow: hidden; }
     if (!headerDefault || !headerSearch) return;
     if (menuToggle && menuToggle.checked) {
       menuToggle.checked = false;
-      menuToggle.setAttribute('aria-expanded', 'false');
       document.documentElement.classList.remove('nav-open');
     }
     headerDefault.hidden = true;
@@ -742,15 +758,12 @@ html.nav-open, html.nav-open body { overflow: hidden; }
     }
   });
   if (menuToggle) {
-    menuToggle.setAttribute('aria-expanded', menuToggle.checked ? 'true' : 'false');
     menuToggle.addEventListener('change', function () {
-      menuToggle.setAttribute('aria-expanded', menuToggle.checked ? 'true' : 'false');
       document.documentElement.classList.toggle('nav-open', menuToggle.checked);
     });
     window.addEventListener('pageshow', function (e) {
       if (e && e.persisted) {
         menuToggle.checked = false;
-        menuToggle.setAttribute('aria-expanded', 'false');
         document.documentElement.classList.remove('nav-open');
         if (headerDefault) headerDefault.hidden = false;
         if (headerSearch) headerSearch.hidden = true;
@@ -766,7 +779,6 @@ html.nav-open, html.nav-open body { overflow: hidden; }
     }
     if (menuToggle && menuToggle.checked) {
       menuToggle.checked = false;
-      menuToggle.setAttribute('aria-expanded', 'false');
       document.documentElement.classList.remove('nav-open');
     }
   });
@@ -775,10 +787,16 @@ html.nav-open, html.nav-open body { overflow: hidden; }
     navLinks[n].addEventListener('click', function () {
       if (menuToggle) {
         menuToggle.checked = false;
-        menuToggle.setAttribute('aria-expanded', 'false');
       }
       document.documentElement.classList.remove('nav-open');
     });
+  }
+  function normalizeUrlKey(u) {
+    try {
+      return decodeURI(String(u)).replace(/\/$/, '');
+    } catch (err) {
+      return String(u).replace(/\/$/, '');
+    }
   }
   function createTextCard(post) {
     var a = document.createElement('a');
@@ -797,12 +815,13 @@ html.nav-open, html.nav-open body { overflow: hidden; }
     var existingLinks = relatedPostsList.querySelectorAll('a');
     var seenUrls = {};
     for (var s = 0; s < existingLinks.length; s++) {
-      if (existingLinks[s].href) seenUrls[existingLinks[s].href] = true;
+      var rawHref = existingLinks[s].getAttribute('href') || existingLinks[s].href;
+      if (rawHref) seenUrls[normalizeUrlKey(rawHref)] = true;
     }
     var allRelated = getRelatedPosts();
     var remainingPosts = [];
     for (var r = 0; r < allRelated.length; r++) {
-      if (!seenUrls[allRelated[r].url]) remainingPosts.push(allRelated[r]);
+      if (!seenUrls[normalizeUrlKey(allRelated[r].url)]) remainingPosts.push(allRelated[r]);
     }
     var nextIndex = 0;
     var step = 5;
