@@ -163,7 +163,7 @@ html.nav-open, html.nav-open body { overflow: hidden; }
 .post-card--hero img { width: 100%; height: auto; display: block; aspect-ratio: 1 / 1; object-fit: cover; -webkit-transition: -webkit-transform var(--dur); transition: transform var(--dur); }
 .post-card--hero:hover img { -webkit-transform: scale(1.04); transform: scale(1.04); }
 .post-card--hero.post-card--fallback { background-color: var(--bg-fallback); }
-.post-card--hero.post-card--fallback img { object-fit: contain; }
+.post-card--hero.post-card--fallback img { object-fit: contain; padding: 3rem; }
 .post-card--hero.post-card--fallback:hover img { -webkit-transform: none; transform: none; }
 @supports not (aspect-ratio: 1 / 1) { .post-card--hero { position: relative; padding-top: 100%; } .post-card--hero img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; } }
 .post-badge { position: absolute; top: 1rem; inset-inline-start: 1rem; display: inline-flex; -webkit-box-align: center; -webkit-align-items: center; -ms-flex-align: center; align-items: center; -webkit-box-pack: center; -webkit-justify-content: center; -ms-flex-pack: center; justify-content: center; background-color: var(--accent); color: #ffffff; font-size: 0.7rem; font-weight: 700; line-height: 1; padding: 0.35rem 0.7rem; border-radius: 999px; -webkit-box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3); z-index: 3; pointer-events: none; }
