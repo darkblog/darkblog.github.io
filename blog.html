@@ -8,10 +8,14 @@ layout: null
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 {%- assign latest_post = site.posts.first -%}
-{%- assign lp_pub = latest_post.date -%}
-{%- assign lp_mod = latest_post.last_modified_at | default: latest_post.date -%}
-{%- assign lp_pub_iso = lp_pub | date_to_xmlschema -%}
-{%- assign lp_mod_iso = lp_mod | date_to_xmlschema -%}
+{%- assign lp_pub_iso = '' -%}
+{%- assign lp_mod_iso = '' -%}
+{%- if latest_post -%}
+  {%- assign lp_pub = latest_post.date -%}
+  {%- assign lp_mod = latest_post.last_modified_at | default: latest_post.date -%}
+  {%- assign lp_pub_iso = lp_pub | date_to_xmlschema -%}
+  {%- assign lp_mod_iso = lp_mod | date_to_xmlschema -%}
+{%- endif -%}
 <title>وبلاگ</title>
 <meta name="description" content="آرشیو مقالات تاریخی بر اساس تاریخ انتشار">
 <link rel="canonical" href="https://blunder.ir/blog">
@@ -63,9 +67,9 @@ layout: null
       "name": "وبلاگ بلاندر",
       "description": "آرشیو مقالات تاریخی بر اساس تاریخ انتشار",
       "isPartOf": { "@id": "https://blunder.ir/#website" },
-      "publisher": { "@id": "https://blunder.ir/#organization" },
+      "publisher": { "@id": "https://blunder.ir/#organization" }{%- if lp_pub_iso != '' -%},
       "datePublished": {{ lp_pub_iso | jsonify }},
-      "dateModified": {{ lp_mod_iso | jsonify }},
+      "dateModified": {{ lp_mod_iso | jsonify }}{%- endif -%},
       "primaryImageOfPage": {
         "@type": "ImageObject",
         "url": "https://blunder.ir/blog/icon.svg"
@@ -86,7 +90,7 @@ layout: null
 <style>
 *,*::before,*::after { -webkit-box-sizing: border-box; -moz-box-sizing: border-box; box-sizing: border-box; margin: 0; padding: 0; }
 [hidden] { display: none !important; }
-:root { --max-w: 767px; --header-h: 5rem; --fs-base: 1.125rem; --pad-x: clamp(1rem, 3vw, 1.5rem); --pad-x-lg: clamp(1rem, 3vw, 2rem); --bg-page: #ffffff; --bg-shell: #ffffff; --bg-card: transparent; --bg-elev: #f7f7f7; --bg-fallback: #111111; --border: #e4e4e7; --border-h: #d4d4d8; --text: #18181b; --text-body: #3f3f46; --text-muted: #71717a; --text-dim: #a1a1aa; --accent: #0d9488; --accent-bg: rgba(13, 148, 136, 0.10); --accent-ring: rgba(13, 148, 136, 0.25); --header-bg: #000000; --header-border: #2a2a2a; --header-text: #ffffff; --header-accent: #2dd4bf; --r-sm: 0.5rem; --r-md: 0.75rem; --r-lg: 1rem; --dur: 0.25s; --dur-fast: 0.15s; --safe-r: env(safe-area-inset-right, 0px); --safe-l: env(safe-area-inset-left, 0px); --safe-b: env(safe-area-inset-bottom, 0px); color-scheme: light; }
+:root { --max-w: 767px; --header-h: 5rem; --fs-base: 1.125rem; --pad-x: clamp(1rem, 3vw, 1.5rem); --pad-x-lg: clamp(1rem, 3vw, 2rem); --bg-page: #ffffff; --bg-shell: #ffffff; --bg-elev: #f7f7f7; --bg-fallback: #111111; --border: #e4e4e7; --border-h: #d4d4d8; --text: #18181b; --text-body: #3f3f46; --text-muted: #71717a; --accent: #0d9488; --accent-bg: rgba(13, 148, 136, 0.10); --accent-ring: rgba(13, 148, 136, 0.25); --header-bg: #000000; --header-border: #2a2a2a; --header-text: #ffffff; --header-accent: #2dd4bf; --r-sm: 0.5rem; --r-md: 0.75rem; --r-lg: 1rem; --dur: 0.25s; --dur-fast: 0.15s; --safe-r: env(safe-area-inset-right, 0px); --safe-l: env(safe-area-inset-left, 0px); --safe-b: env(safe-area-inset-bottom, 0px); color-scheme: light; }
 @font-face { font-family: 'Yekan'; font-style: normal; font-display: swap; font-weight: 100 900; src: url('https://blunder.ir/blog/yekan.woff2') format('woff2'); }
 html { scroll-padding-top: calc(var(--header-h) + 1rem); -webkit-text-size-adjust: 100%; -moz-text-size-adjust: 100%; -ms-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { font-family: 'Yekan', 'Yekan Bakh', 'Vazir', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', Tahoma, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; font-weight: 400; font-size: var(--fs-base); background-color: var(--bg-page); color: var(--text); line-height: 1.6; min-height: 100vh; min-height: 100dvh; display: flex; -webkit-box-orient: vertical; -webkit-box-direction: normal; -webkit-flex-direction: column; -ms-flex-direction: column; flex-direction: column; -webkit-box-align: center; -webkit-align-items: center; -ms-flex-align: center; align-items: center; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-synthesis: none; overflow-wrap: break-word; word-wrap: break-word; }
