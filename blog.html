@@ -13,12 +13,14 @@ layout: null
 {%- if latest_post -%}{%- assign lp_pub = latest_post.date -%}{%- assign lp_mod = latest_post.last_modified_at | default: latest_post.date -%}{%- assign lp_pub_iso = lp_pub | date_to_xmlschema -%}{%- assign lp_mod_iso = lp_mod | date_to_xmlschema -%}{%- endif -%}
 {%- assign sorted_tags = site.tags | sort -%}
 {%- assign total_fa = site.posts.size | append: "" | replace: "0","۰" | replace: "1","۱" | replace: "2","۲" | replace: "3","۳" | replace: "4","۴" | replace: "5","۵" | replace: "6","۶" | replace: "7","۷" | replace: "8","۸" | replace: "9","۹" -%}
+{%- assign initial_visible = 20 -%}
 <title>وبلاگ | بلاندر</title>
 <meta name="description" content="آرشیو مقالات تاریخی بلاندر. همه مطالب از تاریخ ایران و جهان، مشاهیر و کشورها در یک نگاه، با فیلتر بر اساس تگ.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="format-detection" content="telephone=no">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://blunder.ir/blog">
+<link rel="alternate" type="application/rss+xml" title="بلاندر" href="https://blunder.ir/feed.xml">
 <link rel="icon" type="image/svg+xml" href="https://blunder.ir/blog/icon.svg">
 <link rel="preconnect" href="https://blunder.ir" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -178,12 +180,18 @@ html.nav-open, html.nav-open body { overflow: hidden; }
 .post-source-icon { color: var(--md-on-surface-v); width: 20px; height: 20px; opacity: 0.7; transition: opacity var(--dur-s), transform var(--dur-s); }
 .post-card:hover .post-source-icon { opacity: 1; transform: translateX(-2px); }
 .empty-state { padding: 3rem 1rem; text-align: center; color: var(--md-on-surface-v); font-size: 0.95rem; }
+.load-more-wrap { display: flex; justify-content: center; margin-top: 2rem; }
+.load-more-btn { font-family: inherit; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.85rem 2.5rem; background-color: var(--md-surface-c-hi); color: var(--md-on-surface); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4; border-radius: var(--shape-full); border: 0; cursor: pointer; min-height: 48px; transition: background-color var(--dur-s), transform var(--dur-s); -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.load-more-btn .icon { width: 20px; height: 20px; }
+.load-more-btn:hover { background-color: var(--md-surface-c-hh); }
+.load-more-btn:active { transform: scale(0.97); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
 @media (min-width: 600px) { :root { --header-h: 4.25rem; } .main-content { padding-top: calc(var(--header-h) + 2rem); } .page-title { font-size: 2.25rem; } }
 </style>
+<noscript><style>.tag-content .posts-list li[hidden] { display: list-item !important; } .load-more-wrap[hidden] { display: none !important; }</style></noscript>
 </head>
 <body>
-<svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></symbol><symbol id="i-cancel" viewBox="0 0 24 24"><path d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2zm5 13.59L15.59 17 12 13.41 8.41 17 7 15.59 10.59 12 7 8.41 8.41 7 12 10.59 15.59 7 17 8.41 13.41 12 17 15.59z"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></symbol><symbol id="i-article" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></symbol><symbol id="i-light-mode" viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></symbol><symbol id="i-dark-mode" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/></symbol></svg>
+<svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></symbol><symbol id="i-cancel" viewBox="0 0 24 24"><path d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2zm5 13.59L15.59 17 12 13.41 8.41 17 7 15.59 10.59 12 7 8.41 8.41 7 12 10.59 15.59 7 17 8.41 13.41 12 17 15.59z"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></symbol><symbol id="i-article" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></symbol><symbol id="i-expand-more" viewBox="0 0 24 24"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></symbol><symbol id="i-light-mode" viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></symbol><symbol id="i-dark-mode" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/></symbol></svg>
 <a class="skip-link" href="#main">پرش به محتوا</a>
 <div class="page-wrapper">
 <input type="radio" name="tag-filter" id="tag-0" class="sr-only" checked>
@@ -244,7 +252,7 @@ html.nav-open, html.nav-open body { overflow: hidden; }
 {%- else -%}
 <ul class="posts-list" role="list">
 {%- for post in site.posts -%}
-<li>
+<li{% if forloop.index > initial_visible %} hidden{% endif %}>
 <a href="https://blunder.ir{{ post.url | escape }}" class="post-card">
 <span class="post-text">
 <span class="post-title-text">{{ post.title | escape }}</span>
@@ -262,7 +270,7 @@ html.nav-open, html.nav-open body { overflow: hidden; }
 <div class="tag-content" id="content-{{ i }}">
 <ul class="posts-list" role="list">
 {%- for post in tag_posts -%}
-<li>
+<li{% if forloop.index > initial_visible %} hidden{% endif %}>
 <a href="https://blunder.ir{{ post.url | escape }}" class="post-card">
 <span class="post-text">
 <span class="post-title-text">{{ post.title | escape }}</span>
@@ -274,6 +282,9 @@ html.nav-open, html.nav-open body { overflow: hidden; }
 </ul>
 </div>
 {%- endfor -%}
+<div class="load-more-wrap" id="loadMoreWrap" hidden>
+<button type="button" id="loadMoreBtn" class="load-more-btn">مقالات بیشتر<svg class="icon" aria-hidden="true"><use href="#i-expand-more"/></svg></button>
+</div>
 </main>
 </div>
 <script>
@@ -284,6 +295,8 @@ var searchInput = byId('liveSearch');
 var resultsBox = byId('liveSearchResults');
 var clearBtn = byId('searchClearBtn');
 var liveStatus = byId('liveSearchStatus');
+var loadMoreWrap = byId('loadMoreWrap');
+var loadMoreBtn = byId('loadMoreBtn');
 var searchToggle = byId('searchToggle');
 var searchClose = byId('searchClose');
 var menuBtn = byId('menuBtn');
@@ -297,6 +310,7 @@ var searchForm = searchInput ? searchInput.closest('form') : null;
 var SEARCH_URL = searchForm ? (searchForm.getAttribute('action') || 'https://blunder.ir/search') : 'https://blunder.ir/search';
 var DEBOUNCE_MS = 200;
 var MAX_RESULTS = 10;
+var STEP = 5;
 var idCounter = 0;
 var optionEls = [];
 var activeIndex = -1;
@@ -490,7 +504,40 @@ if (searchToggle) searchToggle.setAttribute('aria-expanded', 'false');
 if (clearBtn) clearBtn.hidden = true;
 if (menuBtn) { menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.setAttribute('aria-label', 'باز کردن منو'); }
 applyTheme(currentTheme());
+updateLoadMoreVisibility();
 });
+function getActiveContainer() {
+var checked = document.querySelector('input[name="tag-filter"]:checked');
+if (!checked) return byId('content-0');
+var id = checked.id.replace(/^tag-/, 'content-');
+return byId(id) || byId('content-0');
+}
+function updateLoadMoreVisibility() {
+if (!loadMoreWrap) return;
+var container = getActiveContainer();
+if (!container) { loadMoreWrap.hidden = true; return; }
+var hiddenItems = container.querySelectorAll('.posts-list li[hidden]');
+loadMoreWrap.hidden = hiddenItems.length === 0;
+}
+document.querySelectorAll('input[name="tag-filter"]').forEach(function (radio) {
+radio.addEventListener('change', updateLoadMoreVisibility);
+});
+if (loadMoreBtn) {
+loadMoreBtn.addEventListener('click', function () {
+var container = getActiveContainer();
+if (!container) return;
+var hiddenItems = container.querySelectorAll('.posts-list li[hidden]');
+var toShow = Math.min(STEP, hiddenItems.length);
+var firstNew = null;
+for (var i = 0; i < toShow; i++) {
+hiddenItems[i].hidden = false;
+if (i === 0) firstNew = hiddenItems[i].querySelector('a');
+}
+updateLoadMoreVisibility();
+if (firstNew) firstNew.focus({ preventScroll: false });
+});
+}
+updateLoadMoreVisibility();
 })();
 </script>
 </body>
