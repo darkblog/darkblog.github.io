@@ -20,15 +20,10 @@ layout: null
 <meta name="description" content="وب‌سایت بلاندر با کنجکاوی در تاریخ ایران و جهان شما رو با خودش همراه می‌کنه. مقالات دست اول تحلیلی از مشاهیر و کشورهای جهان.">
 <link rel="canonical" href="https://blunder.ir/">
 <link rel="icon" type="image/svg+xml" href="https://blunder.ir/blog/icon.svg">
-
-<!-- Google Fonts: Vazirmatn -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap" rel="stylesheet">
-
-<!-- Google Material Symbols -->
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
-
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
 {%- assign hero_post = latest_post -%}
 {%- assign hero_img = '' -%}
 {%- if hero_post and hero_post.image and hero_post.image != '' -%}
@@ -48,10 +43,7 @@ layout: null
       "@id": "https://blunder.ir/#organization",
       "name": "بلاندر",
       "url": "https://blunder.ir/",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://blunder.ir/blog/icon.svg"
-      },
+      "logo": { "@type": "ImageObject", "url": "https://blunder.ir/blog/icon.svg" },
       "sameAs": [
         "https://www.facebook.com/ehsanchehri/",
         "https://www.youtube.com/@endchess",
@@ -70,10 +62,7 @@ layout: null
       "publisher": { "@id": "https://blunder.ir/#organization" },
       "potentialAction": {
         "@type": "SearchAction",
-        "target": {
-          "@type": "EntryPoint",
-          "urlTemplate": "https://blunder.ir/search?q={search_term_string}"
-        },
+        "target": { "@type": "EntryPoint", "urlTemplate": "https://blunder.ir/search?q={search_term_string}" },
         "query-input": "required name=search_term_string"
       }
     },
@@ -87,701 +76,159 @@ layout: null
       "publisher": { "@id": "https://blunder.ir/#organization" }{%- if lp_pub_iso != '' -%},
       "datePublished": {{ lp_pub_iso | jsonify }},
       "dateModified": {{ lp_mod_iso | jsonify }}{%- endif -%},
-      "primaryImageOfPage": {
-        "@type": "ImageObject",
-        "url": "https://blunder.ir/blog/icon.svg"
-      }
+      "primaryImageOfPage": { "@type": "ImageObject", "url": "https://blunder.ir/blog/icon.svg" }
     }
   ]
 }
 </script>
 <style>
-/* ============ Material 3 Reset & Tokens ============ */
 *,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
 [hidden] { display: none !important; }
-
-:root {
-  /* Google Material 3 Color Tokens */
-  --md-sys-color-primary: #0b57d0;
-  --md-sys-color-on-primary: #ffffff;
-  --md-sys-color-surface: #ffffff;
-  --md-sys-color-surface-container: #f0f4f9;
-  --md-sys-color-surface-container-high: #e9eef6;
-  --md-sys-color-surface-container-highest: #dde3ea;
-  --md-sys-color-on-surface: #1f1f1f;
-  --md-sys-color-on-surface-variant: #444746;
-  --md-sys-color-outline: #747775;
-  --md-sys-color-outline-variant: #c4c7c5;
-  --md-sys-color-secondary-container: #c2e7ff;
-  --md-sys-color-on-secondary-container: #001d35;
-
-  /* Layout */
-  --max-w: 767px;
-  --header-h: 4rem;
-  --pad-x: clamp(1rem, 4vw, 1.5rem);
-  --safe-r: env(safe-area-inset-right, 0px);
-  --safe-l: env(safe-area-inset-left, 0px);
-  --safe-b: env(safe-area-inset-bottom, 0px);
-
-  /* Shape Scale (Material 3) */
-  --shape-xs: 4px;
-  --shape-sm: 8px;
-  --shape-md: 12px;
-  --shape-lg: 16px;
-  --shape-xl: 28px;
-  --shape-full: 9999px;
-
-  /* Motion */
-  --md-sys-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
-  --md-sys-motion-duration-short: 200ms;
-  --md-sys-motion-duration-medium: 300ms;
-
-  color-scheme: light;
-}
-
-html {
-  scroll-padding-top: calc(var(--header-h) + 1rem);
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
-
-body {
-  font-family: 'Vazirmatn', 'Google Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  font-weight: 400;
-  font-size: 1rem;
-  line-height: 1.6;
-  color: var(--md-sys-color-on-surface);
-  background-color: var(--md-sys-color-surface);
-  min-height: 100vh;
-  min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  font-synthesis: none;
-  overflow-wrap: break-word;
-}
-
-/* ============ Accessibility ============ */
-.sr-only {
-  position: absolute !important;
-  width: 1px !important;
-  height: 1px !important;
-  padding: 0 !important;
-  margin: -1px !important;
-  overflow: hidden !important;
-  clip: rect(0,0,0,0) !important;
-  white-space: nowrap !important;
-  border: 0 !important;
-}
-
-.skip-link {
-  position: fixed;
-  inset-inline-start: 1rem;
-  top: 1rem;
-  padding: 0.75rem 1.25rem;
-  background: var(--md-sys-color-primary);
-  color: var(--md-sys-color-on-primary);
-  font-weight: 600;
-  border-radius: var(--shape-full);
-  transform: translateY(-250%);
-  transition: transform var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
-  z-index: 100;
-  text-decoration: none;
-  font-size: 0.9rem;
-}
+:root { --md-sys-color-primary: #0b57d0; --md-sys-color-on-primary: #ffffff; --md-sys-color-surface: #ffffff; --md-sys-color-surface-container: #f0f4f9; --md-sys-color-surface-container-high: #e9eef6; --md-sys-color-surface-container-highest: #dde3ea; --md-sys-color-on-surface: #1f1f1f; --md-sys-color-on-surface-variant: #444746; --md-sys-color-outline: #747775; --md-sys-color-outline-variant: #c4c7c5; --md-sys-color-secondary-container: #c2e7ff; --md-sys-color-on-secondary-container: #001d35; --md-sys-color-inverse-surface: #303030; --max-w: 767px; --header-h: 4rem; --pad-x: clamp(1rem, 4vw, 1.5rem); --safe-r: env(safe-area-inset-right, 0px); --safe-l: env(safe-area-inset-left, 0px); --safe-b: env(safe-area-inset-bottom, 0px); --shape-lg: 16px; --shape-full: 9999px; --md-sys-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1); --md-sys-motion-duration-short: 200ms; --md-sys-motion-duration-medium: 300ms; color-scheme: light; }
+html { scroll-padding-top: calc(var(--header-h) + 1rem); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { font-family: 'Vazirmatn', 'Google Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight: 400; font-size: 1rem; line-height: 1.6; color: var(--md-sys-color-on-surface); background-color: var(--md-sys-color-surface); min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-synthesis: none; overflow-wrap: break-word; }
+.sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; white-space: nowrap !important; border: 0 !important; }
+.skip-link { position: fixed; inset-inline-start: 1rem; top: 1rem; padding: 0.75rem 1.25rem; background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); font-weight: 600; border-radius: var(--shape-full); transform: translateY(-250%); transition: transform var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard); z-index: 100; text-decoration: none; font-size: 0.9rem; }
 .skip-link:focus { transform: translateY(0); }
-
-:focus-visible {
-  outline: 3px solid var(--md-sys-color-primary);
-  outline-offset: 2px;
-}
-
-/* ============ Layout Shell ============ */
-.page-wrapper {
-  max-width: var(--max-w);
-  width: 100%;
-  margin-inline: auto;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  background-color: var(--md-sys-color-surface);
-  position: relative;
-}
-
-main {
-  flex: 1;
-  width: 100%;
-}
-
-/* ============ Material Symbols Helper ============ */
-.material-symbols-outlined {
-  font-family: 'Material Symbols Outlined';
-  font-weight: normal;
-  font-style: normal;
-  font-size: 24px;
-  line-height: 1;
-  letter-spacing: normal;
-  text-transform: none;
-  display: inline-block;
-  white-space: nowrap;
-  word-wrap: normal;
-  direction: ltr;
-  -webkit-font-feature-settings: 'liga';
-  font-feature-settings: 'liga';
-  -webkit-font-smoothing: antialiased;
-  user-select: none;
-}
-
-/* ============ Header (Google-style App Bar) ============ */
-.site-header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 50;
-  background-color: var(--md-sys-color-surface);
-  max-width: var(--max-w);
-  margin-inline: auto;
-  width: 100%;
-  border-bottom: 1px solid var(--md-sys-color-outline-variant);
-}
-
-.header-inner {
-  height: var(--header-h);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-inline: max(var(--pad-x), var(--safe-r)) max(var(--pad-x), var(--safe-l));
-  gap: 0.5rem;
-}
-
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-  flex-shrink: 0;
-}
-
-.icon-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: transparent;
-  border: 0;
-  padding: 0;
-  cursor: pointer;
-  color: var(--md-sys-color-on-surface-variant);
-  min-width: 48px;
-  min-height: 48px;
-  border-radius: var(--shape-full);
-  transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
-  appearance: none;
-  line-height: 1;
-}
+:focus-visible { outline: 3px solid var(--md-sys-color-primary); outline-offset: 2px; }
+.page-wrapper { max-width: var(--max-w); width: 100%; margin-inline: auto; display: flex; flex-direction: column; flex: 1; background-color: var(--md-sys-color-surface); position: relative; }
+main { flex: 1; width: 100%; }
+.material-symbols-outlined { font-family: 'Material Symbols Outlined'; font-weight: normal; font-style: normal; font-size: 24px; line-height: 1; letter-spacing: normal; text-transform: none; display: inline-block; white-space: nowrap; word-wrap: normal; direction: ltr; font-feature-settings: 'liga'; -webkit-font-feature-settings: 'liga'; -webkit-font-smoothing: antialiased; user-select: none; }
+.site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 50; background-color: var(--md-sys-color-surface); max-width: var(--max-w); margin-inline: auto; width: 100%; border-bottom: 1px solid var(--md-sys-color-outline-variant); }
+.header-inner { height: var(--header-h); display: flex; align-items: center; justify-content: space-between; padding-inline: max(var(--pad-x), var(--safe-r)) max(var(--pad-x), var(--safe-l)); gap: 0.5rem; }
+.header-actions { display: flex; align-items: center; gap: 0.25rem; flex-shrink: 0; }
+.icon-btn { display: flex; align-items: center; justify-content: center; background: transparent; border: 0; padding: 0; cursor: pointer; color: var(--md-sys-color-on-surface-variant); min-width: 48px; min-height: 48px; border-radius: var(--shape-full); transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard); -webkit-tap-highlight-color: transparent; touch-action: manipulation; appearance: none; line-height: 1; font-family: inherit; }
 .icon-btn:hover { background-color: var(--md-sys-color-surface-container); }
 .icon-btn:active { background-color: var(--md-sys-color-surface-container-high); }
-
-.icon-btn .material-symbols-outlined { font-size: 24px; }
-
-.brand {
-  display: flex;
-  align-items: center;
-  text-decoration: none;
-  color: var(--md-sys-color-on-surface);
-  flex-shrink: 0;
-  line-height: 0;
-  min-height: 48px;
-}
-.brand img {
-  height: 2.2rem;
-  width: auto;
-  max-width: 100%;
-  display: block;
-}
-
-/* ============ Search Panel (Google Search style) ============ */
-.header-search {
-  height: var(--header-h);
-  display: flex;
-  align-items: center;
-  padding-inline: max(var(--pad-x), var(--safe-r)) max(var(--pad-x), var(--safe-l));
-  background: var(--md-sys-color-surface);
-}
-.header-search-form {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  gap: 0.5rem;
-}
-
-.live-search-wrapper {
-  display: block;
-  position: relative;
-  flex: 1;
-  width: 100%;
-}
-
-.live-search-input {
-  width: 100%;
-  padding-block: 0.7rem;
-  padding-inline-start: 2.8rem;
-  padding-inline-end: 2.8rem;
-  font-family: inherit;
-  font-size: 1rem;
-  line-height: 1.6;
-  border: 1px solid var(--md-sys-color-outline-variant);
-  border-radius: var(--shape-full);
-  background-color: var(--md-sys-color-surface-container);
-  color: var(--md-sys-color-on-surface);
-  min-height: 48px;
-  appearance: none;
-  transition: background-color var(--md-sys-motion-duration-short), box-shadow var(--md-sys-motion-duration-short);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%235f6368' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 0.9rem center;
-  background-size: 1.2rem 1.2rem;
-}
+.icon-btn .material-symbols-outlined { font-size: 24px; pointer-events: none; }
+.brand { display: flex; align-items: center; text-decoration: none; color: var(--md-sys-color-on-surface); flex-shrink: 0; line-height: 0; min-height: 48px; }
+.brand img { height: 2.2rem; width: auto; max-width: 100%; display: block; }
+.header-search { height: var(--header-h); display: flex; align-items: center; padding-inline: max(var(--pad-x), var(--safe-r)) max(var(--pad-x), var(--safe-l)); background: var(--md-sys-color-surface); }
+.header-search-form { display: flex; align-items: center; width: 100%; gap: 0.5rem; }
+.live-search-wrapper { display: block; position: relative; flex: 1; width: 100%; }
+.live-search-input { width: 100%; padding-block: 0.7rem; padding-inline-start: 2.8rem; padding-inline-end: 3rem; font-family: inherit; font-size: 1rem; line-height: 1.6; border: 1px solid var(--md-sys-color-outline-variant); border-radius: var(--shape-full); background-color: var(--md-sys-color-surface-container); color: var(--md-sys-color-on-surface); min-height: 48px; appearance: none; transition: background-color var(--md-sys-motion-duration-short), box-shadow var(--md-sys-motion-duration-short), border-color var(--md-sys-motion-duration-short); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%235f6368' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.9rem center; background-size: 1.2rem 1.2rem; }
 [dir="ltr"] .live-search-input { background-position: left 0.9rem center; }
-
-.live-search-input:hover {
-  background-color: var(--md-sys-color-surface-container-high);
-  border-color: transparent;
-}
-.live-search-input:focus {
-  background-color: var(--md-sys-color-surface);
-  border-color: var(--md-sys-color-primary);
-  box-shadow: 0 1px 6px rgba(32,33,36,0.28);
-  outline: none;
-}
-.live-search-input::placeholder {
-  color: var(--md-sys-color-on-surface-variant);
-  opacity: 1;
-}
-.live-search-input::-webkit-search-cancel-button,
-.live-search-input::-webkit-search-decoration { -webkit-appearance: none; }
-
-.search-clear-btn {
-  position: absolute;
-  inset-inline-end: 0.4rem;
-  top: 50%;
-  transform: translateY(-50%);
-  background: transparent;
-  border: 0;
-  color: var(--md-sys-color-on-surface-variant);
-  cursor: pointer;
-  min-width: 40px;
-  min-height: 40px;
-  border-radius: var(--shape-full);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background-color var(--md-sys-motion-duration-short);
-  appearance: none;
-}
+.live-search-input:hover { background-color: var(--md-sys-color-surface-container-high); border-color: transparent; }
+.live-search-input:focus { background-color: var(--md-sys-color-surface); border-color: var(--md-sys-color-primary); box-shadow: 0 1px 6px rgba(32,33,36,0.28); outline: none; }
+.live-search-input::placeholder { color: var(--md-sys-color-on-surface-variant); opacity: 0.75; }
+.live-search-input::-webkit-search-cancel-button, .live-search-input::-webkit-search-decoration { -webkit-appearance: none; }
+.search-clear-btn { position: absolute; inset-inline-end: 0.4rem; top: 50%; transform: translateY(-50%); background: transparent; border: 0; color: var(--md-sys-color-on-surface-variant); cursor: pointer; min-width: 40px; min-height: 40px; border-radius: var(--shape-full); display: flex; align-items: center; justify-content: center; transition: background-color var(--md-sys-motion-duration-short); appearance: none; font-family: inherit; padding: 0; }
 .search-clear-btn:hover { background: var(--md-sys-color-surface-container-high); }
-
-.live-search-results {
-  position: absolute;
-  top: calc(100% + 0.5rem);
-  left: 0;
-  right: 0;
-  background: var(--md-sys-color-surface);
-  border-radius: var(--shape-lg);
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior: contain;
-  max-height: 60vh;
-  z-index: 20;
-  list-style: none;
-  padding: 0.5rem 0;
-  margin: 0;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.15), 0 1px 3px rgba(0,0,0,0.1);
-  border: 1px solid var(--md-sys-color-outline-variant);
-}
+.search-clear-btn .material-symbols-outlined { font-size: 20px; pointer-events: none; }
+.live-search-results { position: absolute; top: calc(100% + 0.5rem); left: 0; right: 0; background: var(--md-sys-color-surface); border-radius: var(--shape-lg); overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; max-height: 50vh; max-height: 50dvh; z-index: 20; list-style: none; padding: 0.5rem 0; margin: 0; box-shadow: 0 4px 20px rgba(0,0,0,0.15), 0 1px 3px rgba(0,0,0,0.1); border: 1px solid var(--md-sys-color-outline-variant); }
 .live-search-results li { list-style: none; }
-.live-search-results a {
-  color: var(--md-sys-color-on-surface);
-  text-decoration: none;
-  display: flex;
-  align-items: center;
-  font-size: 0.95rem;
-  line-height: 1.6;
-  padding: 0.8rem 1.2rem;
-  min-height: 48px;
-  transition: background-color var(--md-sys-motion-duration-short);
-}
-.live-search-results a:hover,
-.live-search-results a:focus-visible {
-  background-color: var(--md-sys-color-surface-container);
-}
-.live-search-results li[aria-selected="true"] a {
-  background-color: var(--md-sys-color-secondary-container);
-  color: var(--md-sys-color-on-secondary-container);
-}
-.live-search-results .no-result {
-  color: var(--md-sys-color-on-surface-variant);
-  padding: 1rem 1.2rem;
-  text-align: center;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  font-size: 0.9rem;
-}
-.live-search-results .more-result a {
-  justify-content: center;
-  color: var(--md-sys-color-primary);
-  font-weight: 500;
-  font-size: 0.9rem;
-}
-
-/* ============ Mobile Nav (Material 3 Drawer style) ============ */
-.mobile-nav {
-  position: fixed;
-  top: var(--header-h);
-  bottom: 0;
-  left: 0;
-  right: 0;
-  max-width: var(--max-w);
-  margin-inline: auto;
-  background-color: var(--md-sys-color-surface);
-  padding-top: 1.5rem;
-  padding-bottom: max(1.5rem, var(--safe-b));
-  padding-inline: max(var(--pad-x), var(--safe-r)) max(var(--pad-x), var(--safe-l));
-  z-index: 49;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior: contain;
-  box-shadow: 0 8px 30px rgba(0,0,0,0.12);
-  transform: translateY(-8px);
-  opacity: 0;
-  visibility: hidden;
-  transition: transform var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard),
-              opacity var(--md-sys-motion-duration-medium),
-              visibility 0s var(--md-sys-motion-duration-medium);
-}
-#menu-toggle:checked ~ .mobile-nav {
-  transform: translateY(0);
-  opacity: 1;
-  visibility: visible;
-  transition: transform var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard),
-              opacity var(--md-sys-motion-duration-medium),
-              visibility 0s;
-}
+.live-search-results a { color: var(--md-sys-color-on-surface); text-decoration: none; display: flex; align-items: center; font-size: 0.95rem; line-height: 1.6; padding: 0.8rem 1.2rem; min-height: 48px; transition: background-color var(--md-sys-motion-duration-short); }
+.live-search-results a:hover, .live-search-results a:focus-visible { background-color: var(--md-sys-color-surface-container); }
+.live-search-results li[aria-selected="true"] a { background-color: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
+.live-search-results .no-result { color: var(--md-sys-color-on-surface-variant); padding: 1rem 1.2rem; text-align: center; display: flex; align-items: center; justify-content: center; min-height: 48px; font-size: 0.9rem; }
+.live-search-results .more-result a { justify-content: center; color: var(--md-sys-color-primary); font-weight: 500; font-size: 0.9rem; }
+.mobile-nav { position: fixed; top: var(--header-h); bottom: 0; left: 0; right: 0; max-width: var(--max-w); margin-inline: auto; background-color: var(--md-sys-color-surface); padding-top: 1.5rem; padding-bottom: max(1.5rem, var(--safe-b)); padding-inline: max(var(--pad-x), var(--safe-r)) max(var(--pad-x), var(--safe-l)); z-index: 49; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; box-shadow: 0 8px 30px rgba(0,0,0,0.12); transform: translateY(-8px); opacity: 0; visibility: hidden; transition: transform var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard), opacity var(--md-sys-motion-duration-medium), visibility 0s var(--md-sys-motion-duration-medium); }
+html.nav-open .mobile-nav { transform: translateY(0); opacity: 1; visibility: visible; transition: transform var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard), opacity var(--md-sys-motion-duration-medium), visibility 0s; }
 html.nav-open, html.nav-open body { overflow: hidden; }
-
 .mobile-nav ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.25rem; }
-.mobile-nav a {
-  color: var(--md-sys-color-on-surface);
-  text-decoration: none;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.9rem 1rem;
-  border-radius: var(--shape-full);
-  min-height: 48px;
-  font-weight: 500;
-  transition: background-color var(--md-sys-motion-duration-short);
-}
-.mobile-nav a:hover { background-color: var(--md-sys-color-surface-container); }
-.mobile-nav a .material-symbols-outlined { font-size: 22px; color: var(--md-sys-color-on-surface-variant); }
-
-/* ============ Main Content (Google Discover / Feed) ============ */
-.main-content {
-  padding-top: calc(var(--header-h) + 1.5rem);
-  padding-bottom: max(2.5rem, var(--safe-b));
-  padding-inline: max(var(--pad-x), var(--safe-r)) max(var(--pad-x), var(--safe-l));
-  background-color: var(--md-sys-color-surface);
-  width: 100%;
-}
-
-.posts-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
+.mobile-nav a { color: var(--md-sys-color-on-surface); text-decoration: none; display: flex; align-items: center; gap: 0.75rem; padding: 0.9rem 1rem; border-radius: var(--shape-full); min-height: 48px; font-weight: 500; transition: background-color var(--md-sys-motion-duration-short); }
+.mobile-nav a:hover, .mobile-nav a:focus-visible { background-color: var(--md-sys-color-surface-container); }
+.mobile-nav a .material-symbols-outlined { font-size: 22px; color: var(--md-sys-color-on-surface-variant); pointer-events: none; }
+.main-content { padding-top: calc(var(--header-h) + 1.5rem); padding-bottom: max(2.5rem, var(--safe-b)); padding-inline: max(var(--pad-x), var(--safe-r)) max(var(--pad-x), var(--safe-l)); background-color: var(--md-sys-color-surface); width: 100%; }
+.posts-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 1rem; }
 .posts-list li { border-radius: var(--shape-lg); }
-
-/* Hero Card (Material 3 Filled Card with Image) */
-.post-card--hero {
-  display: block;
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--shape-lg);
-  text-decoration: none;
-  color: #ffffff;
-  background-color: var(--md-sys-color-surface-container-highest);
-  transform: none;
-  transition: box-shadow var(--md-sys-motion-duration-short), transform var(--md-sys-motion-duration-short);
-  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-}
-.post-card--hero:hover {
-  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-  transform: translateY(-2px);
-}
-.post-card--hero img {
-  width: 100%;
-  height: auto;
-  display: block;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  transition: transform var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard);
-}
+.post-card--hero { display: block; position: relative; overflow: hidden; border-radius: var(--shape-lg); text-decoration: none; color: #ffffff; background-color: var(--md-sys-color-surface-container-highest); transition: box-shadow var(--md-sys-motion-duration-short), transform var(--md-sys-motion-duration-short); box-shadow: 0 1px 3px rgba(0,0,0,0.08); -webkit-tap-highlight-color: transparent; }
+.post-card--hero:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.15); transform: translateY(-2px); }
+.post-card--hero:focus-visible { outline: 3px solid var(--md-sys-color-primary); outline-offset: 3px; }
+.post-card--hero img { width: 100%; height: auto; display: block; aspect-ratio: 1 / 1; object-fit: cover; transition: transform var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard); }
 .post-card--hero:hover img { transform: scale(1.04); }
-
-.post-card--hero.post-card--fallback { background-color: #1f1f1f; }
+.post-card--hero.post-card--fallback { background-color: var(--md-sys-color-inverse-surface); }
 .post-card--hero.post-card--fallback img { object-fit: contain; padding: 3rem; }
 .post-card--hero.post-card--fallback:hover img { transform: none; }
-
-@supports not (aspect-ratio: 1 / 1) {
-  .post-card--hero { position: relative; padding-top: 100%; }
-  .post-card--hero img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
-}
-
-.post-badge {
-  position: absolute;
-  top: 1rem;
-  inset-inline-start: 1rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background-color: var(--md-sys-color-primary);
-  color: var(--md-sys-color-on-primary);
-  font-size: 0.7rem;
-  font-weight: 600;
-  line-height: 1;
-  padding: 0.35rem 0.75rem;
-  border-radius: var(--shape-full);
-  z-index: 3;
-  pointer-events: none;
-  letter-spacing: 0.02em;
-}
-
-.post-overlay {
-  position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 1rem 1.25rem 1.25rem;
-  background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.45) 45%, rgba(0,0,0,0) 75%);
-  pointer-events: none;
-  z-index: 2;
-}
-.post-title {
-  color: #ffffff;
-  font-size: 1.25rem;
-  font-weight: 600;
-  line-height: 1.45;
-  text-shadow: 0 1px 4px rgba(0,0,0,0.5);
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  text-align: start;
-}
-
-/* List Cards (Material 3 Outlined / Filled Card style) */
-.post-card {
-  display: block;
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--shape-lg);
-  text-decoration: none;
-  color: var(--md-sys-color-on-surface);
-  background-color: var(--md-sys-color-surface);
-  border: 1px solid var(--md-sys-color-outline-variant);
-  transition: background-color var(--md-sys-motion-duration-short), border-color var(--md-sys-motion-duration-short), box-shadow var(--md-sys-motion-duration-short);
-  -webkit-tap-highlight-color: transparent;
-}
-.post-card:hover {
-  background-color: var(--md-sys-color-surface-container);
-  border-color: var(--md-sys-color-outline);
-  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
-}
+@supports not (aspect-ratio: 1 / 1) { .post-card--hero { position: relative; padding-top: 100%; } .post-card--hero img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; } }
+.post-badge { position: absolute; top: 1rem; inset-inline-start: 1rem; display: inline-flex; align-items: center; justify-content: center; background-color: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); font-size: 0.7rem; font-weight: 600; line-height: 1; padding: 0.35rem 0.75rem; border-radius: var(--shape-full); z-index: 3; pointer-events: none; letter-spacing: 0.02em; }
+.post-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 1rem 1.25rem 1.25rem; background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.45) 45%, rgba(0,0,0,0) 75%); pointer-events: none; z-index: 2; }
+.post-title { color: #ffffff; font-size: 1.25rem; font-weight: 600; line-height: 1.45; text-shadow: 0 1px 4px rgba(0,0,0,0.5); display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; text-align: start; }
+.post-card { display: block; position: relative; overflow: hidden; border-radius: var(--shape-lg); text-decoration: none; color: var(--md-sys-color-on-surface); background-color: var(--md-sys-color-surface); border: 1px solid var(--md-sys-color-outline-variant); transition: background-color var(--md-sys-motion-duration-short), border-color var(--md-sys-motion-duration-short), box-shadow var(--md-sys-motion-duration-short); -webkit-tap-highlight-color: transparent; }
+.post-card:hover { background-color: var(--md-sys-color-surface-container); border-color: var(--md-sys-color-outline); box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
 .post-card:focus-visible { outline: 3px solid var(--md-sys-color-primary); outline-offset: 3px; }
-
-.post-text {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 1rem 1.1rem;
-  min-height: 64px;
-}
-
-.post-title-text {
-  color: var(--md-sys-color-on-surface);
-  font-size: 1rem;
-  font-weight: 500;
-  line-height: 1.55;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  flex: 1;
-  transition: color var(--md-sys-motion-duration-short);
-}
-
-.post-card .post-source-icon {
-  flex-shrink: 0;
-  color: var(--md-sys-color-on-surface-variant);
-  font-size: 20px;
-  opacity: 0.7;
-}
-
-/* ============ Load More Button (Material 3 Filled Tonal Button) ============ */
-.load-more-wrap {
-  display: flex;
-  justify-content: center;
-  margin-top: 2rem;
-}
-.load-more-btn {
-  font-family: inherit;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.85rem 2.5rem;
-  background-color: var(--md-sys-color-surface-container-high);
-  color: var(--md-sys-color-on-surface);
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 0.95rem;
-  line-height: 1.4;
-  border-radius: var(--shape-full);
-  border: 0;
-  cursor: pointer;
-  min-height: 48px;
-  transition: background-color var(--md-sys-motion-duration-short), transform var(--md-sys-motion-duration-short);
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
-}
-.load-more-btn .material-symbols-outlined { font-size: 20px; }
+.post-text { display: flex; align-items: center; gap: 0.75rem; padding: 1rem 1.1rem; min-height: 64px; }
+.post-title-text { color: var(--md-sys-color-on-surface); font-size: 1rem; font-weight: 500; line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; flex: 1; transition: color var(--md-sys-motion-duration-short); }
+.post-card:hover .post-title-text { color: var(--md-sys-color-primary); }
+.post-source-icon { flex-shrink: 0; color: var(--md-sys-color-on-surface-variant); font-size: 20px; opacity: 0.7; pointer-events: none; }
+.load-more-wrap { display: flex; justify-content: center; margin-top: 2rem; }
+.load-more-btn { font-family: inherit; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.85rem 2.5rem; background-color: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-on-surface); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4; border-radius: var(--shape-full); border: 0; cursor: pointer; min-height: 48px; transition: background-color var(--md-sys-motion-duration-short), transform var(--md-sys-motion-duration-short); -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.load-more-btn .material-symbols-outlined { font-size: 20px; pointer-events: none; }
 .load-more-btn:hover { background-color: var(--md-sys-color-surface-container-highest); }
 .load-more-btn:active { transform: scale(0.97); }
-
-/* ============ Motion Preferences ============ */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-/* ============ Responsive Refinements ============ */
-@media (min-width: 600px) {
-  :root { --header-h: 4.25rem; }
-  .post-card--hero img { aspect-ratio: 16 / 9; }
-  .post-title { font-size: 1.4rem; }
-  .main-content { padding-top: calc(var(--header-h) + 2rem); }
-}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+@media (min-width: 600px) { :root { --header-h: 4.25rem; } .post-card--hero img { aspect-ratio: 16 / 9; } .post-title { font-size: 1.4rem; } .main-content { padding-top: calc(var(--header-h) + 2rem); } }
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">پرش به محتوا</a>
 <div class="page-wrapper">
-  <input type="checkbox" id="menu-toggle" class="sr-only" aria-label="باز و بسته کردن منو">
-
-  <header class="site-header">
-    <div class="header-inner" id="headerDefault">
-      <div class="header-actions">
-        <label for="menu-toggle" class="icon-btn" aria-label="منو" role="button" tabindex="0">
-          <span class="material-symbols-outlined">menu</span>
-        </label>
-        <button type="button" class="icon-btn" id="searchToggle" aria-label="باز کردن جستجو" aria-expanded="false" aria-controls="headerSearch">
-          <span class="material-symbols-outlined">search</span>
-        </button>
-      </div>
-      <a href="https://blunder.ir/" class="brand" aria-label="صفحه اصلی بلاندر">
-        <img src="https://blunder.ir/blog/logo.svg" alt="بلاندر" width="144" height="40" fetchpriority="high" decoding="async">
-      </a>
-    </div>
-
-    <div class="header-search" id="headerSearch" hidden>
-      <form action="https://blunder.ir/search" method="get" class="header-search-form" role="search">
-        <button type="button" class="icon-btn" id="searchClose" aria-label="بستن جستجو">
-          <span class="material-symbols-outlined">close</span>
-        </button>
-        <div class="live-search-wrapper">
-          <label for="liveSearch" class="sr-only">جستجو</label>
-          <input type="search" id="liveSearch" name="q" class="live-search-input" placeholder="جستجو در بلاندر..." autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="liveSearchResults" aria-autocomplete="list" aria-haspopup="listbox">
-          <button type="button" id="searchClearBtn" class="search-clear-btn" aria-label="پاک کردن جستجو" hidden>
-            <span class="material-symbols-outlined" style="font-size:20px;">cancel</span>
-          </button>
-          <ul class="live-search-results" id="liveSearchResults" role="listbox" aria-label="نتایج جستجو" hidden></ul>
-          <div id="liveSearchStatus" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
-        </div>
-        <button type="submit" class="sr-only">جستجو</button>
-      </form>
-    </div>
-  </header>
-
-  <nav class="mobile-nav" aria-label="منوی اصلی">
-    <ul role="list">
-      <li><a href="https://blunder.ir/"><span class="material-symbols-outlined">home</span>صفحه اصلی</a></li>
-      <li><a href="https://blunder.ir/blog"><span class="material-symbols-outlined">article</span>وبلاگ بلاندر</a></li>
-    </ul>
-  </nav>
-
-  <main id="main" class="main-content" tabindex="-1">
-    <h1 class="sr-only">بلاندر</h1>
-    <h2 class="sr-only">آخرین پست‌های بلاندر</h2>
-
-    <ul class="posts-list" id="postsList" role="list">
-      {%- for post in site.posts limit:20 -%}
-        <li>
-        {%- if forloop.first -%}
-          {%- if hero_img != '' -%}
-            <a href="https://blunder.ir{{ post.url | escape }}" class="post-card--hero" aria-label="{{ post.title | escape }}">
-              <img src="{{ hero_img | escape }}" alt="" fetchpriority="high" decoding="async" width="800" height="800">
-              <span class="post-badge">جدیدترین</span>
-              <span class="post-overlay">
-                <span class="post-title">{{ post.title | escape }}</span>
-              </span>
-            </a>
-          {%- else -%}
-            <a href="https://blunder.ir{{ post.url | escape }}" class="post-card--hero post-card--fallback" aria-label="{{ post.title | escape }}">
-              <img src="https://blunder.ir/blog/icon.svg" alt="" fetchpriority="high" decoding="async" width="800" height="800">
-              <span class="post-badge">جدیدترین</span>
-              <span class="post-overlay">
-                <span class="post-title">{{ post.title | escape }}</span>
-              </span>
-            </a>
-          {%- endif -%}
-        {%- else -%}
-          <a href="https://blunder.ir{{ post.url | escape }}" class="post-card">
-            <span class="post-text">
-              <span class="post-title-text">{{ post.title | escape }}</span>
-              <span class="material-symbols-outlined post-source-icon">chevron_left</span>
-            </span>
-          </a>
-        {%- endif -%}
-        </li>
-      {%- endfor -%}
-    </ul>
-
-    {%- if site.posts.size > 0 -%}
-    <div class="load-more-wrap">
-      <a href="https://blunder.ir/blog" id="loadMoreBtn" class="load-more-btn" data-total="{{ site.posts.size }}">
-        مقالات بیشتر
-        <span class="material-symbols-outlined">expand_more</span>
-      </a>
-    </div>
-    {%- endif -%}
-  </main>
+<header class="site-header">
+<div class="header-inner" id="headerDefault">
+<div class="header-actions">
+<button type="button" class="icon-btn" id="menuBtn" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mobileNav"><span class="material-symbols-outlined" aria-hidden="true">menu</span></button>
+<button type="button" class="icon-btn" id="searchToggle" aria-label="باز کردن جستجو" aria-expanded="false" aria-controls="headerSearch"><span class="material-symbols-outlined" aria-hidden="true">search</span></button>
 </div>
-
+<a href="https://blunder.ir/" class="brand" aria-label="صفحه اصلی بلاندر"><img src="https://blunder.ir/blog/logo.svg" alt="" width="144" height="40" fetchpriority="high" decoding="async"></a>
+</div>
+<div class="header-search" id="headerSearch" hidden>
+<form action="https://blunder.ir/search" method="get" class="header-search-form" role="search">
+<button type="button" class="icon-btn" id="searchClose" aria-label="بستن جستجو"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+<div class="live-search-wrapper">
+<label for="liveSearch" class="sr-only">جستجو</label>
+<input type="search" id="liveSearch" name="q" class="live-search-input" placeholder="جستجو در بلاندر..." autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="liveSearchResults" aria-autocomplete="list" aria-haspopup="listbox">
+<button type="button" id="searchClearBtn" class="search-clear-btn" aria-label="پاک کردن جستجو" hidden><span class="material-symbols-outlined" aria-hidden="true">cancel</span></button>
+<ul class="live-search-results" id="liveSearchResults" role="listbox" aria-label="نتایج جستجو" hidden></ul>
+<div id="liveSearchStatus" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+</div>
+<button type="submit" class="sr-only">جستجو</button>
+</form>
+</div>
+</header>
+<nav class="mobile-nav" id="mobileNav" aria-label="منوی اصلی">
+<ul role="list">
+<li><a href="https://blunder.ir/"><span class="material-symbols-outlined" aria-hidden="true">home</span>صفحه اصلی</a></li>
+<li><a href="https://blunder.ir/blog"><span class="material-symbols-outlined" aria-hidden="true">article</span>وبلاگ بلاندر</a></li>
+</ul>
+</nav>
+<main id="main" class="main-content" tabindex="-1">
+<h1 class="sr-only">بلاندر</h1>
+<h2 class="sr-only">آخرین پست‌های بلاندر</h2>
+<ul class="posts-list" id="postsList" role="list">
+{%- for post in site.posts limit:20 -%}
+<li>
+{%- if forloop.first -%}
+{%- if hero_img != '' -%}
+<a href="https://blunder.ir{{ post.url | escape }}" class="post-card--hero" aria-label="{{ post.title | escape }}">
+<img src="{{ hero_img | escape }}" alt="" fetchpriority="high" decoding="async" width="800" height="800">
+<span class="post-badge">جدیدترین</span>
+<span class="post-overlay"><span class="post-title">{{ post.title | escape }}</span></span>
+</a>
+{%- else -%}
+<a href="https://blunder.ir{{ post.url | escape }}" class="post-card--hero post-card--fallback" aria-label="{{ post.title | escape }}">
+<img src="https://blunder.ir/blog/icon.svg" alt="" fetchpriority="high" decoding="async" width="800" height="800">
+<span class="post-badge">جدیدترین</span>
+<span class="post-overlay"><span class="post-title">{{ post.title | escape }}</span></span>
+</a>
+{%- endif -%}
+{%- else -%}
+<a href="https://blunder.ir{{ post.url | escape }}" class="post-card">
+<span class="post-text">
+<span class="post-title-text">{{ post.title | escape }}</span>
+<span class="material-symbols-outlined post-source-icon" aria-hidden="true">chevron_left</span>
+</span>
+</a>
+{%- endif -%}
+</li>
+{%- endfor -%}
+</ul>
+{%- if site.posts.size > 0 -%}
+<div class="load-more-wrap">
+<a href="https://blunder.ir/blog" id="loadMoreBtn" class="load-more-btn" data-total="{{ site.posts.size }}">مقالات بیشتر<span class="material-symbols-outlined" aria-hidden="true">expand_more</span></a>
+</div>
+{%- endif -%}
+</main>
+</div>
 <script type="application/json" id="postsData">
 [
 {%- for post in site.posts -%}
@@ -789,376 +236,384 @@ html.nav-open, html.nav-open body { overflow: hidden; }
 {%- endfor -%}
 ]
 </script>
-
 <script>
 (function () {
-  'use strict';
-  var byId = function (id) { return document.getElementById(id); };
-  var searchInput = byId('liveSearch');
-  var resultsBox = byId('liveSearchResults');
-  var clearBtn = byId('searchClearBtn');
-  var liveStatus = byId('liveSearchStatus');
-  var menuToggle = byId('menu-toggle');
-  var postsList = byId('postsList');
-  var loadMoreBtn = byId('loadMoreBtn');
-  var searchToggle = byId('searchToggle');
-  var searchClose = byId('searchClose');
-  var headerDefault = byId('headerDefault');
-  var headerSearch = byId('headerSearch');
-  var debounceTimer = null;
-  var statusTimer = null;
-  var DEBOUNCE_MS = 200;
-  var MAX_RESULTS = 10;
-  var idCounter = 0;
-  var optionEls = [];
-  var activeIndex = -1;
-  var postsCache = null;
-
-  function matchesSelector(el, selector) {
-    if (!el || el.nodeType !== 1) return false;
-    var fn = el.matches || el.webkitMatchesSelector || el.mozMatchesSelector || el.msMatchesSelector;
-    return fn ? fn.call(el, selector) : false;
-  }
-  function findClosest(el, selector) {
-    if (!el || el.nodeType !== 1) return null;
-    if (typeof el.closest === 'function') return el.closest(selector);
-    var curr = el;
-    while (curr && curr.nodeType === 1) {
-      if (matchesSelector(curr, selector)) return curr;
-      curr = curr.parentElement;
-    }
-    return null;
-  }
-
-  var searchForm = searchInput ? findClosest(searchInput, 'form') : null;
-  var SEARCH_URL = searchForm ? (searchForm.getAttribute('action') || 'https://blunder.ir/search') : 'https://blunder.ir/search';
-
-  function foldChar(ch) {
-    var c = ch.charCodeAt(0);
-    if (c >= 0x06F0 && c <= 0x06F9) return String.fromCharCode(c - 0x06F0 + 48);
-    if (c >= 0x0660 && c <= 0x0669) return String.fromCharCode(c - 0x0660 + 48);
-    if (c === 0x064A || c === 0x0649 || c === 0x06CC || c === 0x0626) return '\u06CC';
-    if (c === 0x0643 || c === 0x06A9) return '\u06A9';
-    if (c === 0x0623 || c === 0x0625 || c === 0x0622 || c === 0x0671) return '\u0627';
-    if (c === 0x0629) return '\u0647';
-    if (c === 0x0624) return '\u0648';
-    if (c >= 0x064B && c <= 0x0652) return '';
-    if (c === 0x0640 || c === 0x200C || c === 0x200D || c === 0x200E || c === 0x200F) return '';
-    if (c === 32 || c === 9 || c === 10 || c === 13 || c === 0x00A0) return '';
-    var lower = ch.toLowerCase();
-    return lower.length === 1 ? lower : ch;
-  }
-  function fold(s) {
-    s = String(s);
-    var out = '';
-    for (var i = 0; i < s.length; i++) { out += foldChar(s.charAt(i)); }
-    return out;
-  }
-
-  function getPosts() {
-    if (postsCache !== null) return postsCache;
-    var el = byId('postsData');
-    var raw = el ? el.textContent : '[]';
-    var arr = [];
-    try {
-      var parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) {
-        for (var i = 0; i < parsed.length; i++) {
-          var p = parsed[i];
-          if (p && typeof p.t === 'string' && typeof p.u === 'string' && p.t && p.u) {
-            arr.push({ title: p.t, url: p.u, folded: fold(p.t) });
-          }
-        }
-      }
-    } catch (err) {}
-    postsCache = arr;
-    if (el) el.textContent = '';
-    return arr;
-  }
-
-  function announce(msg) {
-    if (!liveStatus) return;
-    clearTimeout(statusTimer);
-    statusTimer = setTimeout(function () { liveStatus.textContent = msg; }, 300);
-  }
-
-  function closeResults() {
-    if (!resultsBox || resultsBox.hidden) return;
-    resultsBox.hidden = true;
-    resultsBox.innerHTML = '';
-    optionEls = [];
-    activeIndex = -1;
-    if (searchInput) {
-      searchInput.setAttribute('aria-expanded', 'false');
-      searchInput.removeAttribute('aria-activedescendant');
-    }
-  }
-
-  function setActiveOption(idx) {
-    if (!optionEls.length || !searchInput) return;
-    if (activeIndex >= 0 && optionEls[activeIndex]) {
-      optionEls[activeIndex].setAttribute('aria-selected', 'false');
-    }
-    activeIndex = idx;
-    if (activeIndex < 0) {
-      searchInput.removeAttribute('aria-activedescendant');
-      return;
-    }
-    var el = optionEls[activeIndex];
-    if (!el) return;
-    el.setAttribute('aria-selected', 'true');
-    searchInput.setAttribute('aria-activedescendant', el.id);
-    if (resultsBox) {
-      var boxRect = resultsBox.getBoundingClientRect();
-      var elRect = el.getBoundingClientRect();
-      if (elRect.top < boxRect.top) { resultsBox.scrollTop -= (boxRect.top - elRect.top); }
-      else if (elRect.bottom > boxRect.bottom) { resultsBox.scrollTop += (elRect.bottom - boxRect.bottom); }
-    }
-  }
-
-  function renderResults(rawTerm) {
-    if (!resultsBox || !searchInput) return;
-    var term = fold(rawTerm);
-    resultsBox.innerHTML = '';
-    optionEls = [];
-    activeIndex = -1;
-    searchInput.removeAttribute('aria-activedescendant');
-    if (!term) { closeResults(); announce(''); return; }
-
-    var allPosts = getPosts();
-    var matched = [];
-    for (var i = 0; i < allPosts.length; i++) {
-      if (allPosts[i].folded.indexOf(term) !== -1) matched.push(allPosts[i]);
-    }
-    var total = matched.length;
-    var limited = matched.slice(0, MAX_RESULTS);
-
-    if (total === 0) {
-      var empty = document.createElement('li');
-      empty.className = 'no-result';
-      empty.setAttribute('role', 'option');
-      empty.setAttribute('aria-disabled', 'true');
-      empty.setAttribute('aria-selected', 'false');
-      empty.textContent = 'هیچ مطلبی یافت نشد';
-      resultsBox.appendChild(empty);
-    } else {
-      var frag = document.createDocumentFragment();
-      for (var k = 0; k < limited.length; k++) {
-        var item = limited[k];
-        var li = document.createElement('li');
-        li.setAttribute('role', 'option');
-        li.id = 'search-opt-' + (idCounter++);
-        li.setAttribute('aria-selected', 'false');
-        var a = document.createElement('a');
-        a.href = item.url;
-        a.tabIndex = -1;
-        a.textContent = item.title;
-        li.appendChild(a);
-        frag.appendChild(li);
-        optionEls.push(li);
-      }
-      if (total > MAX_RESULTS) {
-        var more = document.createElement('li');
-        more.className = 'more-result';
-        more.setAttribute('role', 'option');
-        more.id = 'search-opt-' + (idCounter++);
-        more.setAttribute('aria-selected', 'false');
-        var moreA = document.createElement('a');
-        moreA.href = SEARCH_URL + '?q=' + encodeURIComponent(rawTerm);
-        moreA.textContent = 'نمایش همهٔ ' + total + ' نتیجه';
-        moreA.tabIndex = -1;
-        more.appendChild(moreA);
-        frag.appendChild(more);
-        optionEls.push(more);
-      }
-      resultsBox.appendChild(frag);
-    }
-    resultsBox.hidden = false;
-    searchInput.setAttribute('aria-expanded', 'true');
-    announce(total === 0 ? 'نتیجه‌ای یافت نشد' : total + ' نتیجه یافت شد');
-  }
-
-  function openSearchPanel() {
-    if (!headerDefault || !headerSearch) return;
-    if (menuToggle && menuToggle.checked) {
-      menuToggle.checked = false;
-      document.documentElement.classList.remove('nav-open');
-    }
-    headerDefault.hidden = true;
-    headerSearch.hidden = false;
-    if (searchToggle) searchToggle.setAttribute('aria-expanded', 'true');
-    if (searchInput) searchInput.focus();
-  }
-
-  function closeSearchPanel() {
-    if (!headerDefault || !headerSearch) return;
-    headerSearch.hidden = true;
-    headerDefault.hidden = false;
-    if (searchInput) searchInput.value = '';
-    closeResults();
-    if (clearBtn) clearBtn.hidden = true;
-    announce('');
-    if (searchToggle) {
-      searchToggle.setAttribute('aria-expanded', 'false');
-      searchToggle.focus();
-    }
-  }
-
-  if (searchToggle) searchToggle.addEventListener('click', openSearchPanel);
-  if (searchClose) searchClose.addEventListener('click', closeSearchPanel);
-
-  if (searchInput) {
-    searchInput.addEventListener('input', function () {
-      clearTimeout(debounceTimer);
-      var val = searchInput.value;
-      debounceTimer = setTimeout(function () { renderResults(val); }, DEBOUNCE_MS);
-      if (clearBtn) clearBtn.hidden = val === '';
-    });
-    searchInput.addEventListener('focus', function () {
-      var val = searchInput.value;
-      if (clearBtn) clearBtn.hidden = val === '';
-      if (fold(val)) renderResults(val);
-    });
-    searchInput.addEventListener('keydown', function (e) {
-      if (e.isComposing) return;
-      var key = e.key;
-      if (key === 'ArrowDown' || key === 'Down') {
-        if (!optionEls.length) return;
-        e.preventDefault();
-        setActiveOption(activeIndex + 1 >= optionEls.length ? 0 : activeIndex + 1);
-        return;
-      }
-      if (key === 'ArrowUp' || key === 'Up') {
-        if (!optionEls.length) return;
-        e.preventDefault();
-        setActiveOption(activeIndex - 1 < 0 ? optionEls.length - 1 : activeIndex - 1);
-        return;
-      }
-      if (key === 'Enter') {
-        if (activeIndex >= 0 && optionEls[activeIndex]) {
-          e.preventDefault();
-          var activeLink = optionEls[activeIndex].querySelector('a');
-          if (activeLink) activeLink.click();
-        }
-        return;
-      }
-      if (key === 'Escape' || key === 'Esc') {
-        if (resultsBox && !resultsBox.hidden) {
-          e.preventDefault();
-          if (typeof e.stopPropagation === 'function') e.stopPropagation();
-          closeResults();
-          announce('');
-        }
-      }
-    });
-  }
-
-  if (clearBtn) {
-    clearBtn.addEventListener('click', function () {
-      if (!searchInput) return;
-      searchInput.value = '';
-      searchInput.focus();
-      closeResults();
-      clearBtn.hidden = true;
-      announce('');
-    });
-  }
-
-  document.addEventListener('click', function (e) {
-    var t = e.target;
-    if (!t || !findClosest(t, '.live-search-wrapper')) { closeResults(); }
-  });
-
-  if (menuToggle) {
-    menuToggle.addEventListener('change', function () {
-      document.documentElement.classList.toggle('nav-open', menuToggle.checked);
-    });
-    window.addEventListener('pageshow', function (e) {
-      if (e && e.persisted) {
-        menuToggle.checked = false;
-        document.documentElement.classList.remove('nav-open');
-        if (headerDefault) headerDefault.hidden = false;
-        if (headerSearch) headerSearch.hidden = true;
-      }
-    });
-  }
-
-  document.addEventListener('keydown', function (e) {
-    if (e.isComposing) return;
-    if (e.key !== 'Escape' && e.key !== 'Esc') return;
-    if (headerSearch && !headerSearch.hidden) { closeSearchPanel(); return; }
-    if (menuToggle && menuToggle.checked) {
-      menuToggle.checked = false;
-      document.documentElement.classList.remove('nav-open');
-    }
-  });
-
-  var navLinks = document.querySelectorAll('.mobile-nav a');
-  for (var n = 0; n < navLinks.length; n++) {
-    navLinks[n].addEventListener('click', function () {
-      if (menuToggle) menuToggle.checked = false;
-      document.documentElement.classList.remove('nav-open');
-    });
-  }
-
-  function createTextCard(post) {
-    var a = document.createElement('a');
-    a.href = post.url;
-    a.className = 'post-card';
-    var text = document.createElement('span');
-    text.className = 'post-text';
-    var title = document.createElement('span');
-    title.className = 'post-title-text';
-    title.textContent = post.title;
-    var icon = document.createElement('span');
-    icon.className = 'material-symbols-outlined post-source-icon';
-    icon.textContent = 'chevron_left';
-    text.appendChild(title);
-    text.appendChild(icon);
-    a.appendChild(text);
-    return a;
-  }
-
-  if (loadMoreBtn && postsList) {
-    var currentIndex = postsList.children.length;
-    var step = 10;
-    var totalFromAttr = parseInt(loadMoreBtn.getAttribute('data-total'), 10);
-    var currentTotal = isNaN(totalFromAttr) ? -1 : totalFromAttr;
-    var archiveHref = loadMoreBtn.getAttribute('href') || 'https://blunder.ir/blog';
-
-    function updateLoadBtn() {
-      if (currentTotal >= 0 && currentIndex >= currentTotal) {
-        loadMoreBtn.setAttribute('href', archiveHref);
-        loadMoreBtn.setAttribute('data-expanded', 'true');
-      }
-    }
-    updateLoadBtn();
-
-    loadMoreBtn.addEventListener('click', function (e) {
-      if (loadMoreBtn.getAttribute('data-expanded') === 'true') return;
-      var allPosts = getPosts();
-      currentTotal = allPosts.length;
-      if (currentIndex >= allPosts.length) { updateLoadBtn(); return; }
-      if (e && typeof e.preventDefault === 'function') e.preventDefault();
-      var endIndex = Math.min(currentIndex + step, allPosts.length);
-      var frag = document.createDocumentFragment();
-      for (var i = currentIndex; i < endIndex; i++) {
-        var post = allPosts[i];
-        if (!post) continue;
-        var li = document.createElement('li');
-        li.appendChild(createTextCard(post));
-        frag.appendChild(li);
-      }
-      var firstNew = frag.firstChild;
-      postsList.appendChild(frag);
-      currentIndex = endIndex;
-      updateLoadBtn();
-      if (firstNew) {
-        var newLink = firstNew.querySelector('a');
-        if (newLink) newLink.focus();
-      }
-    });
-  }
+'use strict';
+var byId = function (id) { return document.getElementById(id); };
+var searchInput = byId('liveSearch');
+var resultsBox = byId('liveSearchResults');
+var clearBtn = byId('searchClearBtn');
+var liveStatus = byId('liveSearchStatus');
+var postsList = byId('postsList');
+var loadMoreBtn = byId('loadMoreBtn');
+var searchToggle = byId('searchToggle');
+var searchClose = byId('searchClose');
+var menuBtn = byId('menuBtn');
+var headerDefault = byId('headerDefault');
+var headerSearch = byId('headerSearch');
+var mobileNav = byId('mobileNav');
+var root = document.documentElement;
+var debounceTimer = null;
+var statusTimer = null;
+var DEBOUNCE_MS = 200;
+var MAX_RESULTS = 10;
+var idCounter = 0;
+var optionEls = [];
+var activeIndex = -1;
+var postsCache = null;
+function matchesSelector(el, selector) {
+if (!el || el.nodeType !== 1) return false;
+var fn = el.matches || el.webkitMatchesSelector || el.mozMatchesSelector || el.msMatchesSelector;
+return fn ? fn.call(el, selector) : false;
+}
+function findClosest(el, selector) {
+if (!el || el.nodeType !== 1) return null;
+if (typeof el.closest === 'function') return el.closest(selector);
+var curr = el;
+while (curr && curr.nodeType === 1) {
+if (matchesSelector(curr, selector)) return curr;
+curr = curr.parentElement;
+}
+return null;
+}
+var searchForm = searchInput ? findClosest(searchInput, 'form') : null;
+var SEARCH_URL = searchForm ? (searchForm.getAttribute('action') || 'https://blunder.ir/search') : 'https://blunder.ir/search';
+function foldChar(ch) {
+var c = ch.charCodeAt(0);
+if (c >= 0x06F0 && c <= 0x06F9) return String.fromCharCode(c - 0x06F0 + 48);
+if (c >= 0x0660 && c <= 0x0669) return String.fromCharCode(c - 0x0660 + 48);
+if (c === 0x064A || c === 0x0649 || c === 0x06CC || c === 0x0626) return '\u06CC';
+if (c === 0x0643 || c === 0x06A9) return '\u06A9';
+if (c === 0x0623 || c === 0x0625 || c === 0x0622 || c === 0x0671) return '\u0627';
+if (c === 0x0629) return '\u0647';
+if (c === 0x0624) return '\u0648';
+if (c >= 0x064B && c <= 0x0652) return '';
+if (c === 0x0640 || c === 0x200C || c === 0x200D || c === 0x200E || c === 0x200F) return '';
+if (c === 32 || c === 9 || c === 10 || c === 13 || c === 0x00A0) return '';
+var lower = ch.toLowerCase();
+return lower.length === 1 ? lower : ch;
+}
+function fold(s) {
+s = String(s);
+var out = '';
+for (var i = 0; i < s.length; i++) { out += foldChar(s.charAt(i)); }
+return out;
+}
+function getPosts() {
+if (postsCache !== null) return postsCache;
+var el = byId('postsData');
+var raw = el ? el.textContent : '[]';
+var arr = [];
+try {
+var parsed = JSON.parse(raw);
+if (Array.isArray(parsed)) {
+for (var i = 0; i < parsed.length; i++) {
+var p = parsed[i];
+if (p && typeof p.t === 'string' && typeof p.u === 'string' && p.t && p.u) {
+arr.push({ title: p.t, url: p.u, folded: fold(p.t) });
+}
+}
+}
+} catch (err) {}
+postsCache = arr;
+if (el) el.textContent = '';
+return arr;
+}
+function announce(msg) {
+if (!liveStatus) return;
+clearTimeout(statusTimer);
+statusTimer = setTimeout(function () { liveStatus.textContent = msg; }, 300);
+}
+function getMenuFocusables() {
+var brandLink = document.querySelector('.site-header .brand');
+var navLinksArr = mobileNav ? Array.prototype.slice.call(mobileNav.querySelectorAll('a[href]')) : [];
+var arr = [menuBtn, searchToggle, brandLink].concat(navLinksArr);
+return arr.filter(function (el) { return el && el.getClientRects().length > 0; });
+}
+function openMenu() {
+root.classList.add('nav-open');
+if (menuBtn) {
+menuBtn.setAttribute('aria-expanded', 'true');
+menuBtn.setAttribute('aria-label', 'بستن منو');
+}
+var firstLink = mobileNav && mobileNav.querySelector('a');
+if (firstLink) firstLink.focus();
+}
+function closeMenu() {
+root.classList.remove('nav-open');
+if (menuBtn) {
+menuBtn.setAttribute('aria-expanded', 'false');
+menuBtn.setAttribute('aria-label', 'باز کردن منو');
+}
+}
+if (menuBtn) {
+menuBtn.addEventListener('click', function () {
+if (root.classList.contains('nav-open')) { closeMenu(); menuBtn.focus(); }
+else { openMenu(); }
+});
+}
+var navLinks = document.querySelectorAll('.mobile-nav a');
+for (var n = 0; n < navLinks.length; n++) {
+navLinks[n].addEventListener('click', closeMenu);
+}
+function closeResults() {
+if (!resultsBox || resultsBox.hidden) return;
+resultsBox.hidden = true;
+resultsBox.innerHTML = '';
+optionEls = [];
+activeIndex = -1;
+if (searchInput) {
+searchInput.setAttribute('aria-expanded', 'false');
+searchInput.removeAttribute('aria-activedescendant');
+}
+}
+function setActiveOption(idx) {
+if (!optionEls.length || !searchInput) return;
+if (activeIndex >= 0 && optionEls[activeIndex]) {
+optionEls[activeIndex].setAttribute('aria-selected', 'false');
+}
+activeIndex = idx;
+if (activeIndex < 0) {
+searchInput.removeAttribute('aria-activedescendant');
+return;
+}
+var el = optionEls[activeIndex];
+if (!el) return;
+el.setAttribute('aria-selected', 'true');
+searchInput.setAttribute('aria-activedescendant', el.id);
+try { el.scrollIntoView({ block: 'nearest' }); } catch (err) { el.scrollIntoView(false); }
+}
+function renderResults(rawTerm) {
+if (!resultsBox || !searchInput) return;
+var term = fold(rawTerm);
+resultsBox.innerHTML = '';
+optionEls = [];
+activeIndex = -1;
+searchInput.removeAttribute('aria-activedescendant');
+if (!term) { closeResults(); announce(''); return; }
+var allPosts = getPosts();
+var matched = [];
+for (var i = 0; i < allPosts.length; i++) {
+if (allPosts[i].folded.indexOf(term) !== -1) matched.push(allPosts[i]);
+}
+var total = matched.length;
+var limited = matched.slice(0, MAX_RESULTS);
+if (total === 0) {
+var empty = document.createElement('li');
+empty.className = 'no-result';
+empty.setAttribute('role', 'presentation');
+empty.textContent = 'هیچ مطلبی یافت نشد';
+resultsBox.appendChild(empty);
+} else {
+var frag = document.createDocumentFragment();
+for (var k = 0; k < limited.length; k++) {
+var item = limited[k];
+var li = document.createElement('li');
+li.setAttribute('role', 'option');
+li.id = 'search-opt-' + (idCounter++);
+li.setAttribute('aria-selected', 'false');
+var a = document.createElement('a');
+a.href = item.url;
+a.tabIndex = -1;
+a.textContent = item.title;
+li.appendChild(a);
+frag.appendChild(li);
+optionEls.push(li);
+}
+if (total > MAX_RESULTS) {
+var more = document.createElement('li');
+more.className = 'more-result';
+more.setAttribute('role', 'option');
+more.id = 'search-opt-' + (idCounter++);
+more.setAttribute('aria-selected', 'false');
+var moreA = document.createElement('a');
+moreA.href = SEARCH_URL + '?q=' + encodeURIComponent(rawTerm);
+moreA.textContent = 'نمایش همهٔ ' + total + ' نتیجه';
+moreA.tabIndex = -1;
+more.appendChild(moreA);
+frag.appendChild(more);
+optionEls.push(more);
+}
+resultsBox.appendChild(frag);
+}
+resultsBox.hidden = false;
+searchInput.setAttribute('aria-expanded', 'true');
+announce(total === 0 ? 'نتیجه‌ای یافت نشد' : total + ' نتیجه یافت شد');
+}
+function openSearchPanel() {
+if (!headerDefault || !headerSearch) return;
+if (root.classList.contains('nav-open')) closeMenu();
+headerDefault.hidden = true;
+headerSearch.hidden = false;
+if (searchToggle) searchToggle.setAttribute('aria-expanded', 'true');
+if (searchInput) searchInput.focus();
+}
+function closeSearchPanel() {
+if (!headerDefault || !headerSearch) return;
+headerSearch.hidden = true;
+headerDefault.hidden = false;
+if (searchInput) searchInput.value = '';
+closeResults();
+if (clearBtn) clearBtn.hidden = true;
+announce('');
+if (searchToggle) {
+searchToggle.setAttribute('aria-expanded', 'false');
+searchToggle.focus();
+}
+}
+if (searchToggle) searchToggle.addEventListener('click', openSearchPanel);
+if (searchClose) searchClose.addEventListener('click', closeSearchPanel);
+if (searchInput) {
+searchInput.addEventListener('input', function () {
+clearTimeout(debounceTimer);
+var val = searchInput.value;
+debounceTimer = setTimeout(function () { renderResults(val); }, DEBOUNCE_MS);
+if (clearBtn) clearBtn.hidden = val === '';
+});
+searchInput.addEventListener('focus', function () {
+var val = searchInput.value;
+if (clearBtn) clearBtn.hidden = val === '';
+if (fold(val)) renderResults(val);
+});
+searchInput.addEventListener('keydown', function (e) {
+if (e.isComposing) return;
+var key = e.key;
+if (key === 'ArrowDown' || key === 'Down') {
+if (!optionEls.length) return;
+e.preventDefault();
+setActiveOption(activeIndex + 1 >= optionEls.length ? 0 : activeIndex + 1);
+return;
+}
+if (key === 'ArrowUp' || key === 'Up') {
+if (!optionEls.length) return;
+e.preventDefault();
+setActiveOption(activeIndex - 1 < 0 ? optionEls.length - 1 : activeIndex - 1);
+return;
+}
+if (key === 'Enter') {
+if (activeIndex >= 0 && optionEls[activeIndex]) {
+e.preventDefault();
+var activeLink = optionEls[activeIndex].querySelector('a');
+if (activeLink) activeLink.click();
+}
+return;
+}
+if (key === 'Escape' || key === 'Esc') {
+if (resultsBox && !resultsBox.hidden) {
+e.preventDefault();
+if (typeof e.stopPropagation === 'function') e.stopPropagation();
+closeResults();
+announce('');
+}
+}
+});
+}
+if (clearBtn) {
+clearBtn.addEventListener('click', function () {
+if (!searchInput) return;
+searchInput.value = '';
+searchInput.focus();
+closeResults();
+clearBtn.hidden = true;
+announce('');
+});
+}
+document.addEventListener('click', function (e) {
+var t = e.target;
+if (!t || !findClosest(t, '.live-search-wrapper')) closeResults();
+});
+document.addEventListener('focusin', function (e) {
+var t = e.target;
+if (!t || !findClosest(t, '.live-search-wrapper')) closeResults();
+});
+document.addEventListener('keydown', function (e) {
+if (e.isComposing) return;
+if (e.key === 'Tab' && root.classList.contains('nav-open')) {
+var els = getMenuFocusables();
+if (!els.length) return;
+var first = els[0], last = els[els.length - 1], active = document.activeElement;
+if (els.indexOf(active) === -1) return;
+if (e.shiftKey) { if (active === first) { e.preventDefault(); last.focus(); } }
+else { if (active === last) { e.preventDefault(); first.focus(); } }
+return;
+}
+if (e.key !== 'Escape' && e.key !== 'Esc') return;
+if (headerSearch && !headerSearch.hidden) { closeSearchPanel(); return; }
+if (root.classList.contains('nav-open')) {
+closeMenu();
+if (menuBtn) menuBtn.focus();
+}
+});
+window.addEventListener('pageshow', function (e) {
+if (e && e.persisted) {
+closeMenu();
+closeResults();
+if (headerDefault) headerDefault.hidden = false;
+if (headerSearch) headerSearch.hidden = true;
+if (searchToggle) searchToggle.setAttribute('aria-expanded', 'false');
+if (clearBtn) clearBtn.hidden = true;
+if (menuBtn) {
+menuBtn.setAttribute('aria-expanded', 'false');
+menuBtn.setAttribute('aria-label', 'باز کردن منو');
+}
+}
+});
+function createTextCard(post) {
+var a = document.createElement('a');
+a.href = post.url;
+a.className = 'post-card';
+var text = document.createElement('span');
+text.className = 'post-text';
+var title = document.createElement('span');
+title.className = 'post-title-text';
+title.textContent = post.title;
+var icon = document.createElement('span');
+icon.className = 'material-symbols-outlined post-source-icon';
+icon.setAttribute('aria-hidden', 'true');
+icon.textContent = 'chevron_left';
+text.appendChild(title);
+text.appendChild(icon);
+a.appendChild(text);
+return a;
+}
+if (loadMoreBtn && postsList) {
+var currentIndex = postsList.children.length;
+var step = 10;
+var totalFromAttr = parseInt(loadMoreBtn.getAttribute('data-total'), 10);
+var currentTotal = isNaN(totalFromAttr) ? -1 : totalFromAttr;
+var archiveHref = loadMoreBtn.getAttribute('href') || 'https://blunder.ir/blog';
+function updateLoadBtn() {
+if (currentTotal >= 0 && currentIndex >= currentTotal) {
+loadMoreBtn.setAttribute('href', archiveHref);
+loadMoreBtn.setAttribute('data-expanded', 'true');
+}
+}
+updateLoadBtn();
+loadMoreBtn.addEventListener('click', function (e) {
+if (loadMoreBtn.getAttribute('data-expanded') === 'true') return;
+var allPosts = getPosts();
+currentTotal = allPosts.length;
+if (currentIndex >= allPosts.length) { updateLoadBtn(); return; }
+if (e && typeof e.preventDefault === 'function') e.preventDefault();
+var endIndex = Math.min(currentIndex + step, allPosts.length);
+var frag = document.createDocumentFragment();
+for (var i = currentIndex; i < endIndex; i++) {
+var post = allPosts[i];
+if (!post) continue;
+var li = document.createElement('li');
+li.appendChild(createTextCard(post));
+frag.appendChild(li);
+}
+var firstNew = frag.firstChild;
+postsList.appendChild(frag);
+currentIndex = endIndex;
+updateLoadBtn();
+if (firstNew) {
+var newLink = firstNew.querySelector('a');
+if (newLink) newLink.focus();
+}
+});
+}
 })();
 </script>
 </body>
