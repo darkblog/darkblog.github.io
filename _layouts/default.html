@@ -176,6 +176,7 @@ html.nav-open, html.nav-open body { overflow: hidden; }
 .mobile-nav ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.25rem; }
 .mobile-nav a { color: var(--md-on-surface); text-decoration: none; display: flex; align-items: center; gap: 0.75rem; padding: 0.9rem 1rem; border-radius: var(--shape-full); min-height: 48px; font-weight: 500; transition: background-color var(--dur-s); }
 .mobile-nav a:hover, .mobile-nav a:focus-visible { background-color: var(--md-surface-c); }
+.mobile-nav a[aria-current="page"] { background-color: var(--md-sec-c); color: var(--md-on-sec-c); }
 .mobile-nav a .icon { width: 22px; height: 22px; color: var(--md-on-surface-v); }
 .main-content { padding-top: calc(var(--header-h) + 1.5rem); padding-bottom: max(2.5rem, var(--safe-b)); padding-inline: max(var(--pad-x), var(--safe-r)) max(var(--pad-x), var(--safe-l)); background-color: var(--md-surface); width: 100%; }
 .post-breadcrumb { margin-bottom: 1rem; font-size: 0.85rem; }
