@@ -11,9 +11,12 @@ layout: null
 {%- assign lp_pub_iso = '' -%}
 {%- assign lp_mod_iso = '' -%}
 {%- if latest_post -%}{%- assign lp_pub = latest_post.date -%}{%- assign lp_mod = latest_post.last_modified_at | default: latest_post.date -%}{%- assign lp_pub_iso = lp_pub | date_to_xmlschema -%}{%- assign lp_mod_iso = lp_mod | date_to_xmlschema -%}{%- endif -%}
+{%- assign all_tags = site.posts | map: 'tags' | join: ',' | split: ',' | uniq | sort -%}
+{%- assign clean_tags = "" | split: "" -%}
+{%- for tag in all_tags -%}{%- if tag != "" -%}{%- assign clean_tags = clean_tags | concat: (tag | split: ',') -%}{%- endif -%}{%- endfor -%}
 {%- assign total_fa = site.posts.size | append: "" | replace: "0","۰" | replace: "1","۱" | replace: "2","۲" | replace: "3","۳" | replace: "4","۴" | replace: "5","۵" | replace: "6","۶" | replace: "7","۷" | replace: "8","۸" | replace: "9","۹" -%}
 <title>وبلاگ | بلاندر</title>
-<meta name="description" content="آرشیو مقالات تاریخی بلاندر. همه مطالب از تاریخ ایران و جهان، مشاهیر و کشورها در یک نگاه.">
+<meta name="description" content="آرشیو مقالات تاریخی بلاندر. همه مطالب از تاریخ ایران و جهان، مشاهیر و کشورها در یک نگاه، با فیلتر بر اساس تگ.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="format-detection" content="telephone=no">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -23,9 +26,9 @@ layout: null
 <link rel="preconnect" href="https://blunder.ir" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Vazirmatn:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Vazirmatn:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Vazirmatn:wght@400;500;600;700&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap"></noscript>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="بلاندر">
 <meta property="og:title" content="وبلاگ | بلاندر">
@@ -49,6 +52,7 @@ if (m) m.setAttribute('content', '#131314');
 } else if (t === 'light') {
 document.documentElement.setAttribute('data-theme', 'light');
 }
+if (new URLSearchParams(location.search).get('tag')) { document.documentElement.classList.add('filter-pending'); }
 } catch(e){}
 })();
 </script>
@@ -93,11 +97,12 @@ document.documentElement.setAttribute('data-theme', 'light');
 *,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
 [hidden] { display: none !important; }
 @view-transition { navigation: auto; }
+.filter-pending .posts-list, .filter-pending .load-more-wrap { visibility: hidden; }
 :root { --md-primary: #0b57d0; --md-on-primary: #ffffff; --md-surface: #ffffff; --md-surface-c: #f0f4f9; --md-surface-c-hi: #e9eef6; --md-surface-c-hh: #dde3ea; --md-on-surface: #1f1f1f; --md-on-surface-v: #444746; --md-outline: #747775; --md-outline-v: #c4c7c5; --md-sec-c: #c2e7ff; --md-on-sec-c: #001d35; --md-inverse: #303030; --max-w: 767px; --header-h: 4rem; --pad-x: clamp(1rem, 4vw, 1.5rem); --safe-r: env(safe-area-inset-right, 0px); --safe-l: env(safe-area-inset-left, 0px); --safe-b: env(safe-area-inset-bottom, 0px); --shape-sm: 8px; --shape-md: 12px; --shape-lg: 16px; --shape-full: 9999px; --ease: cubic-bezier(0.2, 0, 0, 1); --dur-s: 200ms; --dur-m: 300ms; color-scheme: light; }
 :root[data-theme="dark"] { --md-primary: #a8c7fa; --md-on-primary: #062e6f; --md-surface: #131314; --md-surface-c: #1e1f20; --md-surface-c-hi: #282a2c; --md-surface-c-hh: #333537; --md-on-surface: #e3e3e3; --md-on-surface-v: #c4c7c5; --md-outline: #8e918f; --md-outline-v: #444746; --md-sec-c: #004a77; --md-on-sec-c: #c2e7ff; --md-inverse: #e3e3e3; color-scheme: dark; }
 @media (prefers-contrast: more) { :root { --md-on-surface-v: #1f1f1f; --md-outline-v: #5f6368; } :root[data-theme="dark"] { --md-on-surface-v: #ffffff; --md-outline-v: #8e918f; } :focus-visible { outline-width: 4px; } .post-card { border-width: 2px; } }
 html { scroll-padding-top: calc(var(--header-h) + 1rem); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-body { font-family: 'Vazirmatn', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif; font-weight: 400; font-size: 1rem; line-height: 1.6; color: var(--md-on-surface); background-color: var(--md-surface); min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-synthesis: none; font-optical-sizing: auto; overflow-wrap: break-word; hyphens: manual; text-wrap: pretty; transition: background-color var(--dur-s) var(--ease), color var(--dur-s) var(--ease); }
+body { font-family: 'Noto Sans Arabic', 'Vazirmatn', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif; font-weight: 400; font-size: 1rem; line-height: 1.6; color: var(--md-on-surface); background-color: var(--md-surface); min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-synthesis: none; font-optical-sizing: auto; overflow-wrap: break-word; hyphens: manual; text-wrap: pretty; transition: background-color var(--dur-s) var(--ease), color var(--dur-s) var(--ease); }
 .icon { width: 24px; height: 24px; display: inline-block; flex-shrink: 0; fill: currentColor; pointer-events: none; vertical-align: middle; }
 .theme-icon-light { display: none; }
 .theme-icon-dark { display: inline-block; }
@@ -147,10 +152,19 @@ html.nav-open, html.nav-open body { overflow: hidden; }
 .mobile-nav a[aria-current="page"] { background-color: var(--md-sec-c); color: var(--md-on-sec-c); }
 .mobile-nav a .icon { width: 22px; height: 22px; color: var(--md-on-surface-v); }
 .main-content { padding-top: calc(var(--header-h) + 1.5rem); padding-bottom: max(2.5rem, var(--safe-b)); padding-inline: max(var(--pad-x), var(--safe-r)) max(var(--pad-x), var(--safe-l)); background-color: var(--md-surface); width: 100%; }
-.page-header { margin-bottom: 1.5rem; }
+.page-header { margin-bottom: 1.25rem; }
 .page-title { font-size: clamp(1.75rem, 5vw, 2.25rem); font-weight: 700; line-height: 1.35; color: var(--md-on-surface); margin-bottom: 0.5rem; text-align: start; text-wrap: balance; letter-spacing: -0.01em; }
 .page-subtitle { color: var(--md-on-surface-v); font-size: 0.95rem; line-height: 1.6; text-wrap: pretty; }
 .page-subtitle strong { color: var(--md-on-surface); font-weight: 600; }
+.tags-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; padding-block: 0.25rem; margin-bottom: 1.5rem; }
+@media (max-width: 599px) { .tags-bar { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; scrollbar-width: none; scroll-snap-type: x proximity; padding-bottom: 0.5rem; } .tags-bar::-webkit-scrollbar { display: none; } }
+.tag-chip { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.5rem 0.85rem; border-radius: var(--shape-full); border: 1px solid var(--md-outline-v); background: transparent; color: var(--md-on-surface); font-family: inherit; font-size: 0.875rem; font-weight: 500; line-height: 1.4; white-space: nowrap; cursor: pointer; min-height: 40px; flex-shrink: 0; transition: background-color var(--dur-s) var(--ease), border-color var(--dur-s) var(--ease), color var(--dur-s) var(--ease); -webkit-tap-highlight-color: transparent; appearance: none; scroll-snap-align: start; }
+.tag-chip:hover { background-color: var(--md-surface-c); border-color: var(--md-outline); }
+.tag-chip:focus-visible { outline: 3px solid var(--md-primary); outline-offset: 2px; }
+.tag-chip[aria-pressed="true"] { background-color: var(--md-primary); border-color: var(--md-primary); color: var(--md-on-primary); }
+.tag-chip[aria-pressed="true"]:hover { background-color: var(--md-primary); opacity: 0.92; }
+.tag-chip__count { font-size: 0.75rem; font-weight: 600; opacity: 0.7; padding: 0 0.15rem; min-width: 1.25em; text-align: center; }
+.tag-chip[aria-pressed="true"] .tag-chip__count { opacity: 0.85; }
 .posts-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem; }
 .posts-list li { border-radius: var(--shape-lg); }
 .post-card { display: block; position: relative; overflow: hidden; border-radius: var(--shape-lg); text-decoration: none; color: var(--md-on-surface); background-color: var(--md-surface); border: 1px solid var(--md-outline-v); transition: background-color var(--dur-s), border-color var(--dur-s), box-shadow var(--dur-s), transform var(--dur-s); -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
@@ -211,15 +225,29 @@ html.nav-open, html.nav-open body { overflow: hidden; }
 <main id="main" class="main-content" tabindex="-1">
 <h1 class="sr-only">وبلاگ بلاندر</h1>
 <header class="page-header">
-<h2 class="page-title">همه مقالات</h2>
-<p class="page-subtitle">آرشیو کامل مطالب بلاندر — <strong>{{ total_fa }}</strong> مقاله</p>
+<h2 class="page-title" id="pageTitle">همه مقالات</h2>
+<p class="page-subtitle" id="pageSubtitle">آرشیو کامل مطالب بلاندر — <strong>{{ total_fa }}</strong> مقاله</p>
 </header>
+{%- if clean_tags.size > 0 -%}
+<nav class="tags-bar" id="tagsBar" aria-label="فیلتر بر اساس تگ">
+<button type="button" class="tag-chip" data-tag="" aria-pressed="true">
+همه
+<span class="tag-chip__count">{{ site.posts.size | append: "" | replace: "0","۰" | replace: "1","۱" | replace: "2","۲" | replace: "3","۳" | replace: "4","۴" | replace: "5","۵" | replace: "6","۶" | replace: "7","۷" | replace: "8","۸" | replace: "9","۹" }}</span>
+</button>
+{%- for tag in clean_tags -%}
+{%- assign tag_count = 0 -%}
+{%- for post in site.posts -%}{%- if post.tags contains tag -%}{%- assign tag_count = tag_count | plus: 1 -%}{%- endif -%}{%- endfor -%}
+{%- assign tag_count_fa = tag_count | append: "" | replace: "0","۰" | replace: "1","۱" | replace: "2","۲" | replace: "3","۳" | replace: "4","۴" | replace: "5","۵" | replace: "6","۶" | replace: "7","۷" | replace: "8","۸" | replace: "9","۹" -%}
+<button type="button" class="tag-chip" data-tag="{{ tag | escape }}" aria-pressed="false">{{ tag }}<span class="tag-chip__count">{{ tag_count_fa }}</span></button>
+{%- endfor -%}
+</nav>
+{%- endif -%}
 {%- if site.posts.size == 0 -%}
 <div class="empty-state">هنوز مقاله‌ای منتشر نشده است.</div>
 {%- else -%}
 <ul class="posts-list" id="postsList" role="list">
 {%- for post in site.posts limit:20 -%}
-<li>
+<li data-tags="{{ post.tags | join: ',' | escape }}" data-url="{{ post.url | escape }}" data-title="{{ post.title | escape }}">
 <a href="https://blunder.ir{{ post.url | escape }}" class="post-card">
 <span class="post-text">
 <span class="post-title-text">{{ post.title | escape }}</span>
@@ -229,15 +257,15 @@ html.nav-open, html.nav-open body { overflow: hidden; }
 </li>
 {%- endfor -%}
 </ul>
-{%- endif -%}
 {%- if site.posts.size > 20 -%}
 <div class="load-more-wrap" id="loadMoreWrap">
 <button type="button" id="loadMoreBtn" class="load-more-btn" data-total="{{ site.posts.size }}">مقالات بیشتر<svg class="icon" aria-hidden="true"><use href="#i-expand-more"/></svg></button>
 </div>
 {%- endif -%}
+{%- endif -%}
 </main>
 </div>
-<script type="application/json" id="postsData">[{%- for post in site.posts -%}{"title":{{ post.title | jsonify | replace: '<', '\u003C' }},"url":{{ post.url | prepend: 'https://blunder.ir' | jsonify | replace: '<', '\u003C' }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]</script>
+<script type="application/json" id="postsData">[{%- for post in site.posts -%}{"t":{{ post.title | jsonify | replace: '<', '\u003C' }},"u":{{ post.url | prepend: 'https://blunder.ir' | jsonify | replace: '<', '\u003C' }},"g":{%- if post.tags and post.tags.size > 0 -%}{{ post.tags | jsonify }}{%- else -%}[]{%- endif -%}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]</script>
 <script>
 (function () {
 'use strict';
@@ -249,6 +277,9 @@ var liveStatus = byId('liveSearchStatus');
 var postsList = byId('postsList');
 var loadMoreBtn = byId('loadMoreBtn');
 var loadMoreWrap = byId('loadMoreWrap');
+var tagsBar = byId('tagsBar');
+var pageTitle = byId('pageTitle');
+var pageSubtitle = byId('pageSubtitle');
 var searchToggle = byId('searchToggle');
 var searchClose = byId('searchClose');
 var menuBtn = byId('menuBtn');
@@ -262,12 +293,17 @@ var searchForm = searchInput ? searchInput.closest('form') : null;
 var SEARCH_URL = searchForm ? (searchForm.getAttribute('action') || 'https://blunder.ir/search') : 'https://blunder.ir/search';
 var DEBOUNCE_MS = 200;
 var MAX_RESULTS = 10;
+var STEP = 20;
 var idCounter = 0;
 var optionEls = [];
 var activeIndex = -1;
 var postsCache = null;
 var debounceTimer = null;
 var statusTimer = null;
+var currentFilter = null;
+var visibleCount = 20;
+var allPostsCount = 0;
+function toFa(n) { return String(n).replace(/[0-9]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[+d]; }); }
 function applyTheme(theme) {
 root.setAttribute('data-theme', theme);
 if (themeToggle) themeToggle.setAttribute('aria-label', theme === 'light' ? 'تغییر به تم تاریک' : 'تغییر به تم روشن');
@@ -298,18 +334,22 @@ var lower = ch.toLowerCase();
 return lower.length === 1 ? lower : ch;
 }
 function fold(s) { s = String(s); var out = ''; for (var i = 0; i < s.length; i++) out += foldChar(s.charAt(i)); return out.replace(/\s+/g, ' ').trim(); }
-function getPosts() {
+function getSearchPosts() {
 if (postsCache !== null) return postsCache;
 var el = byId('postsData'); var arr = [];
 if (el) {
 try {
 var parsed = JSON.parse(el.textContent);
-if (Array.isArray(parsed)) for (var i = 0; i < parsed.length; i++) { var p = parsed[i]; if (p && p.title && p.url) arr.push({ title: p.title, url: p.url, folded: fold(p.title) }); }
+if (Array.isArray(parsed)) for (var i = 0; i < parsed.length; i++) {
+var p = parsed[i];
+if (p && p.t && p.u) arr.push({ title: p.t, url: p.u, tags: (p.g || []), folded: fold(p.t) });
+}
 } catch (err) {}
 el.textContent = '';
 }
-postsCache = arr; return arr;
+postsCache = arr; allPostsCount = arr.length; return arr;
 }
+function getAllPosts() { return getSearchPosts(); }
 function announce(msg) { if (!liveStatus) return; clearTimeout(statusTimer); statusTimer = setTimeout(function () { liveStatus.textContent = msg; }, 300); }
 function closeResults() {
 if (!resultsBox || resultsBox.hidden) return;
@@ -326,13 +366,13 @@ el.setAttribute('aria-selected', 'true');
 searchInput.setAttribute('aria-activedescendant', el.id);
 try { el.scrollIntoView({ block: 'nearest' }); } catch (e) { el.scrollIntoView(false); }
 }
-function renderResults(rawTerm) {
+function renderSearchResults(rawTerm) {
 if (!resultsBox || !searchInput) return;
 var term = fold(rawTerm);
 resultsBox.innerHTML = ''; optionEls = []; activeIndex = -1;
 searchInput.removeAttribute('aria-activedescendant');
 if (!term) { closeResults(); announce(''); return; }
-var allPosts = getPosts(); var matched = [];
+var allPosts = getSearchPosts(); var matched = [];
 for (var i = 0; i < allPosts.length; i++) if (allPosts[i].folded.indexOf(term) !== -1) matched.push(allPosts[i]);
 var total = matched.length; var limited = matched.slice(0, MAX_RESULTS);
 if (total === 0) {
@@ -352,14 +392,14 @@ if (total > MAX_RESULTS) {
 var more = document.createElement('li');
 more.className = 'more-result'; more.setAttribute('role', 'option'); more.id = 'search-opt-' + (idCounter++); more.setAttribute('aria-selected', 'false');
 var moreA = document.createElement('a'); moreA.href = SEARCH_URL + '?q=' + encodeURIComponent(rawTerm);
-moreA.textContent = 'نمایش همهٔ ' + total + ' نتیجه'; moreA.tabIndex = -1;
+moreA.textContent = 'نمایش همهٔ ' + toFa(total) + ' نتیجه'; moreA.tabIndex = -1;
 more.appendChild(moreA); frag.appendChild(more); optionEls.push(more);
 }
 resultsBox.appendChild(frag);
 }
 resultsBox.hidden = false;
 searchInput.setAttribute('aria-expanded', 'true');
-announce(total === 0 ? 'نتیجه‌ای یافت نشد' : total + ' نتیجه یافت شد');
+announce(total === 0 ? 'نتیجه‌ای یافت نشد' : toFa(total) + ' نتیجه یافت شد');
 }
 function openSearchPanel() {
 if (!headerDefault || !headerSearch) return;
@@ -412,12 +452,12 @@ searchInput.addEventListener('input', function () {
 clearTimeout(debounceTimer);
 var val = searchInput.value;
 searchInput.setAttribute('aria-busy', 'true');
-debounceTimer = setTimeout(function () { renderResults(val); searchInput.setAttribute('aria-busy', 'false'); }, DEBOUNCE_MS);
+debounceTimer = setTimeout(function () { renderSearchResults(val); searchInput.setAttribute('aria-busy', 'false'); }, DEBOUNCE_MS);
 if (clearBtn) clearBtn.hidden = val === '';
 });
 searchInput.addEventListener('focus', function () {
 var val = searchInput.value; if (clearBtn) clearBtn.hidden = val === '';
-if (fold(val)) renderResults(val);
+if (fold(val)) renderSearchResults(val);
 });
 searchInput.addEventListener('keydown', function (e) {
 if (e.isComposing) return;
@@ -446,6 +486,112 @@ if (e.key !== 'Escape' && e.key !== 'Esc') return;
 if (headerSearch && !headerSearch.hidden) { closeSearchPanel(); return; }
 if (root.classList.contains('nav-open')) { closeMenu(); if (menuBtn) menuBtn.focus(); }
 });
+function updateChips() {
+if (!tagsBar) return;
+var chips = tagsBar.querySelectorAll('.tag-chip');
+for (var i = 0; i < chips.length; i++) {
+var chip = chips[i];
+var chipTag = chip.getAttribute('data-tag') || '';
+var isActive = (!currentFilter && chipTag === '') || (currentFilter && chipTag === currentFilter);
+chip.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+}
+}
+function getFilteredPosts() {
+var all = getAllPosts();
+if (!currentFilter) return all;
+var out = [];
+for (var i = 0; i < all.length; i++) {
+if (all[i].tags && all[i].tags.indexOf(currentFilter) !== -1) out.push(all[i]);
+}
+return out;
+}
+function buildCard(post) {
+var a = document.createElement('a');
+a.href = post.url; a.className = 'post-card';
+a.innerHTML = '<span class="post-text"><span class="post-title-text"></span><svg class="icon post-source-icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></span>';
+a.querySelector('.post-title-text').textContent = post.title;
+return a;
+}
+function renderPosts(reset) {
+if (!postsList) return;
+if (reset) {
+visibleCount = STEP;
+postsList.innerHTML = '';
+}
+var filtered = getFilteredPosts();
+var start = reset ? 0 : postsList.children.length;
+var end = Math.min(start + STEP, filtered.length);
+if (reset) end = Math.min(STEP, filtered.length);
+var frag = document.createDocumentFragment();
+for (var i = start; i < end; i++) {
+var post = filtered[i];
+if (!post) continue;
+var li = document.createElement('li');
+li.appendChild(buildCard(post));
+frag.appendChild(li);
+}
+postsList.appendChild(frag);
+visibleCount = end;
+if (loadMoreWrap) loadMoreWrap.hidden = (visibleCount >= filtered.length);
+if (pageTitle) pageTitle.textContent = currentFilter ? ('مقالات تگ «' + currentFilter + '»') : 'همه مقالات';
+if (pageSubtitle) {
+if (currentFilter) {
+pageSubtitle.innerHTML = '<strong>' + toFa(filtered.length) + '</strong> مقاله در این تگ';
+} else {
+pageSubtitle.innerHTML = 'آرشیو کامل مطالب بلاندر — <strong>' + toFa(filtered.length) + '</strong> مقاله';
+}
+}
+announce(filtered.length === 0 ? 'نتیجه‌ای یافت نشد' : toFa(filtered.length) + ' مقاله');
+}
+function updateURL(push) {
+try {
+var url = new URL(window.location.href);
+if (currentFilter) url.searchParams.set('tag', currentFilter);
+else url.searchParams.delete('tag');
+var next = url.toString();
+if (push) window.history.pushState({}, '', next);
+else window.history.replaceState({}, '', next);
+} catch (e) {}
+}
+function setFilter(tag, push) {
+if (tag === currentFilter) return;
+currentFilter = tag || null;
+updateChips();
+renderPosts(true);
+updateURL(push);
+}
+if (tagsBar) {
+tagsBar.addEventListener('click', function (e) {
+var chip = e.target.closest ? e.target.closest('.tag-chip') : null;
+if (!chip) return;
+var tag = chip.getAttribute('data-tag') || null;
+setFilter(tag, true);
+});
+}
+if (loadMoreBtn) {
+loadMoreBtn.addEventListener('click', function (e) {
+if (e && e.preventDefault) e.preventDefault();
+var filtered = getFilteredPosts();
+if (visibleCount >= filtered.length) { if (loadMoreWrap) loadMoreWrap.hidden = true; return; }
+var start = visibleCount;
+var end = Math.min(start + STEP, filtered.length);
+var frag = document.createDocumentFragment();
+for (var i = start; i < end; i++) {
+var post = filtered[i]; if (!post) continue;
+var li = document.createElement('li'); li.appendChild(buildCard(post)); frag.appendChild(li);
+}
+var firstNew = frag.firstChild;
+postsList.appendChild(frag);
+visibleCount = end;
+if (loadMoreWrap) loadMoreWrap.hidden = (visibleCount >= filtered.length);
+if (firstNew) { var newLink = firstNew.querySelector('a'); if (newLink) newLink.focus({ preventScroll: false }); }
+}, { passive: false });
+}
+window.addEventListener('popstate', function () {
+var tag = null;
+try { tag = new URLSearchParams(location.search).get('tag'); } catch (e) {}
+setFilter(tag, false);
+});
 window.addEventListener('pageshow', function (e) {
 if (!e || !e.persisted) return;
 closeMenu(); closeResults();
@@ -456,40 +602,17 @@ if (clearBtn) clearBtn.hidden = true;
 if (menuBtn) { menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.setAttribute('aria-label', 'باز کردن منو'); }
 applyTheme(currentTheme());
 });
-function createTextCard(post) {
-var a = document.createElement('a');
-a.href = post.url; a.className = 'post-card';
-a.innerHTML = '<span class="post-text"><span class="post-title-text"></span><svg class="icon post-source-icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></span>';
-a.querySelector('.post-title-text').textContent = post.title;
-return a;
+var initialTag = null;
+try { initialTag = new URLSearchParams(location.search).get('tag'); } catch (e) {}
+if (initialTag) {
+currentFilter = initialTag;
+updateChips();
+renderPosts(true);
+} else {
+currentFilter = null;
+updateChips();
 }
-if (loadMoreBtn && postsList) {
-var currentIndex = postsList.children.length;
-var step = 10;
-var totalFromAttr = parseInt(loadMoreBtn.getAttribute('data-total'), 10);
-var currentTotal = isNaN(totalFromAttr) ? -1 : totalFromAttr;
-function updateLoadBtn() {
-if (currentTotal >= 0 && currentIndex >= currentTotal) { loadMoreBtn.hidden = true; }
-}
-updateLoadBtn();
-loadMoreBtn.addEventListener('click', function (e) {
-if (e && e.preventDefault) e.preventDefault();
-var allPosts = getPosts();
-currentTotal = allPosts.length;
-if (currentIndex >= allPosts.length) { loadMoreBtn.hidden = true; return; }
-var endIndex = Math.min(currentIndex + step, allPosts.length);
-var frag = document.createDocumentFragment();
-for (var i = currentIndex; i < endIndex; i++) {
-var post = allPosts[i]; if (!post) continue;
-var li = document.createElement('li'); li.appendChild(createTextCard(post)); frag.appendChild(li);
-}
-var firstNew = frag.firstChild;
-postsList.appendChild(frag);
-currentIndex = endIndex;
-updateLoadBtn();
-if (firstNew) { var newLink = firstNew.querySelector('a'); if (newLink) newLink.focus(); }
-}, { passive: false });
-}
+root.classList.remove('filter-pending');
 })();
 </script>
 </body>
