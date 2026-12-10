@@ -3,7 +3,7 @@ layout: null
 ---
 
 <!DOCTYPE html>
-<html lang="fa" dir="rtl" data-theme="dark">
+<html lang="fa" dir="rtl" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -45,17 +45,17 @@ layout: null
 <meta name="twitter:title" content="بلاندر">
 <meta name="twitter:description" content="وب‌سایت بلاندر با کنجکاوی در تاریخ ایران و جهان شما رو با خودش همراه می‌کنه.">
 <meta name="twitter:image" content="{{ og_img | escape }}">
-<meta name="theme-color" content="#131314" id="themeColorMeta">
+<meta name="theme-color" content="#ffffff" id="themeColorMeta">
 <script>
 (function(){
 try {
 var t = localStorage.getItem('theme');
-if (t === 'light') {
-document.documentElement.setAttribute('data-theme', 'light');
-var m = document.getElementById('themeColorMeta');
-if (m) m.setAttribute('content', '#ffffff');
-} else if (t === 'dark') {
+if (t === 'dark') {
 document.documentElement.setAttribute('data-theme', 'dark');
+var m = document.getElementById('themeColorMeta');
+if (m) m.setAttribute('content', '#131314');
+} else if (t === 'light') {
+document.documentElement.setAttribute('data-theme', 'light');
 }
 } catch(e){}
 })();
@@ -100,16 +100,17 @@ document.documentElement.setAttribute('data-theme', 'dark');
 *,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
 [hidden] { display: none !important; }
 @view-transition { navigation: auto; }
-:root { --md-primary: #a8c7fa; --md-on-primary: #062e6f; --md-surface: #131314; --md-surface-c: #1e1f20; --md-surface-c-hi: #282a2c; --md-surface-c-hh: #333537; --md-on-surface: #e3e3e3; --md-on-surface-v: #c4c7c5; --md-outline: #8e918f; --md-outline-v: #444746; --md-sec-c: #004a77; --md-on-sec-c: #c2e7ff; --md-inverse: #e3e3e3; --max-w: 767px; --header-h: 4rem; --pad-x: clamp(1rem, 4vw, 1.5rem); --safe-r: env(safe-area-inset-right, 0px); --safe-l: env(safe-area-inset-left, 0px); --safe-b: env(safe-area-inset-bottom, 0px); --shape-lg: 16px; --shape-full: 9999px; --ease: cubic-bezier(0.2, 0, 0, 1); --dur-s: 200ms; --dur-m: 300ms; color-scheme: dark; }
-:root[data-theme="light"] { --md-primary: #0b57d0; --md-on-primary: #ffffff; --md-surface: #ffffff; --md-surface-c: #f0f4f9; --md-surface-c-hi: #e9eef6; --md-surface-c-hh: #dde3ea; --md-on-surface: #1f1f1f; --md-on-surface-v: #444746; --md-outline: #747775; --md-outline-v: #c4c7c5; --md-sec-c: #c2e7ff; --md-on-sec-c: #001d35; --md-inverse: #303030; color-scheme: light; }
-@media (prefers-contrast: more) { :root { --md-on-surface-v: #ffffff; --md-outline-v: #8e918f; } :root[data-theme="light"] { --md-on-surface-v: #1f1f1f; --md-outline-v: #5f6368; } :focus-visible { outline-width: 4px; } .post-card { border-width: 2px; } }
+:root { --md-primary: #0b57d0; --md-on-primary: #ffffff; --md-surface: #ffffff; --md-surface-c: #f0f4f9; --md-surface-c-hi: #e9eef6; --md-surface-c-hh: #dde3ea; --md-on-surface: #1f1f1f; --md-on-surface-v: #444746; --md-outline: #747775; --md-outline-v: #c4c7c5; --md-sec-c: #c2e7ff; --md-on-sec-c: #001d35; --md-inverse: #303030; --max-w: 767px; --header-h: 4rem; --pad-x: clamp(1rem, 4vw, 1.5rem); --safe-r: env(safe-area-inset-right, 0px); --safe-l: env(safe-area-inset-left, 0px); --safe-b: env(safe-area-inset-bottom, 0px); --shape-lg: 16px; --shape-full: 9999px; --ease: cubic-bezier(0.2, 0, 0, 1); --dur-s: 200ms; --dur-m: 300ms; color-scheme: light; }
+:root[data-theme="dark"] { --md-primary: #a8c7fa; --md-on-primary: #062e6f; --md-surface: #131314; --md-surface-c: #1e1f20; --md-surface-c-hi: #282a2c; --md-surface-c-hh: #333537; --md-on-surface: #e3e3e3; --md-on-surface-v: #c4c7c5; --md-outline: #8e918f; --md-outline-v: #444746; --md-sec-c: #004a77; --md-on-sec-c: #c2e7ff; --md-inverse: #e3e3e3; color-scheme: dark; }
+@media (prefers-contrast: more) { :root { --md-on-surface-v: #1f1f1f; --md-outline-v: #5f6368; } :root[data-theme="dark"] { --md-on-surface-v: #ffffff; --md-outline-v: #8e918f; } :focus-visible { outline-width: 4px; } .post-card { border-width: 2px; } }
 @media (prefers-reduced-data: reduce) { .post-card--hero:hover img { transform: none !important; } }
 html { scroll-padding-top: calc(var(--header-h) + 1rem); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { font-family: 'Vazirmatn', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif; font-weight: 400; font-size: 1rem; line-height: 1.6; color: var(--md-on-surface); background-color: var(--md-surface); min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-synthesis: none; font-optical-sizing: auto; overflow-wrap: break-word; hyphens: manual; text-wrap: pretty; transition: background-color var(--dur-s) var(--ease), color var(--dur-s) var(--ease); }
 .icon { width: 24px; height: 24px; display: inline-block; flex-shrink: 0; fill: currentColor; pointer-events: none; vertical-align: middle; }
-.icon.theme-icon-dark { display: none; }
-:root[data-theme="light"] .icon.theme-icon-light { display: none; }
-:root[data-theme="light"] .icon.theme-icon-dark { display: inline-block; }
+.theme-icon-light { display: none; }
+.theme-icon-dark { display: inline-block; }
+:root[data-theme="dark"] .theme-icon-light { display: inline-block; }
+:root[data-theme="dark"] .theme-icon-dark { display: none; }
 .icon-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 .sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; white-space: nowrap !important; border: 0 !important; }
 .skip-link { position: fixed; inset-inline-start: 1rem; top: 1rem; padding: 0.75rem 1.25rem; background: var(--md-primary); color: var(--md-on-primary); font-weight: 600; border-radius: var(--shape-full); transform: translateY(-250%); transition: transform var(--dur-s) var(--ease); z-index: 100; text-decoration: none; font-size: 0.9rem; }
@@ -123,8 +124,8 @@ main { flex: 1; width: 100%; }
 .icon-btn { display: flex; align-items: center; justify-content: center; background: transparent; border: 0; padding: 0; cursor: pointer; color: var(--md-on-surface-v); min-width: 48px; min-height: 48px; border-radius: var(--shape-full); transition: background-color var(--dur-s) var(--ease), color var(--dur-s) var(--ease); -webkit-tap-highlight-color: transparent; touch-action: manipulation; appearance: none; line-height: 1; font-family: inherit; }
 .icon-btn:hover { background-color: var(--md-surface-c); }
 .icon-btn:active { background-color: var(--md-surface-c-hi); }
-.brand { display: flex; align-items: center; text-decoration: none; color: #ffffff; flex-shrink: 0; line-height: 0; min-height: 48px; }
-:root[data-theme="light"] .brand { color: #000000; }
+.brand { display: flex; align-items: center; text-decoration: none; color: #000000; flex-shrink: 0; line-height: 0; min-height: 48px; }
+:root[data-theme="dark"] .brand { color: #ffffff; }
 .brand-logo { height: 2.4rem; width: auto; max-width: 100%; display: block; transition: color var(--dur-s) var(--ease); }
 .header-search { height: var(--header-h); display: flex; align-items: center; padding-inline: max(var(--pad-x), var(--safe-r)) max(var(--pad-x), var(--safe-l)); background: var(--md-surface); }
 .header-search-form { display: flex; align-items: center; width: 100%; gap: 0.5rem; }
@@ -195,7 +196,7 @@ html.nav-open, html.nav-open body { overflow: hidden; }
 <div class="header-actions">
 <button type="button" class="icon-btn" id="menuBtn" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mobileNav"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
 <button type="button" class="icon-btn" id="searchToggle" aria-label="باز کردن جستجو" aria-keyshortcuts="/ Control+K Meta+K" aria-expanded="false" aria-controls="headerSearch"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></button>
-<button type="button" class="icon-btn" id="themeToggle" aria-label="تغییر به تم روشن"><svg class="icon theme-icon theme-icon-light" aria-hidden="true"><use href="#i-light-mode"/></svg><svg class="icon theme-icon theme-icon-dark" aria-hidden="true"><use href="#i-dark-mode"/></svg></button>
+<button type="button" class="icon-btn" id="themeToggle" aria-label="تغییر به تم تاریک"><svg class="icon theme-icon theme-icon-light" aria-hidden="true"><use href="#i-light-mode"/></svg><svg class="icon theme-icon theme-icon-dark" aria-hidden="true"><use href="#i-dark-mode"/></svg></button>
 </div>
 <a href="https://blunder.ir/" class="brand" aria-label="صفحه اصلی بلاندر">
 <svg class="brand-logo" viewBox="0 0 140 40" width="140" height="40" aria-hidden="true" focusable="false">
@@ -300,13 +301,13 @@ var prefetchAdded = false;
 var saveData = !!(navigator.connection && navigator.connection.saveData);
 function applyTheme(theme) {
 root.setAttribute('data-theme', theme);
-if (themeToggle) themeToggle.setAttribute('aria-label', theme === 'dark' ? 'تغییر به تم روشن' : 'تغییر به تم تاریک');
-if (themeColorMeta) themeColorMeta.setAttribute('content', theme === 'dark' ? '#131314' : '#ffffff');
+if (themeToggle) themeToggle.setAttribute('aria-label', theme === 'light' ? 'تغییر به تم تاریک' : 'تغییر به تم روشن');
+if (themeColorMeta) themeColorMeta.setAttribute('content', theme === 'light' ? '#ffffff' : '#131314');
 }
-function currentTheme() { return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
+function currentTheme() { return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
 if (themeToggle) {
 themeToggle.addEventListener('click', function () {
-var next = currentTheme() === 'dark' ? 'light' : 'dark';
+var next = currentTheme() === 'light' ? 'dark' : 'light';
 applyTheme(next);
 try { localStorage.setItem('theme', next); } catch (e) {}
 });
