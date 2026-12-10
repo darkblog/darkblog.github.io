@@ -16,9 +16,9 @@ layout: null
 <link rel="preconnect" href="https://blunder.ir" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Vazirmatn:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Vazirmatn:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Vazirmatn:wght@400;500;600;700&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap"></noscript>
 <meta name="theme-color" content="#ffffff" id="themeColorMeta">
 <script>
 (function(){
@@ -45,7 +45,7 @@ document.documentElement.setAttribute('data-theme', 'light');
 :root[data-theme="dark"] { --md-primary: #a8c7fa; --md-on-primary: #062e6f; --md-surface: #131314; --md-surface-c: #1e1f20; --md-surface-c-hi: #282a2c; --md-surface-c-hh: #333537; --md-on-surface: #e3e3e3; --md-on-surface-v: #c4c7c5; --md-outline: #8e918f; --md-outline-v: #444746; --md-sec-c: #004a77; --md-on-sec-c: #c2e7ff; --md-inverse: #e3e3e3; color-scheme: dark; }
 @media (prefers-contrast: more) { :root { --md-on-surface-v: #1f1f1f; --md-outline-v: #5f6368; } :root[data-theme="dark"] { --md-on-surface-v: #ffffff; --md-outline-v: #8e918f; } :focus-visible { outline-width: 4px; } .post-card { border-width: 2px; } }
 html { scroll-padding-top: calc(var(--header-h) + 1rem); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-body { font-family: 'Vazirmatn', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif; font-weight: 400; font-size: 1rem; line-height: 1.6; color: var(--md-on-surface); background-color: var(--md-surface); min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-synthesis: none; font-optical-sizing: auto; overflow-wrap: break-word; hyphens: manual; text-wrap: pretty; transition: background-color var(--dur-s) var(--ease), color var(--dur-s) var(--ease); }
+body { font-family: 'Noto Sans Arabic', 'Vazirmatn', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif; font-weight: 400; font-size: 1rem; line-height: 1.6; color: var(--md-on-surface); background-color: var(--md-surface); min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-synthesis: none; font-optical-sizing: auto; overflow-wrap: break-word; hyphens: manual; text-wrap: pretty; transition: background-color var(--dur-s) var(--ease), color var(--dur-s) var(--ease); }
 .icon { width: 24px; height: 24px; display: inline-block; flex-shrink: 0; fill: currentColor; pointer-events: none; vertical-align: middle; }
 .theme-icon-light { display: none; }
 .theme-icon-dark { display: inline-block; }
@@ -91,11 +91,8 @@ html.nav-open, html.nav-open body { overflow: hidden; }
 .search-clear-btn:hover { background: var(--md-surface-c-hi); }
 .search-clear-btn .icon { width: 20px; height: 20px; }
 .search-meta { margin-top: 0.75rem; font-size: 0.875rem; color: var(--md-on-surface-v); text-align: start; padding-inline: 0.25rem; }
+.search-meta:empty { display: none; }
 .search-meta strong { color: var(--md-on-surface); font-weight: 600; }
-.results-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--md-outline-v); gap: 0.5rem; }
-.results-count { font-size: 0.9rem; color: var(--md-on-surface-v); }
-.results-count strong { color: var(--md-on-surface); font-weight: 600; }
-.results-query { font-weight: 500; color: var(--md-primary); }
 .posts-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem; }
 .posts-list li { border-radius: var(--shape-lg); }
 .post-card { display: block; position: relative; overflow: hidden; border-radius: var(--shape-lg); text-decoration: none; color: var(--md-on-surface); background-color: var(--md-surface); border: 1px solid var(--md-outline-v); transition: background-color var(--dur-s), border-color var(--dur-s), box-shadow var(--dur-s), transform var(--dur-s); -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
@@ -106,8 +103,11 @@ html.nav-open, html.nav-open body { overflow: hidden; }
 .post-card:hover .post-title-text { color: var(--md-primary); }
 .post-source-icon { color: var(--md-on-surface-v); width: 20px; height: 20px; opacity: 0.7; transition: opacity var(--dur-s), transform var(--dur-s); }
 .post-card:hover .post-source-icon { opacity: 1; transform: translateX(-2px); }
-mark { background-color: rgba(251, 188, 5, 0.35); color: inherit; border-radius: 3px; padding: 0.05em 0.15em; font-weight: 600; }
-:root[data-theme="dark"] mark { background-color: rgba(251, 188, 5, 0.35); }
+.load-more-wrap { display: flex; justify-content: center; margin-top: 2rem; }
+.load-more-btn { font-family: inherit; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.85rem 2.5rem; background-color: var(--md-surface-c-hi); color: var(--md-on-surface); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4; border-radius: var(--shape-full); border: 0; cursor: pointer; min-height: 48px; transition: background-color var(--dur-s), transform var(--dur-s); -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.load-more-btn .icon { width: 20px; height: 20px; }
+.load-more-btn:hover { background-color: var(--md-surface-c-hh); }
+.load-more-btn:active { transform: scale(0.97); }
 .empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2.5rem 1rem; color: var(--md-on-surface-v); }
 .empty-state-icon { display: flex; align-items: center; justify-content: center; width: 72px; height: 72px; margin-bottom: 1rem; border-radius: var(--shape-full); background-color: var(--md-surface-c); color: var(--md-on-surface-v); }
 .empty-state-icon .icon { width: 36px; height: 36px; }
@@ -118,7 +118,7 @@ mark { background-color: rgba(251, 188, 5, 0.35); color: inherit; border-radius:
 </style>
 </head>
 <body>
-<svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></symbol><symbol id="i-cancel" viewBox="0 0 24 24"><path d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2zm5 13.59L15.59 17 12 13.41 8.41 17 7 15.59 10.59 12 7 8.41 8.41 7 12 10.59 15.59 7 17 8.41 13.41 12 17 15.59z"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></symbol><symbol id="i-article" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></symbol><symbol id="i-light-mode" viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></symbol><symbol id="i-dark-mode" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/></symbol><symbol id="i-search-off" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5c0-1.61-.59-3.09-1.57-4.23l-.28-.27V4.21l-.36-.36C12.87 3.32 11.49 3 10 3c-1.02 0-2.03.21-2.95.63l1.53 1.53C9.04 5.05 9.52 5 10 5c.43 0 .84.07 1.22.2l1.58 1.58C12.93 7.16 13 7.57 13 8c0 2.76-2.24 5-5 5-.43 0-.84-.07-1.22-.2L5.2 11.22C5.07 11.6 5 12.01 5 12.44c0 1.49.32 2.87.85 4.07l.36.36h5.29l.27.28c1.14.98 2.62 1.57 4.23 1.57.32 0 .63-.04.94-.1l2.41 2.41L21 20.49l-5.5-5.49zm-5.5-6c.83 0 1.5.67 1.5 1.5S10.83 11 10 11s-1.5-.67-1.5-1.5S9.17 8 10 8zM3 3l18 18"/></symbol></svg>
+<svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></symbol><symbol id="i-cancel" viewBox="0 0 24 24"><path d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2zm5 13.59L15.59 17 12 13.41 8.41 17 7 15.59 10.59 12 7 8.41 8.41 7 12 10.59 15.59 7 17 8.41 13.41 12 17 15.59z"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></symbol><symbol id="i-article" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></symbol><symbol id="i-expand-more" viewBox="0 0 24 24"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></symbol><symbol id="i-light-mode" viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></symbol><symbol id="i-dark-mode" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/></symbol></svg>
 <a class="skip-link" href="#main">پرش به محتوا</a>
 <div class="page-wrapper">
 <header class="site-header">
@@ -155,12 +155,12 @@ mark { background-color: rgba(251, 188, 5, 0.35); color: inherit; border-radius:
 <button type="submit" class="sr-only">جستجو</button>
 </form>
 </div>
-<p class="search-meta" id="searchMeta" aria-live="polite"></p>
+<p class="search-meta" id="searchMeta"></p>
 </section>
-<div class="results-header" id="resultsHeader" hidden>
-<p class="results-count" id="resultsCount"></p>
-</div>
 <ul class="posts-list" id="postsList" role="list" aria-label="نتایج جستجو"></ul>
+<div class="load-more-wrap" id="loadMoreWrap" hidden>
+<button type="button" id="loadMoreBtn" class="load-more-btn">مقالات بیشتر<svg class="icon" aria-hidden="true"><use href="#i-expand-more"/></svg></button>
+</div>
 <div class="empty-state" id="emptyState">
 <div class="empty-state-icon"><svg class="icon"><use href="#i-search"/></svg></div>
 <p class="empty-state-title" id="emptyTitle">جستجو را شروع کن</p>
@@ -180,10 +180,10 @@ var postsList = byId('postsList');
 var emptyState = byId('emptyState');
 var emptyTitle = byId('emptyTitle');
 var emptyText = byId('emptyText');
-var resultsHeader = byId('resultsHeader');
-var resultsCount = byId('resultsCount');
 var searchMeta = byId('searchMeta');
 var searchStatus = byId('searchStatus');
+var loadMoreWrap = byId('loadMoreWrap');
+var loadMoreBtn = byId('loadMoreBtn');
 var menuBtn = byId('menuBtn');
 var themeToggle = byId('themeToggle');
 var themeColorMeta = byId('themeColorMeta');
@@ -191,10 +191,14 @@ var mobileNav = byId('mobileNav');
 var root = document.documentElement;
 var searchForm = searchInput ? searchInput.closest('form') : null;
 var DEBOUNCE_MS = 200;
+var INITIAL_VISIBLE = 20;
+var LOAD_STEP = 5;
 var debounceTimer = null;
 var statusTimer = null;
 var postsCache = null;
-function toPersianDigits(n) { return String(n).replace(/[0-9]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[+d]; }); }
+var currentMatches = [];
+var currentVisible = 0;
+function toFa(n) { return String(n).replace(/[0-9]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[+d]; }); }
 function applyTheme(theme) {
 root.setAttribute('data-theme', theme);
 if (themeToggle) themeToggle.setAttribute('aria-label', theme === 'light' ? 'تغییر به تم تاریک' : 'تغییر به تم روشن');
@@ -266,45 +270,51 @@ var nextQuery = q ? ('?q=' + encodeURIComponent(q)) : '';
 window.history.replaceState({}, '', loc.pathname + nextQuery + (loc.hash || ''));
 } catch (e) {}
 }
-function announce(msg) { if (!searchStatus) return; clearTimeout(statusTimer); statusTimer = setTimeout(function () { searchStatus.textContent = msg; }, 300); }
-function escapeHtml(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-function escapeRegExp(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
-function highlightTitle(title, query) {
-if (!query) return escapeHtml(title);
-var foldedTitle = fold(title);
-var foldedQuery = fold(query);
-var idx = foldedTitle.indexOf(foldedQuery);
-if (idx === -1) return escapeHtml(title);
-var before = title.slice(0, idx);
-var match = title.slice(idx, idx + foldedQuery.length);
-var after = title.slice(idx + foldedQuery.length);
-return escapeHtml(before) + '<mark>' + escapeHtml(match) + '</mark>' + escapeHtml(after);
+function announce(msg) {
+if (!searchStatus) return;
+clearTimeout(statusTimer);
+statusTimer = setTimeout(function () { searchStatus.textContent = msg; }, 300);
 }
-function createCard(post, query) {
+function createCard(post) {
 var a = document.createElement('a');
 a.href = post.url;
 a.className = 'post-card';
 a.innerHTML = '<span class="post-text"><span class="post-title-text"></span><svg class="icon post-source-icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></span>';
-var titleEl = a.querySelector('.post-title-text');
-if (query) { titleEl.innerHTML = highlightTitle(post.title, query); } else { titleEl.textContent = post.title; }
+a.querySelector('.post-title-text').textContent = post.title;
 return a;
 }
 function showEmptyState(title, text) {
 if (emptyTitle) emptyTitle.textContent = title;
 if (emptyText) emptyText.textContent = text;
 if (emptyState) emptyState.hidden = false;
-if (resultsHeader) resultsHeader.hidden = true;
 }
-function hideEmptyState() { if (emptyState) emptyState.hidden = true; if (resultsHeader) resultsHeader.hidden = false; }
+function hideEmptyState() { if (emptyState) emptyState.hidden = true; }
+function updateLoadMore() {
+if (!loadMoreWrap) return;
+loadMoreWrap.hidden = (currentVisible >= currentMatches.length) || currentMatches.length === 0;
+}
+function renderSlice(start, end) {
+if (!postsList) return;
+var frag = document.createDocumentFragment();
+for (var i = start; i < end; i++) {
+var li = document.createElement('li');
+li.appendChild(createCard(currentMatches[i]));
+frag.appendChild(li);
+}
+postsList.appendChild(frag);
+}
 function renderResults(rawTerm) {
 var raw = String(rawTerm || '');
 var normalizedTerm = fold(raw);
 if (postsList) postsList.innerHTML = '';
+currentMatches = [];
+currentVisible = 0;
+updateLoadMore();
 if (!normalizedTerm) {
 showEmptyState('جستجو را شروع کن', 'عبارت مورد نظر خود را در کادر بالا وارد کنید تا مطالب مرتبط با آن نمایش داده شود.');
 if (searchMeta) searchMeta.textContent = '';
-setUrlQuery('');
 announce('');
+setUrlQuery('');
 return;
 }
 var allPosts = getPosts();
@@ -313,22 +323,18 @@ for (var i = 0; i < allPosts.length; i++) { if (allPosts[i].folded.indexOf(norma
 if (filtered.length === 0) {
 showEmptyState('نتیجه‌ای پیدا نشد', 'برای «' + raw + '» مطلبی یافت نشد. عبارت دیگری را امتحان کنید.');
 if (searchMeta) searchMeta.textContent = '';
-setUrlQuery(raw);
 announce('نتیجه‌ای یافت نشد');
+setUrlQuery(raw);
 return;
 }
 hideEmptyState();
-if (resultsCount) resultsCount.innerHTML = '<strong>' + toPersianDigits(filtered.length) + '</strong> نتیجه برای «<span class="results-query">' + escapeHtml(raw) + '</span>»';
-if (searchMeta) searchMeta.innerHTML = '<strong>' + toPersianDigits(filtered.length) + '</strong> نتیجه یافت شد';
-var frag = document.createDocumentFragment();
-for (var k = 0; k < filtered.length; k++) {
-var li = document.createElement('li');
-li.appendChild(createCard(filtered[k], raw));
-frag.appendChild(li);
-}
-if (postsList) postsList.appendChild(frag);
+currentMatches = filtered;
+currentVisible = Math.min(INITIAL_VISIBLE, filtered.length);
+renderSlice(0, currentVisible);
+updateLoadMore();
+if (searchMeta) searchMeta.innerHTML = '<strong>' + toFa(filtered.length) + '</strong> نتیجه یافت شد';
+announce('');
 setUrlQuery(raw);
-announce(toPersianDigits(filtered.length) + ' نتیجه یافت شد');
 }
 if (searchForm) {
 searchForm.addEventListener('submit', function (e) {
@@ -353,6 +359,20 @@ searchInput.value = '';
 searchInput.focus();
 clearBtn.hidden = true;
 renderResults('');
+});
+}
+if (loadMoreBtn) {
+loadMoreBtn.addEventListener('click', function () {
+if (currentVisible >= currentMatches.length) { updateLoadMore(); return; }
+var end = Math.min(currentVisible + LOAD_STEP, currentMatches.length);
+var firstNew = null;
+var startIndex = currentVisible;
+renderSlice(startIndex, end);
+var items = postsList.querySelectorAll('li');
+if (items.length > startIndex) firstNew = items[startIndex].querySelector('a');
+currentVisible = end;
+updateLoadMore();
+if (firstNew) firstNew.focus({ preventScroll: false });
 });
 }
 function getMenuFocusables() {
