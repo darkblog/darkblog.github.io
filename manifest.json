@@ -1,0 +1,43 @@
+{
+  "name": "بلاندر | تاریخ و سرگرمی",
+  "short_name": "بلاندر",
+  "description": "مقالات تحلیلی تاریخ ایران و جهان — مشاهیر، کشورها و رویدادها",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "id": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#0b57d0",
+  "categories": ["education", "news", "books"],
+  "icons": [
+    {
+      "src": "/blog/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/blog/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "وبلاگ",
+      "short_name": "وبلاگ",
+      "url": "/blog",
+      "description": "آرشیو همهٔ مقالات"
+    },
+    {
+      "name": "جستجو",
+      "short_name": "جستجو",
+      "url": "/search",
+      "description": "جستجو در مقالات"
+    }
+  ]
+}
