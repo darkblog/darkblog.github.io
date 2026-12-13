@@ -126,12 +126,11 @@ body { font-family: 'Noto Sans Arabic', 'Vazirmatn', system-ui, -apple-system, B
 main { flex: 1; width: 100%; }
 .site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 50; background-color: var(--md-surface); max-width: var(--max-w); margin-inline: auto; width: 100%; border-bottom: 1px solid var(--md-outline-v); transition: background-color var(--dur-s) var(--ease), border-color var(--dur-s) var(--ease); }
 .header-inner { height: var(--header-h); display: flex; align-items: center; justify-content: space-between; padding-inline: max(var(--pad-x), var(--safe-r)) max(var(--pad-x), var(--safe-l)); gap: 0.5rem; }
+.header-start { display: flex; align-items: center; gap: 0.25rem; flex-shrink: 0; }
 .header-actions { display: flex; align-items: center; gap: 0.25rem; flex-shrink: 0; }
 .icon-btn { display: flex; align-items: center; justify-content: center; background: transparent; border: 0; padding: 0; cursor: pointer; color: var(--md-on-surface-v); min-width: 48px; min-height: 48px; border-radius: var(--shape-full); transition: background-color var(--dur-s) var(--ease), color var(--dur-s) var(--ease); -webkit-tap-highlight-color: transparent; touch-action: manipulation; appearance: none; line-height: 1; font-family: inherit; }
 .icon-btn:hover { background-color: var(--md-surface-c); }
 .icon-btn:active { background-color: var(--md-surface-c-hi); }
-.brand { display: flex; align-items: center; text-decoration: none; flex-shrink: 0; line-height: 0; min-height: 48px; }
-.brand-logo { height: 2.4rem; width: auto; max-width: 100%; display: block; object-fit: contain; }
 .header-search { height: var(--header-h); display: flex; align-items: center; padding-inline: max(var(--pad-x), var(--safe-r)) max(var(--pad-x), var(--safe-l)); background: var(--md-surface); }
 .header-search-form { display: flex; align-items: center; width: 100%; gap: 0.5rem; }
 .live-search-wrapper { display: block; position: relative; flex: 1; width: 100%; }
@@ -189,7 +188,7 @@ html.nav-open, html.nav-open body { overflow: hidden; }
 .load-more-btn:active { transform: scale(0.97); }
 .empty-state { padding: 2rem 1rem; text-align: center; color: var(--md-on-surface-v); font-size: 0.95rem; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
-@media (min-width: 600px) { :root { --header-h: 4.25rem; } .post-card--hero img { aspect-ratio: 16 / 9; } .post-title { font-size: 1.4rem; } .main-content { padding-top: calc(var(--header-h) + 2rem); } .brand-logo { height: 2.8rem; } }
+@media (min-width: 600px) { :root { --header-h: 4.25rem; } .post-card--hero img { aspect-ratio: 16 / 9; } .post-title { font-size: 1.4rem; } .main-content { padding-top: calc(var(--header-h) + 2rem); } }
 </style>
 </head>
 <body>
@@ -198,14 +197,13 @@ html.nav-open, html.nav-open body { overflow: hidden; }
 <div class="page-wrapper">
 <header class="site-header">
 <div class="header-inner" id="headerDefault">
-<div class="header-actions">
+<div class="header-start">
 <button type="button" class="icon-btn" id="menuBtn" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mobileNav"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+</div>
+<div class="header-actions">
 <button type="button" class="icon-btn" id="searchToggle" aria-label="باز کردن جستجو" aria-keyshortcuts="/ Control+K Meta+K" aria-expanded="false" aria-controls="headerSearch"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></button>
 <button type="button" class="icon-btn" id="themeToggle" aria-label="تغییر به تم تاریک"><svg class="icon theme-icon theme-icon-light" aria-hidden="true"><use href="#i-light-mode"/></svg><svg class="icon theme-icon theme-icon-dark" aria-hidden="true"><use href="#i-dark-mode"/></svg></button>
 </div>
-<a href="https://blunder.ir/" class="brand" aria-label="صفحه اصلی بلاندر">
-<img src="https://blunder.ir/logo.png" alt="بلاندر" class="brand-logo" width="140" height="40" loading="eager" fetchpriority="high" decoding="async">
-</a>
 </div>
 <div class="header-search" id="headerSearch" hidden>
 <form action="https://blunder.ir/search" method="get" class="header-search-form" role="search">
@@ -352,7 +350,7 @@ return arr;
 }
 function announce(msg) { if (!liveStatus) return; clearTimeout(statusTimer); statusTimer = setTimeout(function () { liveStatus.textContent = msg; }, 300); }
 function getMenuFocusables() {
-var arr = [menuBtn, searchToggle, themeToggle, document.querySelector('.site-header .brand')];
+var arr = [menuBtn, searchToggle, themeToggle];
 if (mobileNav) { var links = mobileNav.querySelectorAll('a[href]'); for (var i = 0; i < links.length; i++) arr.push(links[i]); }
 return arr.filter(function (el) { return el && el.getClientRects().length > 0; });
 }
