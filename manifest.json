@@ -10,7 +10,7 @@
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#ffffff",
-  "theme_color": "#0b57d0",
+  "theme_color": "#ffffff",
   "categories": ["education", "news", "books"],
   "icons": [
     {
