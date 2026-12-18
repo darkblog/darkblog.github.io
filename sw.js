@@ -1,141 +1,49 @@
-'use strict';
-const VERSION = 'v3';
-const HTML_CACHE   = 'blunder-html-'   + VERSION;
-const IMAGE_CACHE  = 'blunder-img-'    + VERSION;
-const STATIC_CACHE = 'blunder-static-' + VERSION;
-const HTML_MAX_AGE   = 2  * 60 * 1000;
-const IMAGE_MAX_AGE  = 30 * 24 * 60 * 60 * 1000;
-const STATIC_MAX_AGE =  7 * 24 * 60 * 60 * 1000;
+const CACHE_IMAGES = 'blunder-images-v1';
+const IMAGE_EXTENSIONS = /\.(avif|webp|png|jpe?g|gif|svg|ico)(\?.*)?$/i;
+const PRECACHE_IMAGES = ['/blog/icon.svg', '/blog/logo.svg'];
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(HTML_CACHE).then((cache) => cache.add('/404.html').catch(() => {}))
+    caches.open(CACHE_IMAGES).then((cache) => cache.addAll(PRECACHE_IMAGES))
   );
   self.skipWaiting();
 });
+
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(
-        keys.filter((k) => !k.endsWith(VERSION)).map((k) => caches.delete(k))
+        keys.filter((key) => key !== CACHE_IMAGES).map((key) => caches.delete(key))
       )
     )
   );
   self.clients.claim();
 });
-function isHTML(req) {
-  return req.mode === 'navigate' ||
-    (req.headers.get('accept') || '').includes('text/html');
+
+function isImageRequest(request, url) {
+  if (request.destination === 'image') return true;
+  return IMAGE_EXTENSIONS.test(url.pathname);
 }
-function isImage(req) {
-  return req.destination === 'image' ||
-    /\.(png|jpe?g|gif|webp|avif|svg|ico)$/i.test(new URL(req.url).pathname);
-}
-function isFont(req) {
-  return req.destination === 'font' ||
-    /\.(woff2?|ttf|otf)$/i.test(new URL(req.url).pathname);
-}
-async function putWithAge(request, response, cacheName) {
-  const cache = await caches.open(cacheName);
-  if (response.type === 'opaque') {
-    await cache.put(request, response);
-    return;
-  }
-  const headers = new Headers(response.headers);
-  headers.set('sw-cached-at', String(Date.now()));
-  const body = await response.blob();
-  await cache.put(
-    request,
-    new Response(body, {
-      status: response.status,
-      statusText: response.statusText,
-      headers,
+
+self.addEventListener('fetch', (event) => {
+  const { request } = event;
+  if (request.method !== 'GET') return;
+
+  if (request.mode === 'navigate') return;
+
+  const url = new URL(request.url);
+  if (!isImageRequest(request, url)) return;
+
+  event.respondWith(
+    caches.open(CACHE_IMAGES).then(async (cache) => {
+      const cached = await cache.match(request);
+      if (cached) return cached;
+
+      const response = await fetch(request);
+      if (response && (response.ok || response.type === 'opaque')) {
+        cache.put(request, response.clone());
+      }
+      return response;
     })
   );
-}
-async function getCachedWithAge(request, cacheName, maxAge) {
-  const cache = await caches.open(cacheName);
-  const cached = await cache.match(request);
-  if (!cached) return null;
-  if (cached.type === 'opaque') return cached;
-  const stamp = cached.headers.get('sw-cached-at');
-  if (!stamp) {
-    await cache.delete(request);
-    return null;
-  }
-  if (Date.now() - parseInt(stamp, 10) > maxAge) {
-    await cache.delete(request);
-    return null;
-  }
-  return cached;
-}
-self.addEventListener('fetch', (event) => {
-  const req = event.request;
-  if (req.method !== 'GET') return;
-  const url = new URL(req.url);
-  const sameOrigin = url.origin === self.location.origin;
-  const isGoogleFont =
-    url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
-  if (!sameOrigin && !isGoogleFont) return;
-  if (isImage(req)) {
-    event.respondWith((async () => {
-      const cached = await getCachedWithAge(req, IMAGE_CACHE, IMAGE_MAX_AGE);
-      if (cached) return cached;
-      try {
-        const res = await fetch(req);
-        if (res && res.status === 200) {
-          await putWithAge(req, res.clone(), IMAGE_CACHE).catch(() => {});
-        }
-        return res;
-      } catch (e) {
-        return (await caches.match('/blog/icon.svg')) ||
-               new Response('', { status: 504 });
-      }
-    })());
-    return;
-  }
-  if (isFont(req)) {
-    event.respondWith((async () => {
-      const cached = await getCachedWithAge(req, STATIC_CACHE, STATIC_MAX_AGE);
-      if (cached) return cached;
-      try {
-        const res = await fetch(req);
-        if (res && res.status === 200) {
-          await putWithAge(req, res.clone(), STATIC_CACHE).catch(() => {});
-        }
-        return res;
-      } catch (e) {
-        return new Response('', { status: 504 });
-      }
-    })());
-    return;
-  }
-  if (isHTML(req)) {
-    event.respondWith((async () => {
-      try {
-        const res = await fetch(req);
-        if (res && res.status === 200) {
-          await putWithAge(req, res.clone(), HTML_CACHE).catch(() => {});
-        }
-        return res;
-      } catch (e) {
-        const cached = await getCachedWithAge(req, HTML_CACHE, HTML_MAX_AGE);
-        if (cached) return cached;
-        return (await caches.match('/404.html')) ||
-               new Response('', { status: 504 });
-      }
-    })());
-    return;
-  }
-  event.respondWith((async () => {
-    const cached = await getCachedWithAge(req, STATIC_CACHE, STATIC_MAX_AGE);
-    const network = fetch(req)
-      .then((res) => {
-        if (res && res.status === 200) {
-          putWithAge(req, res.clone(), STATIC_CACHE).catch(() => {});
-        }
-        return res;
-      })
-      .catch(() => null);
-    return cached || (await network) || new Response('', { status: 504 });
-  })());
 });
