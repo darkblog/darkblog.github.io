@@ -42,7 +42,7 @@ layout: null
 {%- case jm -%}{%- when 1 -%}{%- assign jm_name = "فروردین" -%}{%- when 2 -%}{%- assign jm_name = "اردیبهشت" -%}{%- when 3 -%}{%- assign jm_name = "خرداد" -%}{%- when 4 -%}{%- assign jm_name = "تیر" -%}{%- when 5 -%}{%- assign jm_name = "مرداد" -%}{%- when 6 -%}{%- assign jm_name = "شهریور" -%}{%- when 7 -%}{%- assign jm_name = "مهر" -%}{%- when 8 -%}{%- assign jm_name = "آبان" -%}{%- when 9 -%}{%- assign jm_name = "آذر" -%}{%- when 10 -%}{%- assign jm_name = "دی" -%}{%- when 11 -%}{%- assign jm_name = "بهمن" -%}{%- when 12 -%}{%- assign jm_name = "اسفند" -%}{%- endcase -%}
 {%- assign jd_fa = jd | append: "" | replace: "0","۰" | replace: "1","۱" | replace: "2","۲" | replace: "3","۳" | replace: "4","۴" | replace: "5","۵" | replace: "6","۶" | replace: "7","۷" | replace: "8","۸" | replace: "9","۹" -%}
 {%- assign jy_fa = jy | append: "" | replace: "0","۰" | replace: "1","۱" | replace: "2","۲" | replace: "3","۳" | replace: "4","۴" | replace: "5","۵" | replace: "6","۶" | replace: "7","۷" | replace: "8","۸" | replace: "9","۹" -%}
-<title>{{ page.title | escape }} | بلاندر</title>
+<title>{{ page.title | escape }}</title>
 <meta name="description" content="{{ desc | escape_once }}">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="format-detection" content="telephone=no">
