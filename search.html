@@ -1,7 +1,6 @@
 ---
 layout: null
 ---
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl" data-theme="light">
 <head>
@@ -19,105 +18,102 @@ layout: null
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="بلاندر">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap"></noscript>
 <meta name="theme-color" content="#ffffff" id="themeColorMeta">
 <script>
-(function(){
+(() => {
 try {
-var t = localStorage.getItem('theme');
-if (t === 'dark') {
-document.documentElement.setAttribute('data-theme', 'dark');
-var m = document.getElementById('themeColorMeta');
-if (m) m.setAttribute('content', '#131314');
-} else if (t === 'light') {
-document.documentElement.setAttribute('data-theme', 'light');
+const t = localStorage.getItem('theme');
+if (t === 'dark' || t === 'light') {
+document.documentElement.dataset.theme = t;
+const m = document.getElementById('themeColorMeta');
+if (m) m.content = t === 'dark' ? '#131314' : '#ffffff';
 }
-} catch(e){}
+} catch (_) {}
 })();
 </script>
-<script type="speculationrules">
-{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}
-</script>
 <style>
-*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 [hidden] { display: none !important; }
 @view-transition { navigation: auto; }
-:root { --md-primary: #0b57d0; --md-on-primary: #ffffff; --md-surface: #ffffff; --md-surface-c: #f0f4f9; --md-surface-c-hi: #e9eef6; --md-surface-c-hh: #dde3ea; --md-on-surface: #1f1f1f; --md-on-surface-v: #444746; --md-outline: #747775; --md-outline-v: #c4c7c5; --md-sec-c: #c2e7ff; --md-on-sec-c: #001d35; --md-inverse: #303030; --max-w: 767px; --header-h: 4rem; --pad-x: clamp(1rem, 4vw, 1.5rem); --safe-r: env(safe-area-inset-right, 0px); --safe-l: env(safe-area-inset-left, 0px); --safe-b: env(safe-area-inset-bottom, 0px); --shape-sm: 8px; --shape-md: 12px; --shape-lg: 16px; --shape-full: 9999px; --ease: cubic-bezier(0.2, 0, 0, 1); --dur-s: 200ms; --dur-m: 300ms; color-scheme: light; }
+:root { --md-primary: #0b57d0; --md-on-primary: #fff; --md-surface: #fff; --md-surface-c: #f0f4f9; --md-surface-c-hi: #e9eef6; --md-surface-c-hh: #dde3ea; --md-on-surface: #1f1f1f; --md-on-surface-v: #444746; --md-outline: #747775; --md-outline-v: #c4c7c5; --md-sec-c: #c2e7ff; --md-on-sec-c: #001d35; --md-inverse: #303030; --max-w: 767px; --header-h: 4rem; --pad-x: clamp(1rem, 4vw, 1.5rem); --safe-r: env(safe-area-inset-right, 0px); --safe-l: env(safe-area-inset-left, 0px); --safe-b: env(safe-area-inset-bottom, 0px); --shape-lg: 16px; --shape-full: 9999px; --ease: cubic-bezier(0.2, 0, 0, 1); --dur-s: 200ms; color-scheme: light; }
 :root[data-theme="dark"] { --md-primary: #a8c7fa; --md-on-primary: #062e6f; --md-surface: #131314; --md-surface-c: #1e1f20; --md-surface-c-hi: #282a2c; --md-surface-c-hh: #333537; --md-on-surface: #e3e3e3; --md-on-surface-v: #c4c7c5; --md-outline: #8e918f; --md-outline-v: #444746; --md-sec-c: #004a77; --md-on-sec-c: #c2e7ff; --md-inverse: #e3e3e3; color-scheme: dark; }
-@media (prefers-contrast: more) { :root { --md-on-surface-v: #1f1f1f; --md-outline-v: #5f6368; } :root[data-theme="dark"] { --md-on-surface-v: #ffffff; --md-outline-v: #8e918f; } :focus-visible { outline-width: 4px; } .post-card { border-width: 2px; } }
-html { scroll-padding-top: calc(var(--header-h) + 1rem); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-body { font-family: 'Noto Sans Arabic', 'Vazirmatn', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif; font-weight: 400; font-size: 1rem; line-height: 1.6; color: var(--md-on-surface); background-color: var(--md-surface); min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-synthesis: none; font-optical-sizing: auto; overflow-wrap: break-word; hyphens: manual; text-wrap: pretty; transition: background-color var(--dur-s) var(--ease), color var(--dur-s) var(--ease); }
+@media (prefers-contrast: more) { :root { --md-on-surface-v: #1f1f1f; --md-outline-v: #5f6368; } :root[data-theme="dark"] { --md-on-surface-v: #fff; --md-outline-v: #8e918f; } :focus-visible { outline-width: 4px; } .post-card { border-width: 2px; } }
+html { scroll-padding-top: calc(var(--header-h) + 1rem); text-size-adjust: 100%; }
+body { font-family: 'Noto Sans Arabic', 'Vazirmatn', system-ui, -apple-system, sans-serif; font-size: 1rem; line-height: 1.6; color: var(--md-on-surface); background: var(--md-surface); min-height: 100dvh; display: flex; flex-direction: column; align-items: center; -webkit-font-smoothing: antialiased; overflow-wrap: break-word; transition: background-color var(--dur-s) var(--ease), color var(--dur-s) var(--ease); }
 .icon { width: 24px; height: 24px; display: inline-block; flex-shrink: 0; fill: currentColor; pointer-events: none; vertical-align: middle; }
 .theme-icon-light { display: none; }
-.theme-icon-dark { display: inline-block; }
 :root[data-theme="dark"] .theme-icon-light { display: inline-block; }
 :root[data-theme="dark"] .theme-icon-dark { display: none; }
 .icon-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
-.sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; white-space: nowrap !important; border: 0 !important; }
+.sr-only { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip-path: inset(50%); white-space: nowrap; }
 .skip-link { position: fixed; inset-inline-start: 1rem; top: 1rem; padding: 0.75rem 1.25rem; background: var(--md-primary); color: var(--md-on-primary); font-weight: 600; border-radius: var(--shape-full); transform: translateY(-250%); transition: transform var(--dur-s) var(--ease); z-index: 100; text-decoration: none; font-size: 0.9rem; }
 .skip-link:focus { transform: translateY(0); }
 :focus-visible { outline: 3px solid var(--md-primary); outline-offset: 2px; }
-.page-wrapper { max-width: var(--max-w); width: 100%; margin-inline: auto; display: flex; flex-direction: column; flex: 1; background-color: var(--md-surface); position: relative; }
+.page-wrapper { max-width: var(--max-w); width: 100%; margin-inline: auto; display: flex; flex-direction: column; flex: 1; background: var(--md-surface); position: relative; }
 main { flex: 1; width: 100%; }
-.site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 50; background-color: var(--md-surface); max-width: var(--max-w); margin-inline: auto; width: 100%; border-bottom: 1px solid var(--md-outline-v); transition: background-color var(--dur-s) var(--ease), border-color var(--dur-s) var(--ease); }
+.site-header { position: fixed; inset-block-start: 0; inset-inline: 0; z-index: 50; background: var(--md-surface); max-width: var(--max-w); margin-inline: auto; width: 100%; border-bottom: 1px solid var(--md-outline-v); transition: background-color var(--dur-s) var(--ease), border-color var(--dur-s) var(--ease); }
 .header-inner { height: var(--header-h); display: flex; align-items: center; justify-content: space-between; padding-inline: max(var(--pad-x), var(--safe-r)) max(var(--pad-x), var(--safe-l)); gap: 0.5rem; }
 .header-actions { display: flex; align-items: center; gap: 0.25rem; flex-shrink: 0; }
-.icon-btn { display: flex; align-items: center; justify-content: center; background: transparent; border: 0; padding: 0; cursor: pointer; color: var(--md-on-surface-v); min-width: 48px; min-height: 48px; border-radius: var(--shape-full); transition: background-color var(--dur-s) var(--ease), color var(--dur-s) var(--ease); -webkit-tap-highlight-color: transparent; touch-action: manipulation; appearance: none; line-height: 1; font-family: inherit; text-decoration: none; }
-.icon-btn:hover { background-color: var(--md-surface-c); }
-.icon-btn:active { background-color: var(--md-surface-c-hi); }
-.brand { display: flex; align-items: center; text-decoration: none; color: #000000; flex-shrink: 0; line-height: 0; min-height: 48px; }
-:root[data-theme="dark"] .brand { color: #ffffff; }
-.brand-logo { height: 2.4rem; width: auto; max-width: 100%; display: block; transition: color var(--dur-s) var(--ease); }
-.main-content { padding-top: calc(var(--header-h) + 1.5rem); padding-bottom: max(2.5rem, var(--safe-b)); padding-inline: max(var(--pad-x), var(--safe-r)) max(var(--pad-x), var(--safe-l)); background-color: var(--md-surface); width: 100%; }
+.icon-btn { display: inline-flex; align-items: center; justify-content: center; background: transparent; border: 0; cursor: pointer; color: var(--md-on-surface-v); min-width: 48px; min-height: 48px; border-radius: var(--shape-full); transition: background-color var(--dur-s) var(--ease); touch-action: manipulation; text-decoration: none; }
+.icon-btn:hover { background: var(--md-surface-c); }
+.icon-btn:active { background: var(--md-surface-c-hi); }
+.brand { display: flex; align-items: center; text-decoration: none; color: #000; flex-shrink: 0; min-height: 48px; }
+:root[data-theme="dark"] .brand { color: #fff; }
+.brand-logo { height: 2.4rem; width: auto; display: block; }
+.main-content { padding-top: calc(var(--header-h) + 1.5rem); padding-bottom: max(2.5rem, var(--safe-b)); padding-inline: max(var(--pad-x), var(--safe-r)) max(var(--pad-x), var(--safe-l)); background: var(--md-surface); }
 .search-hero { margin-bottom: 1.75rem; }
-.search-hero-title { font-size: clamp(1.5rem, 5vw, 2rem); font-weight: 700; line-height: 1.35; color: var(--md-on-surface); margin-bottom: 1.25rem; text-align: start; text-wrap: balance; letter-spacing: -0.01em; }
+.search-hero-title { font-size: clamp(1.5rem, 5vw, 2rem); font-weight: 700; line-height: 1.35; color: var(--md-on-surface); margin-bottom: 1.25rem; text-wrap: balance; letter-spacing: -0.01em; }
 .search-box { position: relative; width: 100%; }
-.search-box-form { display: block; width: 100%; }
-.search-box-input { width: 100%; padding-block: 0.95rem; padding-inline-start: 3.25rem; padding-inline-end: 3.25rem; font-family: inherit; font-size: 1.05rem; line-height: 1.6; border: 1px solid var(--md-outline-v); border-radius: var(--shape-full); background-color: var(--md-surface-c); color: var(--md-on-surface); min-height: 56px; appearance: none; transition: background-color var(--dur-s) var(--ease), box-shadow var(--dur-s) var(--ease), border-color var(--dur-s) var(--ease); }
-.search-box-input:hover { background-color: var(--md-surface-c-hi); border-color: transparent; }
-.search-box-input:focus { background-color: var(--md-surface); border-color: var(--md-primary); box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.1); outline: none; }
+.search-box-input { width: 100%; padding-block: 0.95rem; padding-inline: 3.25rem; font-family: inherit; font-size: 1.05rem; border: 1px solid var(--md-outline-v); border-radius: var(--shape-full); background: var(--md-surface-c); color: var(--md-on-surface); min-height: 56px; appearance: none; transition: background-color var(--dur-s) var(--ease), box-shadow var(--dur-s) var(--ease), border-color var(--dur-s) var(--ease); }
+.search-box-input:hover { background: var(--md-surface-c-hi); border-color: transparent; }
+.search-box-input:focus { background: var(--md-surface); border-color: var(--md-primary); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.1); outline: none; }
 .search-box-input::placeholder { color: var(--md-on-surface-v); opacity: 0.7; }
 .search-box-input::-webkit-search-cancel-button, .search-box-input::-webkit-search-decoration { -webkit-appearance: none; }
-.search-box-icon { position: absolute; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--md-on-surface-v); display: flex; align-items: center; justify-content: center; }
-.search-box-icon--start { inset-inline-start: 1.1rem; width: 22px; height: 22px; }
-.search-box-icon--start .icon { width: 22px; height: 22px; }
-.search-clear-btn { position: absolute; inset-inline-end: 0.7rem; top: 50%; transform: translateY(-50%); background: transparent; border: 0; color: var(--md-on-surface-v); cursor: pointer; min-width: 40px; min-height: 40px; border-radius: var(--shape-full); display: flex; align-items: center; justify-content: center; transition: background-color var(--dur-s); appearance: none; font-family: inherit; padding: 0; }
+.search-box-icon { position: absolute; inset-inline-start: 1.1rem; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--md-on-surface-v); display: inline-flex; width: 22px; height: 22px; }
+.search-box-icon .icon { width: 22px; height: 22px; }
+.search-clear-btn { position: absolute; inset-inline-end: 0.7rem; top: 50%; transform: translateY(-50%); background: transparent; border: 0; color: var(--md-on-surface-v); cursor: pointer; min-width: 40px; min-height: 40px; border-radius: var(--shape-full); display: inline-flex; align-items: center; justify-content: center; }
 .search-clear-btn:hover { background: var(--md-surface-c-hi); }
 .search-clear-btn .icon { width: 20px; height: 20px; }
-.search-meta { margin-top: 0.75rem; font-size: 0.875rem; color: var(--md-on-surface-v); text-align: start; padding-inline: 0.25rem; }
+.search-meta { margin-top: 0.75rem; font-size: 0.875rem; color: var(--md-on-surface-v); padding-inline: 0.25rem; }
 .search-meta:empty { display: none; }
 .search-meta strong { color: var(--md-on-surface); font-weight: 600; }
-.posts-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem; }
-.posts-list li { border-radius: var(--shape-lg); }
-.post-card { display: block; position: relative; overflow: hidden; border-radius: var(--shape-lg); text-decoration: none; color: var(--md-on-surface); background-color: var(--md-surface); border: 1px solid var(--md-outline-v); transition: background-color var(--dur-s), border-color var(--dur-s), box-shadow var(--dur-s), transform var(--dur-s); -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-.post-card:hover { background-color: var(--md-surface-c); border-color: var(--md-outline); box-shadow: 0 1px 3px rgba(0,0,0,0.06); transform: translateY(-1px); }
-.post-card:focus-visible { outline: 3px solid var(--md-primary); outline-offset: 3px; }
+.posts-list { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+.post-card { display: block; border-radius: var(--shape-lg); text-decoration: none; color: var(--md-on-surface); background: var(--md-surface); border: 1px solid var(--md-outline-v); transition: background-color var(--dur-s), border-color var(--dur-s), box-shadow var(--dur-s), transform var(--dur-s); }
+.post-card:hover { background: var(--md-surface-c); border-color: var(--md-outline); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06); transform: translateY(-1px); }
 .post-text { display: flex; align-items: center; gap: 0.75rem; padding: 1rem 1.1rem; min-height: 64px; }
-.post-title-text { color: var(--md-on-surface); font-size: 1rem; font-weight: 500; line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; flex: 1; transition: color var(--dur-s); text-wrap: pretty; }
+.post-title-text { color: var(--md-on-surface); font-size: 1rem; font-weight: 500; line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; flex: 1; transition: color var(--dur-s); text-wrap: pretty; }
 .post-card:hover .post-title-text { color: var(--md-primary); }
 .post-source-icon { color: var(--md-on-surface-v); width: 20px; height: 20px; opacity: 0.7; transition: opacity var(--dur-s), transform var(--dur-s); }
 .post-card:hover .post-source-icon { opacity: 1; transform: translateX(-2px); }
 .load-more-wrap { display: flex; justify-content: center; margin-top: 2rem; }
-.load-more-btn { font-family: inherit; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.85rem 2.5rem; background-color: var(--md-surface-c-hi); color: var(--md-on-surface); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.4; border-radius: var(--shape-full); border: 0; cursor: pointer; min-height: 48px; transition: background-color var(--dur-s), transform var(--dur-s); -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.load-more-btn { font-family: inherit; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.85rem 2.5rem; background: var(--md-surface-c-hi); color: var(--md-on-surface); border: 0; font-weight: 600; font-size: 0.95rem; border-radius: var(--shape-full); cursor: pointer; min-height: 48px; transition: background-color var(--dur-s), transform var(--dur-s); }
 .load-more-btn .icon { width: 20px; height: 20px; }
-.load-more-btn:hover { background-color: var(--md-surface-c-hh); }
+.load-more-btn:hover { background: var(--md-surface-c-hh); }
 .load-more-btn:active { transform: scale(0.97); }
-.empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2.5rem 1rem; color: var(--md-on-surface-v); }
-.empty-state-icon { display: flex; align-items: center; justify-content: center; width: 72px; height: 72px; margin-bottom: 1rem; border-radius: var(--shape-full); background-color: var(--md-surface-c); color: var(--md-on-surface-v); }
+.empty-state { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 2.5rem 1rem; color: var(--md-on-surface-v); }
+.empty-state-icon { display: inline-flex; align-items: center; justify-content: center; width: 72px; height: 72px; margin-bottom: 1rem; border-radius: var(--shape-full); background: var(--md-surface-c); }
 .empty-state-icon .icon { width: 36px; height: 36px; }
 .empty-state-title { font-size: 1.05rem; font-weight: 600; color: var(--md-on-surface); margin-bottom: 0.4rem; }
 .empty-state-text { font-size: 0.9rem; line-height: 1.7; max-width: 26rem; }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
-@media (min-width: 600px) { :root { --header-h: 4.25rem; } .main-content { padding-top: calc(var(--header-h) + 2rem); } .search-hero-title { font-size: 2rem; } .search-box-input { font-size: 1.1rem; min-height: 60px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+@media (min-width: 600px) { :root { --header-h: 4.25rem; } .main-content { padding-top: calc(var(--header-h) + 2rem); } .search-box-input { font-size: 1.1rem; min-height: 60px; } }
 </style>
 </head>
 <body>
-<svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><symbol id="i-search" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></symbol><symbol id="i-cancel" viewBox="0 0 24 24"><path d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2zm5 13.59L15.59 17 12 13.41 8.41 17 7 15.59 10.59 12 7 8.41 8.41 7 12 10.59 15.59 7 17 8.41 13.41 12 17 15.59z"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></symbol><symbol id="i-article" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></symbol><symbol id="i-expand-more" viewBox="0 0 24 24"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></symbol><symbol id="i-light-mode" viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></symbol><symbol id="i-dark-mode" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/></symbol></svg>
+<svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="i-search" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></symbol>
+<symbol id="i-cancel" viewBox="0 0 24 24"><path d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2zm5 13.59L15.59 17 12 13.41 8.41 17 7 15.59 10.59 12 7 8.41 8.41 7 12 10.59 15.59 7 17 8.41 13.41 12 17 15.59z"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></symbol>
+<symbol id="i-article" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></symbol>
+<symbol id="i-expand-more" viewBox="0 0 24 24"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></symbol>
+<symbol id="i-light-mode" viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></symbol>
+<symbol id="i-dark-mode" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/></symbol>
+</svg>
 <a class="skip-link" href="#main">پرش به محتوا</a>
 <div class="page-wrapper">
 <header class="site-header">
@@ -125,11 +121,11 @@ main { flex: 1; width: 100%; }
 <div class="header-actions">
 <a href="https://blunder.ir/" class="icon-btn" aria-label="صفحه اصلی"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg></a>
 <a href="https://blunder.ir/blog" class="icon-btn" aria-label="وبلاگ بلاندر"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg></a>
-<button type="button" class="icon-btn" id="themeToggle" aria-label="تغییر به تم تاریک"><svg class="icon theme-icon theme-icon-light" aria-hidden="true"><use href="#i-light-mode"/></svg><svg class="icon theme-icon theme-icon-dark" aria-hidden="true"><use href="#i-dark-mode"/></svg></button>
+<button type="button" class="icon-btn" id="themeToggle" aria-label="تغییر به تم تاریک"><svg class="icon theme-icon-light" aria-hidden="true"><use href="#i-light-mode"/></svg><svg class="icon theme-icon-dark" aria-hidden="true"><use href="#i-dark-mode"/></svg></button>
 </div>
 <a href="https://blunder.ir/" class="brand" aria-label="صفحه اصلی بلاندر">
 <svg class="brand-logo" viewBox="0 0 140 40" width="140" height="40" aria-hidden="true" focusable="false">
-<text x="70" y="29" text-anchor="middle" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="28" font-weight="600" fill="currentColor">blunder</text>
+<text x="70" y="29" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="28" font-weight="600" fill="currentColor">blunder</text>
 </svg>
 </a>
 </div>
@@ -139,8 +135,8 @@ main { flex: 1; width: 100%; }
 <section class="search-hero" aria-label="جستجو">
 <h2 class="search-hero-title">دنبال چی هستی؟</h2>
 <div class="search-box">
-<form action="https://blunder.ir/search" method="get" class="search-box-form" role="search" aria-label="جستجوی سایت">
-<span class="search-box-icon search-box-icon--start" aria-hidden="true"><svg class="icon"><use href="#i-search"/></svg></span>
+<form action="https://blunder.ir/search" method="get" role="search" aria-label="جستجوی سایت">
+<span class="search-box-icon" aria-hidden="true"><svg class="icon"><use href="#i-search"/></svg></span>
 <label for="liveSearch" class="sr-only">جستجو</label>
 <input type="search" id="liveSearch" name="q" class="search-box-input" placeholder="جستجو در مقالات..." autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-controls="postsList" aria-describedby="searchMeta">
 <button type="button" id="searchClearBtn" class="search-clear-btn" aria-label="پاک کردن جستجو" hidden><svg class="icon" aria-hidden="true"><use href="#i-cancel"/></svg></button>
@@ -149,7 +145,7 @@ main { flex: 1; width: 100%; }
 </div>
 <p class="search-meta" id="searchMeta"></p>
 </section>
-<ul class="posts-list" id="postsList" role="list" aria-label="نتایج جستجو"></ul>
+<ul class="posts-list" id="postsList" aria-label="نتایج جستجو"></ul>
 <div class="load-more-wrap" id="loadMoreWrap" hidden>
 <button type="button" id="loadMoreBtn" class="load-more-btn">مقالات بیشتر<svg class="icon" aria-hidden="true"><use href="#i-expand-more"/></svg></button>
 </div>
@@ -163,48 +159,46 @@ main { flex: 1; width: 100%; }
 </div>
 <script type="application/json" id="postsData">[{%- for post in site.posts -%}{"title":{{ post.title | jsonify | replace: '<', '\u003C' }},"url":{{ post.url | prepend: 'https://blunder.ir' | jsonify | replace: '<', '\u003C' }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]</script>
 <script>
-(function () {
+(() => {
 'use strict';
-var byId = document.getElementById.bind(document);
-var searchInput = byId('liveSearch');
-var clearBtn = byId('searchClearBtn');
-var postsList = byId('postsList');
-var emptyState = byId('emptyState');
-var emptyTitle = byId('emptyTitle');
-var emptyText = byId('emptyText');
-var searchMeta = byId('searchMeta');
-var searchStatus = byId('searchStatus');
-var loadMoreWrap = byId('loadMoreWrap');
-var loadMoreBtn = byId('loadMoreBtn');
-var themeToggle = byId('themeToggle');
-var themeColorMeta = byId('themeColorMeta');
-var root = document.documentElement;
-var searchForm = searchInput ? searchInput.closest('form') : null;
-var DEBOUNCE_MS = 200;
-var INITIAL_VISIBLE = 20;
-var LOAD_STEP = 5;
-var debounceTimer = null;
-var statusTimer = null;
-var postsCache = null;
-var currentMatches = [];
-var currentVisible = 0;
-function toFa(n) { return String(n).replace(/[0-9]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[+d]; }); }
+const $ = (id) => document.getElementById(id);
+const root = document.documentElement;
+const searchInput = $('liveSearch');
+const clearBtn = $('searchClearBtn');
+const postsList = $('postsList');
+const emptyState = $('emptyState');
+const emptyTitle = $('emptyTitle');
+const emptyText = $('emptyText');
+const searchMeta = $('searchMeta');
+const searchStatus = $('searchStatus');
+const loadMoreWrap = $('loadMoreWrap');
+const loadMoreBtn = $('loadMoreBtn');
+const themeToggle = $('themeToggle');
+const themeColorMeta = $('themeColorMeta');
+const searchForm = searchInput?.closest('form');
+const DEBOUNCE_MS = 200;
+const INITIAL_VISIBLE = 20;
+const LOAD_STEP = 5;
+let debounceTimer = null;
+let statusTimer = null;
+let postsCache = null;
+let currentMatches = [];
+let currentVisible = 0;
+const toFa = (n) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+const currentTheme = () => (root.dataset.theme === 'dark' ? 'dark' : 'light');
 function applyTheme(theme) {
-root.setAttribute('data-theme', theme);
+root.dataset.theme = theme;
 if (themeToggle) themeToggle.setAttribute('aria-label', theme === 'light' ? 'تغییر به تم تاریک' : 'تغییر به تم روشن');
-if (themeColorMeta) themeColorMeta.setAttribute('content', theme === 'light' ? '#ffffff' : '#131314');
+if (themeColorMeta) themeColorMeta.content = theme === 'light' ? '#ffffff' : '#131314';
 }
-function currentTheme() { return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
-if (themeToggle) {
-themeToggle.addEventListener('click', function () {
-var next = currentTheme() === 'light' ? 'dark' : 'light';
+themeToggle?.addEventListener('click', () => {
+const next = currentTheme() === 'light' ? 'dark' : 'light';
 applyTheme(next);
-try { localStorage.setItem('theme', next); } catch (e) {}
+try { localStorage.setItem('theme', next); } catch (_) {}
 });
 applyTheme(currentTheme());
-}
 function foldChar(ch) {
-var c = ch.charCodeAt(0);
+const c = ch.charCodeAt(0);
 if (c >= 0x06F0 && c <= 0x06F9) return String.fromCharCode(c - 0x06F0 + 48);
 if (c >= 0x0660 && c <= 0x0669) return String.fromCharCode(c - 0x0660 + 48);
 if (c === 0x064A || c === 0x0649 || c === 0x06CC || c === 0x0626) return '\u06CC';
@@ -213,64 +207,55 @@ if (c === 0x0623 || c === 0x0625 || c === 0x0622 || c === 0x0671) return '\u0627
 if (c === 0x0629) return '\u0647';
 if (c === 0x0624) return '\u0648';
 if (c >= 0x064B && c <= 0x0652) return '';
-if (c === 0x0640 || c === 0x200C || c === 0x200D || c === 0x200E || c === 0x200F) return '';
+if (c === 0x0640 || (c >= 0x200C && c <= 0x200F)) return '';
 if (c === 32 || c === 9 || c === 10 || c === 13 || c === 0x00A0) return ' ';
-var lower = ch.toLowerCase();
-return lower.length === 1 ? lower : ch;
+return ch.toLowerCase();
 }
-function fold(s) { s = String(s); var out = ''; for (var i = 0; i < s.length; i++) out += foldChar(s.charAt(i)); return out.replace(/\s+/g, ' ').trim(); }
+const fold = (s) => [...String(s)].map(foldChar).join('').replace(/\s+/g, ' ').trim();
 function getPosts() {
-if (postsCache !== null) return postsCache;
-var el = byId('postsData'); var arr = [];
+if (postsCache) return postsCache;
+const el = $('postsData');
+let arr = [];
 if (el) {
 try {
-var parsed = JSON.parse(el.textContent);
-if (Array.isArray(parsed)) for (var i = 0; i < parsed.length; i++) { var p = parsed[i]; if (p && p.title && p.url) arr.push({ title: p.title, url: p.url, folded: fold(p.title) }); }
-} catch (err) {}
+const parsed = JSON.parse(el.textContent);
+if (Array.isArray(parsed)) arr = parsed.filter((x) => x?.title && x?.url).map((x) => ({ title: x.title, url: x.url, folded: fold(x.title) }));
+} catch (_) {}
 el.textContent = '';
 }
-postsCache = arr; return arr;
+postsCache = arr;
+return arr;
 }
-function getQueryParamQ() {
-var s = window.location.search || '';
-if (typeof URLSearchParams === 'function') { try { return new URLSearchParams(s).get('q') || ''; } catch (e) {} }
-var raw = s.charAt(0) === '?' ? s.slice(1) : s;
-if (!raw) return '';
-var parts = raw.split('&');
-for (var i = 0; i < parts.length; i++) {
-var eq = parts[i].indexOf('=');
-var key = eq === -1 ? parts[i] : parts[i].slice(0, eq);
-if (key === 'q') { var val = eq === -1 ? '' : parts[i].slice(eq + 1).replace(/\+/g, ' '); try { return decodeURIComponent(val); } catch (e) { return val; } }
-}
-return '';
-}
+const getQueryParamQ = () => new URLSearchParams(location.search).get('q') || '';
 function setUrlQuery(q) {
-if (!window.history || typeof window.history.replaceState !== 'function') return;
 try {
-if (typeof URL === 'function') {
-var url = new URL(window.location.href);
+const url = new URL(location.href);
 if (q) url.searchParams.set('q', q); else url.searchParams.delete('q');
-window.history.replaceState({}, '', url.toString());
-return;
-}
-} catch (e) {}
-try {
-var loc = window.location;
-var nextQuery = q ? ('?q=' + encodeURIComponent(q)) : '';
-window.history.replaceState({}, '', loc.pathname + nextQuery + (loc.hash || ''));
-} catch (e) {}
+history.replaceState({}, '', url);
+} catch (_) {}
 }
 function announce(msg) {
 if (!searchStatus) return;
 clearTimeout(statusTimer);
-statusTimer = setTimeout(function () { searchStatus.textContent = msg; }, 300);
+statusTimer = setTimeout(() => { searchStatus.textContent = msg; }, 300);
 }
 function createCard(post) {
-var a = document.createElement('a');
+const a = document.createElement('a');
 a.href = post.url;
 a.className = 'post-card';
-a.innerHTML = '<span class="post-text"><span class="post-title-text"></span><svg class="icon post-source-icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></span>';
-a.querySelector('.post-title-text').textContent = post.title;
+const wrap = document.createElement('span');
+wrap.className = 'post-text';
+const title = document.createElement('span');
+title.className = 'post-title-text';
+title.textContent = post.title;
+const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+svg.setAttribute('class', 'icon post-source-icon');
+svg.setAttribute('aria-hidden', 'true');
+const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+use.setAttribute('href', '#i-chevron-left');
+svg.append(use);
+wrap.append(title, svg);
+a.append(wrap);
 return a;
 }
 function showEmptyState(title, text) {
@@ -278,25 +263,23 @@ if (emptyTitle) emptyTitle.textContent = title;
 if (emptyText) emptyText.textContent = text;
 if (emptyState) emptyState.hidden = false;
 }
-function hideEmptyState() { if (emptyState) emptyState.hidden = true; }
 function updateLoadMore() {
-if (!loadMoreWrap) return;
-loadMoreWrap.hidden = (currentVisible >= currentMatches.length) || currentMatches.length === 0;
+if (loadMoreWrap) loadMoreWrap.hidden = currentVisible >= currentMatches.length || !currentMatches.length;
 }
 function renderSlice(start, end) {
 if (!postsList) return;
-var frag = document.createDocumentFragment();
-for (var i = start; i < end; i++) {
-var li = document.createElement('li');
-li.appendChild(createCard(currentMatches[i]));
-frag.appendChild(li);
+const frag = document.createDocumentFragment();
+for (let i = start; i < end; i++) {
+const li = document.createElement('li');
+li.append(createCard(currentMatches[i]));
+frag.append(li);
 }
-postsList.appendChild(frag);
+postsList.append(frag);
 }
 function renderResults(rawTerm) {
-var raw = String(rawTerm || '');
-var normalizedTerm = fold(raw);
-if (postsList) postsList.innerHTML = '';
+const raw = String(rawTerm || '');
+const normalizedTerm = fold(raw);
+postsList?.replaceChildren();
 currentMatches = [];
 currentVisible = 0;
 updateLoadMore();
@@ -304,45 +287,40 @@ if (!normalizedTerm) {
 showEmptyState('جستجو را شروع کن', 'عبارت مورد نظر خود را در کادر بالا وارد کنید تا مطالب مرتبط با آن نمایش داده شود.');
 if (searchMeta) searchMeta.textContent = '';
 announce('');
-setUrlQuery('');
-return;
+return setUrlQuery('');
 }
-var allPosts = getPosts();
-var filtered = [];
-for (var i = 0; i < allPosts.length; i++) { if (allPosts[i].folded.indexOf(normalizedTerm) !== -1) filtered.push(allPosts[i]); }
-if (filtered.length === 0) {
-showEmptyState('نتیجه‌ای پیدا نشد', 'برای «' + raw + '» مطلبی یافت نشد. عبارت دیگری را امتحان کنید.');
+const filtered = getPosts().filter((p) => p.folded.includes(normalizedTerm));
+if (!filtered.length) {
+showEmptyState('نتیجه‌ای پیدا نشد', `برای «${raw}» مطلبی یافت نشد. عبارت دیگری را امتحان کنید.`);
 if (searchMeta) searchMeta.textContent = '';
 announce('نتیجه‌ای یافت نشد');
-setUrlQuery(raw);
-return;
+return setUrlQuery(raw);
 }
-hideEmptyState();
+if (emptyState) emptyState.hidden = true;
 currentMatches = filtered;
 currentVisible = Math.min(INITIAL_VISIBLE, filtered.length);
 renderSlice(0, currentVisible);
 updateLoadMore();
-if (searchMeta) searchMeta.innerHTML = '<strong>' + toFa(filtered.length) + '</strong> نتیجه یافت شد';
+if (searchMeta) {
+const strong = document.createElement('strong');
+strong.textContent = toFa(filtered.length);
+searchMeta.replaceChildren(strong, ' نتیجه یافت شد');
+}
 announce('');
 setUrlQuery(raw);
 }
-if (searchForm) {
-searchForm.addEventListener('submit', function (e) {
-if (e && e.preventDefault) e.preventDefault();
+searchForm?.addEventListener('submit', (e) => {
+e.preventDefault();
 clearTimeout(debounceTimer);
 if (searchInput) renderResults(searchInput.value);
 });
-}
-if (searchInput) {
-searchInput.addEventListener('input', function () {
+searchInput?.addEventListener('input', () => {
 clearTimeout(debounceTimer);
-var val = searchInput.value;
-debounceTimer = setTimeout(function () { renderResults(val); }, DEBOUNCE_MS);
-if (clearBtn) clearBtn.hidden = val === '';
+const val = searchInput.value;
+debounceTimer = setTimeout(() => renderResults(val), DEBOUNCE_MS);
+if (clearBtn) clearBtn.hidden = !val;
 });
-}
-if (clearBtn) {
-clearBtn.addEventListener('click', function () {
+clearBtn?.addEventListener('click', () => {
 if (!searchInput) return;
 clearTimeout(debounceTimer);
 searchInput.value = '';
@@ -350,53 +328,49 @@ searchInput.focus();
 clearBtn.hidden = true;
 renderResults('');
 });
-}
-if (loadMoreBtn) {
-loadMoreBtn.addEventListener('click', function () {
-if (currentVisible >= currentMatches.length) { updateLoadMore(); return; }
-var end = Math.min(currentVisible + LOAD_STEP, currentMatches.length);
-var firstNew = null;
-var startIndex = currentVisible;
-renderSlice(startIndex, end);
-var items = postsList.querySelectorAll('li');
-if (items.length > startIndex) firstNew = items[startIndex].querySelector('a');
+loadMoreBtn?.addEventListener('click', () => {
+if (currentVisible >= currentMatches.length) return updateLoadMore();
+const start = currentVisible;
+const end = Math.min(start + LOAD_STEP, currentMatches.length);
+renderSlice(start, end);
+const firstNew = postsList?.children[start]?.querySelector('a');
 currentVisible = end;
 updateLoadMore();
-if (firstNew) firstNew.focus({ preventScroll: false });
+firstNew?.focus({ preventScroll: false });
 });
-}
-document.addEventListener('keydown', function (e) {
+document.addEventListener('keydown', (e) => {
 if (e.isComposing) return;
-var activeEl = document.activeElement;
-var inInput = activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA' || activeEl.isContentEditable);
-if (!inInput && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key === '/' || e.code === 'Slash')) { e.preventDefault(); if (searchInput) searchInput.focus(); return; }
-if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); if (searchInput) searchInput.focus(); return; }
+const inInput = document.activeElement?.matches?.('input, textarea, [contenteditable]');
+if (!inInput && !e.ctrlKey && !e.metaKey && !e.altKey && e.key === '/') {
+e.preventDefault();
+return searchInput?.focus();
+}
+if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+e.preventDefault();
+return searchInput?.focus();
+}
 });
-window.addEventListener('pageshow', function (e) {
-if (!e || !e.persisted) return;
-applyTheme(currentTheme());
-});
-window.addEventListener('popstate', function () {
-var q = getQueryParamQ();
+window.addEventListener('popstate', () => {
+const q = getQueryParamQ();
 if (searchInput) searchInput.value = q;
-if (clearBtn) clearBtn.hidden = q === '';
+if (clearBtn) clearBtn.hidden = !q;
 renderResults(q);
 });
-var initialQuery = getQueryParamQ();
+const initialQuery = getQueryParamQ();
 if (initialQuery) {
-if (searchInput) { searchInput.value = initialQuery; searchInput.focus(); }
+if (searchInput) searchInput.value = initialQuery;
 if (clearBtn) clearBtn.hidden = false;
 renderResults(initialQuery);
 } else {
-if (searchInput) searchInput.focus();
 showEmptyState('جستجو را شروع کن', 'عبارت مورد نظر خود را در کادر بالا وارد کنید تا مطالب مرتبط با آن نمایش داده شود.');
 }
+searchInput?.focus();
 })();
 </script>
 <script>
 if ('serviceWorker' in navigator) {
-window.addEventListener('load', function () {
-navigator.serviceWorker.register('/sw.js').catch(function () {});
+window.addEventListener('load', () => {
+navigator.serviceWorker.register('/sw.js').catch(() => {});
 });
 }
 </script>
