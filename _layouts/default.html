@@ -154,8 +154,11 @@ main { flex: 1; width: 100%; }
 .article-content ol { list-style-type: persian-digit; }
 .article-content ol li { margin-bottom: 0.5rem; }
 .article-content pre { background: var(--md-surface-c); padding: 1rem 1.25rem; border-radius: var(--shape-md); overflow-x: auto; margin: 1.5rem 0; border: 1px solid var(--md-outline-v); direction: ltr; text-align: left; }
-.article-content .table-wrap, .article-content table { overflow-x: auto; width: 100%; border-collapse: collapse; margin: 2rem 0; font-size: 0.95rem; direction: rtl; text-align: right; }
-.article-content table th, .article-content table td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--md-outline-v); }
+.article-content .table-wrap { overflow-x: auto; margin: 2rem 0; border: 1px solid var(--md-outline-v); direction: rtl; }
+.article-content table { width: 100%; border-collapse: collapse; margin: 2rem 0; font-size: 0.95rem; direction: rtl !important; text-align: right !important; unicode-bidi: isolate; }
+.article-content .table-wrap > table { margin: 0; }
+.article-content table th, .article-content table td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--md-outline-v); direction: rtl !important; text-align: right !important; unicode-bidi: plaintext; }
+.article-content table th *, .article-content table td * { direction: rtl !important; text-align: right !important; unicode-bidi: plaintext; }
 .article-content table th { font-weight: 700; background: var(--md-surface-c); }
 .article-content table tbody tr:nth-child(even) { background-color: var(--md-surface-c); }
 .related-section { margin-top: 2.5rem; content-visibility: auto; contain-intrinsic-size: auto 360px; }
