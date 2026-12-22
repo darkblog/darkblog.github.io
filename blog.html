@@ -17,7 +17,7 @@ layout: null
 {%- assign sorted_tags = site.tags | sort -%}
 {%- assign total_fa = site.posts.size | append: "" | replace: "0","۰" | replace: "1","۱" | replace: "2","۲" | replace: "3","۳" | replace: "4","۴" | replace: "5","۵" | replace: "6","۶" | replace: "7","۷" | replace: "8","۸" | replace: "9","۹" -%}
 {%- assign initial_visible = 20 -%}
-<title>وبلاگ بلاندر</title>
+<title>وبلاگ | بلاندر</title>
 <meta name="description" content="آرشیو مقالات تاریخی بلاندر. همه مطالب از تاریخ ایران و جهان، مشاهیر و کشورها در یک نگاه، با فیلتر بر اساس تگ.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="format-detection" content="telephone=no">
@@ -37,14 +37,14 @@ layout: null
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap"></noscript>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="بلاندر">
-<meta property="og:title" content="وبلاگ بلاندر">
+<meta property="og:title" content="وبلاگ | بلاندر">
 <meta property="og:description" content="آرشیو مقالات تاریخی بلاندر. همه مطالب از تاریخ ایران و جهان، مشاهیر و کشورها در یک نگاه.">
 <meta property="og:url" content="https://blunder.ir/blog">
 <meta property="og:image" content="https://blunder.ir/blog/logo.svg">
 <meta property="og:image:alt" content="بلاندر">
 <meta property="og:locale" content="fa_IR">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="وبلاگ بلاندر">
+<meta name="twitter:title" content="وبلاگ | بلاندر">
 <meta name="twitter:description" content="آرشیو مقالات تاریخی بلاندر.">
 <meta name="theme-color" content="#ffffff" id="themeColorMeta">
 <script>
@@ -295,6 +295,7 @@ const headerDefault = $('headerDefault');
 const headerSearch = $('headerSearch');
 const radios = [...document.querySelectorAll('input[name="tag-filter"]')];
 const SEARCH_URL = searchInput?.closest('form')?.getAttribute('action') || 'https://blunder.ir/search';
+const INDEX_URL = '/blog.json';
 const DEBOUNCE_MS = 200;
 const MAX_RESULTS = 10;
 const STEP = 5;
@@ -302,8 +303,10 @@ let idCounter = 0;
 let optionEls = [];
 let activeIndex = -1;
 let postsCache = null;
+let indexPromise = null;
 let debounceTimer = null;
 let statusTimer = null;
+const saveData = Boolean(navigator.connection?.saveData);
 const currentTheme = () => (root.dataset.theme === 'dark' ? 'dark' : 'light');
 function applyTheme(theme) {
 root.dataset.theme = theme;
@@ -331,19 +334,23 @@ if (c === 32 || c === 9 || c === 10 || c === 13 || c === 0x00A0) return ' ';
 return ch.toLowerCase();
 }
 const fold = (s) => [...String(s)].map(foldChar).join('').replace(/\s+/g, ' ').trim();
-function getPosts() {
-if (postsCache) return postsCache;
-const el = $('postsData');
-let arr = [];
-if (el) {
-try {
-const parsed = JSON.parse(el.textContent);
-if (Array.isArray(parsed)) arr = parsed.filter((x) => x?.t && x?.u).map((x) => ({ title: x.t, url: x.u, folded: fold(x.t) }));
-} catch (_) {}
-el.textContent = '';
+function loadSearchIndex() {
+if (postsCache !== null) return Promise.resolve(postsCache);
+if (indexPromise) return indexPromise;
+indexPromise = fetch(INDEX_URL, { credentials: 'same-origin' })
+.then((r) => (r.ok ? r.json() : []))
+.then((parsed) => {
+const arr = [];
+if (Array.isArray(parsed)) {
+for (const p of parsed) {
+if (p && p.title && p.url) arr.push({ title: p.title, url: p.url, folded: fold(p.title) });
+}
 }
 postsCache = arr;
 return arr;
+})
+.catch(() => { postsCache = []; return []; });
+return indexPromise;
 }
 function announce(msg) {
 if (!liveStatus) return;
@@ -373,12 +380,15 @@ el.scrollIntoView({ block: 'nearest' });
 function renderResults(rawTerm) {
 if (!resultsBox || !searchInput) return;
 const term = fold(rawTerm);
+if (!term) { closeResults(); announce(''); return; }
+searchInput.setAttribute('aria-busy', 'true');
+loadSearchIndex().then((allPosts) => {
+if (fold(searchInput.value) !== term) return;
 resultsBox.replaceChildren();
 optionEls = [];
 activeIndex = -1;
 searchInput.removeAttribute('aria-activedescendant');
-if (!term) return closeResults(), announce('');
-const matched = getPosts().filter((p) => p.folded.includes(term));
+const matched = allPosts.filter((p) => p.folded.includes(term));
 const total = matched.length;
 const frag = document.createDocumentFragment();
 if (total === 0) {
@@ -418,7 +428,9 @@ optionEls.push(li);
 resultsBox.append(frag);
 resultsBox.hidden = false;
 searchInput.setAttribute('aria-expanded', 'true');
+searchInput.setAttribute('aria-busy', 'false');
 announce(total === 0 ? 'نتیجه‌ای یافت نشد' : `${total} نتیجه یافت شد`);
+});
 }
 function openSearchPanel() {
 if (!headerDefault || !headerSearch) return;
@@ -426,6 +438,7 @@ headerDefault.hidden = true;
 headerSearch.hidden = false;
 searchToggle?.setAttribute('aria-expanded', 'true');
 searchInput?.focus();
+if (!saveData) loadSearchIndex();
 }
 function closeSearchPanel() {
 if (!headerDefault || !headerSearch) return;
@@ -457,17 +470,8 @@ if (resultsBox && !resultsBox.hidden && !e.target.closest?.('.live-search-wrappe
 searchInput?.addEventListener('input', () => {
 clearTimeout(debounceTimer);
 const val = searchInput.value;
-searchInput.setAttribute('aria-busy', 'true');
-debounceTimer = setTimeout(() => {
-renderResults(val);
-searchInput.setAttribute('aria-busy', 'false');
-}, DEBOUNCE_MS);
 if (clearBtn) clearBtn.hidden = val === '';
-});
-searchInput?.addEventListener('focus', () => {
-const val = searchInput.value;
-if (clearBtn) clearBtn.hidden = val === '';
-if (fold(val)) renderResults(val);
+debounceTimer = setTimeout(() => { renderResults(val); }, DEBOUNCE_MS);
 });
 searchInput?.addEventListener('keydown', (e) => {
 if (e.isComposing) return;
