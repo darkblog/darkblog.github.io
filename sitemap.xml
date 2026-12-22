@@ -11,7 +11,7 @@ sitemap: false
   </url>
 {%- endfor -%}
 {%- for page in site.pages -%}
-  {%- if page.sitemap != false and page.url != '/sitemap.xml' -%}
+  {%- if page.sitemap != false and page.url != '/sitemap.xml' and page.url != '/assets/css/style.css' -%}
   <url>
     <loc>{{ page.url | absolute_url | xml_escape }}</loc>
   </url>
