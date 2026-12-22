@@ -18,7 +18,6 @@ image: /blog/pahlavi.jpeg
 - [۵. منطق نامتقارن فروپاشی](#asymmetric-collapse-logic)
 - [۶. نتیجه‌گیری](#pahlavi-conclusion)
 - [پیوست: جدول خلاصهٔ استدلال](#pahlavi-summary-table)
-- [منابع](#pahlavi-references)
 
 ---
 
@@ -240,18 +239,3 @@ image: /blog/pahlavi.jpeg
 | سرکوب ساواک | کنترل سیاسی | فرسایش مشروعیت |
 | تمرکز قدرت | حذف بازخورد | فلج نهادی |
 | بحران دههٔ ۱۳۵۰ | کاهش مشروعیت عملکردی | فروپاشی ۱۳۵۷ |
-
----
-
-<a id="pahlavi-references"></a>
-## منابع
-
-1. “Beyond Modernization: The Emergence of the Absolute Oil State in Iran,” *Review of International Political Economy* (2026).
-2. “A Structural Analysis of the Weaknesses of the Pahlavi Dynasty,” *Japan Association for Middle East Studies* 2 (1987): 342–362.
-3. Negar Abbaspourmani, “Did Iran’s White Revolution Deliver on Its Promise to Women?” *LSE Economic History Blog*, 2026.
-4. Gholam Reza Vatandoust and Maryam Sheipari, “Modified J-Curve Theory, Iran’s Socio-Economic Bottlenecks and the 1979 Fall of the Pahlavi Monarchy,” *Middle East Critique* (2023): 111–127.
-5. “Seeing Like a State: An Essay on the Historiography of Modern Iran,” *International Journal of Middle East Studies* (2010).
-6. Fred Halliday, *Iran: Dictatorship and Development*, new ed. (Simon & Schuster, 2024).
-7. Ali Ansari, “Towards the Great Civilisation,” in *Modern Iran* (Routledge, 2014).
-8. Kevan Harris and Zep Kalb, “Pen to the Tiller: Land Reform and Social Mobility Across the 1979 Iranian Revolution.”
-9. “Analysis of SAVAK’s Method of Dealing with Society,” *Noor Specialized Journal* (2018).
