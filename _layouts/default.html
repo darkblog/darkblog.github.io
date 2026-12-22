@@ -77,7 +77,7 @@ layout: null
 {%- endif -%}
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="بلاندر">
-<meta property="og:title" content="{{ page.title | escape }} | بلاندر">
+<meta property="og:title" content="{{ page.title | escape }}">
 <meta property="og:description" content="{{ desc | escape_once }}">
 <meta property="og:url" content="{{ canonical_url | escape }}">
 <meta property="og:image" content="{{ og_img | escape }}">
@@ -88,7 +88,7 @@ layout: null
 <meta property="article:author" content="احسان چهری">
 {%- for tag in page.tags -%}<meta property="article:tag" content="{{ tag | escape }}">{%- endfor -%}
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{{ page.title | escape }} | بلاندر">
+<meta name="twitter:title" content="{{ page.title | escape }}">
 <meta name="twitter:description" content="{{ desc | escape_once }}">
 <meta name="twitter:image" content="{{ og_img | escape }}">
 <meta name="theme-color" content="#ffffff" id="themeColorMeta">
