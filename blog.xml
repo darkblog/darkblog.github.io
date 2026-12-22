@@ -1,0 +1,47 @@
+---
+layout: null
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="fa">
+  <title>{{ site.title | xml_escape }}</title>
+  {%- if site.description %}
+  <subtitle>{{ site.description | xml_escape }}</subtitle>
+  {%- endif %}
+
+  <link href="{{ '/blog.xml' | absolute_url }}" rel="self" type="application/atom+xml" />
+  <link href="{{ '/' | absolute_url }}" rel="alternate" type="text/html" />
+
+  {%- assign latest = site.posts.first.date | default: site.time -%}
+  <updated>{{ latest | date_to_xmlschema }}</updated>
+  <id>{{ '/' | absolute_url | xml_escape }}</id>
+
+  <author>
+    <name>احسان چهری</name>
+    <email>ehsanchehri@gmail.com</email>
+  </author>
+
+  {%- for post in site.posts limit: 20 %}
+  <entry>
+    <title>{{ post.title | xml_escape }}</title>
+    <link href="{{ post.url | absolute_url }}" rel="alternate" type="text/html" />
+    <id>{{ post.url | absolute_url | xml_escape }}</id>
+
+    {%- assign pub = post.date -%}
+    {%- assign mod = post.last_modified_at | default: post.date -%}
+    <published>{{ pub | date_to_xmlschema }}</published>
+    <updated>{{ mod | date_to_xmlschema }}</updated>
+
+    <author>
+      <name>احسان چهری</name>
+    </author>
+
+    {%- assign summary = post.description | default: post.excerpt | strip_html | normalize_whitespace | truncate: 160 %}
+    <summary type="text">{{ summary | xml_escape }}</summary>
+
+    {%- for tag in post.tags %}
+    <category term="{{ tag | xml_escape }}" />
+    {%- endfor %}
+  </entry>
+  {%- endfor %}
+</feed>
