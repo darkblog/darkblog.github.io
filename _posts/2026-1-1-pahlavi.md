@@ -1,16 +1,10 @@
 ---
-title: خاندان پهلوی
+title: دودمان پهلوی
 tags: پهلوی
-image: /blog/
+image: /blog/pahlavi.jpeg
 ---
 
-# پارادوکس ساختاری نوسازی اقتدارگرا: دولت‌سازی، شکاف اجتماعی و فروپاشی دودمان پهلوی (۱۳۰۴–۱۳۵۷)
-
-## چکیده
-
 دودمان پهلوی در تاریخ معاصر ایران با پارادوکسی بنیادین روبه‌رو بود: این دودمان با تکیه بر توانایی قهری و بوروکراتیک گسترده، پروژهٔ دولت‌سازی و نوسازی را پیش برد، اما در اوج توانایی خود با فروپاشی سریع روبه‌رو شد. مقالهٔ حاضر استدلال می‌کند که این پارادوکس را نمی‌توان تنها با «شکست نوسازی» یا «کارآمدی سرکوب» توضیح داد؛ بلکه باید آن را در قالب **دولت‌سازی نامتقارن** فهم کرد: درآمدهای نفتی به دولت اجازه داد تا دستگاه‌های نظامی و اداری را بدون وابستگی مالی پایدار به جامعه گسترش دهد، اما هم‌زمان سازوکارهای نمایندگی، پاسخ‌گویی و چانه‌زنی سیاسی را تضعیف کرد. انقلاب سفید این عدم تقارن را به سطح جامعه منتقل کرد: اصلاحات ارضی به جای ایجاد یک پایگاه اجتماعی همگن، لایه‌بندی روستایی ناهمگون پدید آورد؛ شهرنشینی سریع و سکولارسازی فرهنگی گروه‌های جدیدی را از دولت بیگانه کرد؛ و سرکوب ساواک منابع مشروعیت‌ساز را فرسوده ساخت. در نتیجه، فروپاشی ۱۳۵۷ نه محصول «ناتوانی دولت»، بلکه محصول منطق درونی دولتی بود که توانایی را جایگزین رضایت و سرکوب را جایگزین چانه‌زنی سیاسی کرده بود.
-
-**کلیدواژه‌ها:** دودمان پهلوی؛ دولت نفتی مطلق؛ انقلاب سفید؛ نوسازی اقتدارگرا؛ مشروعیت؛ ساواک
 
 ---
 
@@ -259,6 +253,5 @@ image: /blog/
 5. “Seeing Like a State: An Essay on the Historiography of Modern Iran,” *International Journal of Middle East Studies* (2010).
 6. Fred Halliday, *Iran: Dictatorship and Development*, new ed. (Simon & Schuster, 2024).
 7. Ali Ansari, “Towards the Great Civilisation,” in *Modern Iran* (Routledge, 2014).
-8. 丁长艳：《现代化转型中伊朗小巴列维政权的合法性研究》，华东师范大学硕士论文، 2009.
-9. Kevan Harris and Zep Kalb, “Pen to the Tiller: Land Reform and Social Mobility Across the 1979 Iranian Revolution.”
-10. “Analysis of SAVAK’s Method of Dealing with Society,” *Noor Specialized Journal* (2018).
+8. Kevan Harris and Zep Kalb, “Pen to the Tiller: Land Reform and Social Mobility Across the 1979 Iranian Revolution.”
+9. “Analysis of SAVAK’s Method of Dealing with Society,” *Noor Specialized Journal* (2018).
