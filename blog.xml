@@ -4,10 +4,8 @@ sitemap: false
 ---
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="fa">
-  <title>{{ site.title | xml_escape }}</title>
-  {%- if site.description %}
-  <subtitle>{{ site.description | xml_escape }}</subtitle>
-  {%- endif %}
+  <title>بلاندر</title>
+  <subtitle>تاریخ و سرگرمی</subtitle>
 
   <link href="{{ '/blog.xml' | absolute_url }}" rel="self" type="application/atom+xml" />
   <link href="{{ '/' | absolute_url }}" rel="alternate" type="text/html" />
