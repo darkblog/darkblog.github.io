@@ -157,7 +157,6 @@ main { flex: 1; width: 100%; }
 <div id="searchStatus" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 </main>
 </div>
-<script type="application/json" id="postsData">[{%- for post in site.posts -%}{"title":{{ post.title | jsonify | replace: '<', '\u003C' }},"url":{{ post.url | prepend: 'https://blunder.ir' | jsonify | replace: '<', '\u003C' }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]</script>
 <script>
 (() => {
 'use strict';
@@ -176,12 +175,13 @@ const loadMoreBtn = $('loadMoreBtn');
 const themeToggle = $('themeToggle');
 const themeColorMeta = $('themeColorMeta');
 const searchForm = searchInput?.closest('form');
+const INDEX_URL = '/blog.json';
 const DEBOUNCE_MS = 200;
 const INITIAL_VISIBLE = 20;
 const LOAD_STEP = 5;
 let debounceTimer = null;
 let statusTimer = null;
-let postsCache = null;
+let postsPromise = null;
 let currentMatches = [];
 let currentVisible = 0;
 const toFa = (n) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
@@ -212,19 +212,22 @@ if (c === 32 || c === 9 || c === 10 || c === 13 || c === 0x00A0) return ' ';
 return ch.toLowerCase();
 }
 const fold = (s) => [...String(s)].map(foldChar).join('').replace(/\s+/g, ' ').trim();
-function getPosts() {
-if (postsCache) return postsCache;
-const el = $('postsData');
-let arr = [];
-if (el) {
-try {
-const parsed = JSON.parse(el.textContent);
-if (Array.isArray(parsed)) arr = parsed.filter((x) => x?.title && x?.url).map((x) => ({ title: x.title, url: x.url, folded: fold(x.title) }));
-} catch (_) {}
-el.textContent = '';
+function loadPosts() {
+if (postsPromise) return postsPromise;
+postsPromise = fetch(INDEX_URL, { credentials: 'same-origin' })
+.then((r) => (r.ok ? r.json() : []))
+.then((parsed) => {
+const arr = [];
+if (Array.isArray(parsed)) {
+for (const p of parsed) {
+if (!p || !p.title || !p.url) continue;
+arr.push({ title: p.title, url: p.url, folded: fold(p.title) });
 }
-postsCache = arr;
+}
 return arr;
+})
+.catch(() => []);
+return postsPromise;
 }
 const getQueryParamQ = () => new URLSearchParams(location.search).get('q') || '';
 function setUrlQuery(q) {
@@ -287,14 +290,19 @@ if (!normalizedTerm) {
 showEmptyState('جستجو را شروع کن', 'عبارت مورد نظر خود را در کادر بالا وارد کنید تا مطالب مرتبط با آن نمایش داده شود.');
 if (searchMeta) searchMeta.textContent = '';
 announce('');
-return setUrlQuery('');
+setUrlQuery('');
+return;
 }
-const filtered = getPosts().filter((p) => p.folded.includes(normalizedTerm));
+if (emptyState) emptyState.hidden = true;
+loadPosts().then((allPosts) => {
+if (fold(searchInput?.value || '') !== normalizedTerm) return;
+const filtered = allPosts.filter((p) => p.folded.includes(normalizedTerm));
 if (!filtered.length) {
 showEmptyState('نتیجه‌ای پیدا نشد', `برای «${raw}» مطلبی یافت نشد. عبارت دیگری را امتحان کنید.`);
 if (searchMeta) searchMeta.textContent = '';
 announce('نتیجه‌ای یافت نشد');
-return setUrlQuery(raw);
+setUrlQuery(raw);
+return;
 }
 if (emptyState) emptyState.hidden = true;
 currentMatches = filtered;
@@ -308,6 +316,7 @@ searchMeta.replaceChildren(strong, ' نتیجه یافت شد');
 }
 announce('');
 setUrlQuery(raw);
+});
 }
 function setInput(value) {
 if (searchInput && searchInput.value !== value) searchInput.value = value;
