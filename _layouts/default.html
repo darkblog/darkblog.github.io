@@ -66,6 +66,9 @@ layout: null
 <link rel="icon" type="image/svg+xml" href="https://blunder.ir/blog/icon.svg">
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/blog/icon.svg">
+{%- if post_image != '' -%}
+<link rel="preload" href="{{ post_image | escape }}" as="image" fetchpriority="high">
+{%- endif -%}
 <meta name="application-name" content="بلاندر">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="بلاندر">
@@ -75,9 +78,6 @@ layout: null
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap"></noscript>
-{%- if post_image != '' -%}
-<link rel="preload" href="{{ post_image | escape }}" as="image" fetchpriority="high">
-{%- endif -%}
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="بلاندر">
 <meta property="og:title" content="{{ page_title | escape }}">
@@ -104,7 +104,6 @@ layout: null
 <style>
 *,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
 [hidden] { display: none !important; }
-@view-transition { navigation: auto; }
 @counter-style persian-digit { system: numeric; symbols: "۰" "۱" "۲" "۳" "۴" "۵" "۶" "۷" "۸" "۹"; }
 :root { --md-primary: #0b57d0; --md-on-primary: #ffffff; --md-surface: #ffffff; --md-surface-c: #f0f4f9; --md-surface-c-hi: #e9eef6; --md-surface-c-hh: #dde3ea; --md-on-surface: #1f1f1f; --md-on-surface-v: #444746; --md-outline: #747775; --md-outline-v: #c4c7c5; --md-sec-c: #c2e7ff; --md-on-sec-c: #001d35; --max-w: 767px; --header-h: 4rem; --pad-x: clamp(1rem, 4vw, 1.5rem); --safe-r: env(safe-area-inset-right, 0px); --safe-l: env(safe-area-inset-left, 0px); --safe-b: env(safe-area-inset-bottom, 0px); --shape-md: 12px; --shape-lg: 16px; --shape-full: 9999px; --ease: cubic-bezier(0.2, 0, 0, 1); --dur-s: 180ms; color-scheme: light; }
 :root[data-theme="dark"] { --md-primary: #a8c7fa; --md-on-primary: #062e6f; --md-surface: #131314; --md-surface-c: #1e1f20; --md-surface-c-hi: #282a2c; --md-surface-c-hh: #333537; --md-on-surface: #e3e3e3; --md-on-surface-v: #c4c7c5; --md-outline: #8e918f; --md-outline-v: #444746; --md-sec-c: #004a77; --md-on-sec-c: #c2e7ff; color-scheme: dark; }
@@ -124,7 +123,7 @@ body { font-family: 'Noto Sans Arabic', 'Vazirmatn', system-ui, -apple-system, B
 main { flex: 1; width: 100%; }
 .site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 50; background-color: var(--md-surface); max-width: var(--max-w); margin-inline: auto; width: 100%; border-bottom: 1px solid var(--md-outline-v); contain: layout style; }
 .header-inner { height: var(--header-h); display: flex; align-items: center; justify-content: space-between; padding-inline: max(var(--pad-x), var(--safe-r)) max(var(--pad-x), var(--safe-l)); gap: 0.5rem; }
-.header-actions { display: flex; align-items: center; justify-content: space-between; gap: 0; flex: 1; min-width: 0; }
+.header-actions { display: flex; align-items: center; justify-content: flex-start; gap: 0; flex: 1; min-width: 0; }
 .icon-btn { display: flex; align-items: center; justify-content: center; background: transparent; border: 0; padding: 0; cursor: pointer; color: var(--md-on-surface-v); min-width: 44px; min-height: 44px; border-radius: var(--shape-full); transition: background-color var(--dur-s) var(--ease); -webkit-tap-highlight-color: transparent; touch-action: manipulation; font-family: inherit; text-decoration: none; }
 .icon-btn:hover { background-color: var(--md-surface-c); }
 .brand { display: flex; align-items: center; text-decoration: none; color: currentColor; flex-shrink: 0; min-height: 48px; }
@@ -431,7 +430,7 @@ var term=fold(rawTerm);
 if(!term){closeResults();announce('');return;}
 searchInput.setAttribute('aria-busy','true');
 loadSearchIndex().then(function(allPosts){
-if(fold(searchInput.value)!==term)return;
+if(fold(searchInput.value)!==term){searchInput.setAttribute('aria-busy','false');return;}
 resultsBox.innerHTML='';optionEls=[];activeIndex=-1;
 searchInput.removeAttribute('aria-activedescendant');
 var matched=[];
@@ -508,6 +507,7 @@ if(link)link.click();
 }
 document.addEventListener('keydown',function(e){
 if(e.isComposing)return;
+if(e.defaultPrevented)return;
 var activeEl=document.activeElement;
 var inInput=activeEl&&(activeEl.tagName==='INPUT'||activeEl.tagName==='TEXTAREA'||activeEl.isContentEditable);
 if(!inInput&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&e.key==='/'){e.preventDefault();openSearchPanel();}
