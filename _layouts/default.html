@@ -144,8 +144,8 @@ main { flex: 1; width: 100%; }
 .main-content { padding-top: calc(var(--header-h) + 1.5rem); padding-bottom: max(2.5rem, var(--safe-b)); padding-inline: var(--pad-s) var(--pad-e); width: 100%; }
 .post-header { width: calc(100% + var(--pad-s) + var(--pad-e)); margin-inline-start: calc(-1 * var(--pad-s)); margin-inline-end: calc(-1 * var(--pad-e)); padding-inline: var(--pad-s) var(--pad-e); margin-bottom: 1.25rem; }
 .post-title { font-size: clamp(1.65rem, 5vw, 2.25rem); font-weight: 700; line-height: 1.35; text-wrap: balance; }
-.post-featured-image { width: calc(100% + var(--pad-s) + var(--pad-e)); margin-inline-start: calc(-1 * var(--pad-s)); margin-inline-end: calc(-1 * var(--pad-e)); margin-top: 0; margin-bottom: 1.5rem; overflow: hidden; border-radius: 0; background-color: var(--md-surface-c); aspect-ratio: 1 / 1; max-height: 85dvh; display: flex; align-items: center; justify-content: center; }
-.post-featured-image img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.post-featured-image { width: calc(100% + var(--pad-s) + var(--pad-e)); margin-inline-start: calc(-1 * var(--pad-s)); margin-inline-end: calc(-1 * var(--pad-e)); margin-top: 0; margin-bottom: 1.5rem; overflow: hidden; border-radius: 0; background-color: var(--md-surface-c); }
+.post-featured-image img { width: 100%; height: auto; display: block; }
 .post-meta { width: calc(100% + var(--pad-s) + var(--pad-e)); margin-inline-start: calc(-1 * var(--pad-s)); margin-inline-end: calc(-1 * var(--pad-e)); padding-inline: var(--pad-s) var(--pad-e); display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; color: var(--md-on-surface-v); font-size: 0.9rem; margin-bottom: 1.75rem; }
 .post-meta__item { display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
 .post-meta__item .icon { width: 18px; height: 18px; opacity: 0.85; }
@@ -193,7 +193,7 @@ main { flex: 1; width: 100%; }
 }
 @media (min-width: 768px) {
 .post-header, .post-meta { width: 100%; margin-inline-start: 0; margin-inline-end: 0; padding-inline: 0; }
-.post-featured-image { width: 100%; margin-inline-start: 0; margin-inline-end: 0; border-radius: var(--shape-lg); aspect-ratio: 1 / 1; max-height: 78dvh; }
+.post-featured-image { width: 100%; margin-inline-start: 0; margin-inline-end: 0; border-radius: var(--shape-lg); }
 }
 @media (max-width: 420px) {
 .icon-btn { min-width: 40px; min-height: 40px; }
