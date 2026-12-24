@@ -96,7 +96,7 @@ layout: null
 <meta name="twitter:image" content="{{ og_img | escape }}">
 <meta name="theme-color" content="#ffffff" id="themeColorMeta">
 <script>
-(()=>{try{const t=localStorage.getItem('theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);const m=document.getElementById('themeColorMeta');if(m)m.setAttribute('content',t==='dark'?'#131314':'#ffffff');}}catch{}})();
+(()=>{try{const s=localStorage.getItem('theme');const mq=window.matchMedia('(prefers-color-scheme: dark)');const t=(s==='dark'||s==='light')?s:(mq.matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);const m=document.getElementById('themeColorMeta');if(m)m.setAttribute('content',t==='dark'?'#131314':'#ffffff');}catch{}})();
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":{{canonical_url|jsonify}}},"headline":{{page_title_json}},"description":{{desc_json}},"inLanguage":"fa-IR","datePublished":{{published_iso|jsonify}},"dateModified":{{modified_iso|jsonify}},"image":{{og_img|jsonify}},"wordCount":{{word_count}},"timeRequired":"PT{{reading_time}}M",{%- if page.tags and page.tags.size > 0 -%}"keywords":{{page.tags|join:', '|jsonify|replace:'</','<\/'}},{%- endif -%}"author":{"@type":"Person","name":"احسان چهری","url":"https://www.facebook.com/ehsanchehri/"},"publisher":{"@type":"Organization","name":"بلاندر","url":"https://blunder.ir/","logo":{"@type":"ImageObject","url":"https://blunder.ir/blog/icon.svg"}}}
@@ -144,8 +144,8 @@ main { flex: 1; width: 100%; }
 .main-content { padding-top: calc(var(--header-h) + 1.5rem); padding-bottom: max(2.5rem, var(--safe-b)); padding-inline: var(--pad-s) var(--pad-e); width: 100%; }
 .post-header { width: calc(100% + var(--pad-s) + var(--pad-e)); margin-inline-start: calc(-1 * var(--pad-s)); margin-inline-end: calc(-1 * var(--pad-e)); padding-inline: var(--pad-s) var(--pad-e); margin-bottom: 1.25rem; }
 .post-title { font-size: clamp(1.65rem, 5vw, 2.25rem); font-weight: 700; line-height: 1.35; text-wrap: balance; }
-.post-featured-image { width: calc(100% + var(--pad-s) + var(--pad-e)); margin-inline-start: calc(-1 * var(--pad-s)); margin-inline-end: calc(-1 * var(--pad-e)); margin-top: 0; margin-bottom: 1.5rem; overflow: hidden; border-radius: 0; background-color: var(--md-surface-c); aspect-ratio: 1 / 1; max-height: 85dvh; }
-.post-featured-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.post-featured-image { width: calc(100% + var(--pad-s) + var(--pad-e)); margin-inline-start: calc(-1 * var(--pad-s)); margin-inline-end: calc(-1 * var(--pad-e)); margin-top: 0; margin-bottom: 1.5rem; overflow: hidden; border-radius: 0; background-color: var(--md-surface-c); aspect-ratio: 1 / 1; max-height: 85dvh; display: flex; align-items: center; justify-content: center; }
+.post-featured-image img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .post-meta { width: calc(100% + var(--pad-s) + var(--pad-e)); margin-inline-start: calc(-1 * var(--pad-s)); margin-inline-end: calc(-1 * var(--pad-e)); padding-inline: var(--pad-s) var(--pad-e); display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; color: var(--md-on-surface-v); font-size: 0.9rem; margin-bottom: 1.75rem; }
 .post-meta__item { display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
 .post-meta__item .icon { width: 18px; height: 18px; opacity: 0.85; }
