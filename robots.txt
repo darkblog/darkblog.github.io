@@ -9,6 +9,7 @@ Allow: /blog
 Allow: /search
 Allow: /sw.js
 Allow: /manifest.json
+Allow: /sitemap.xml
 Disallow: /
 
 Sitemap: https://blunder.ir/sitemap.xml
