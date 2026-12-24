@@ -3,14 +3,12 @@ layout: null
 sitemap: false
 ---
 User-agent: *
-Allow: /
+Allow: /$
+Allow: /?
+Allow: /blog
+Allow: /search
+Allow: /sw.js
+Allow: /manifest.json
+Disallow: /
 
 Sitemap: https://blunder.ir/sitemap.xml
-
-User-agent: *
-Disallow: /apple-app-site-association
-Disallow: /.well-known/apple-app-site-association
-Disallow: /index.json
-Disallow: /search.json
-Disallow: /28
-Disallow: /biography
