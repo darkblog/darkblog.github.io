@@ -6,7 +6,6 @@ User-agent: *
 Allow: /$
 Allow: /?
 Allow: /blog
-Allow: /search
 Allow: /sw.js
 Allow: /manifest.json
 Allow: /sitemap.xml
