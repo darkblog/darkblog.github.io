@@ -185,7 +185,6 @@ main { flex: 1; width: 100%; }
 {%- endif -%}
 </main>
 </div>
-<script type="application/json" id="postsData">[{%- for post in site.posts -%}{"title":{{ post.title | jsonify | replace: '<', '\u003C' }},"url":{{ post.url | prepend: 'https://blunder.ir' | jsonify | replace: '<', '\u003C' }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]</script>
 <script>
 (() => {
 'use strict';
@@ -205,13 +204,14 @@ const themeColorMeta = $('themeColorMeta');
 const headerDefault = $('headerDefault');
 const headerSearch = $('headerSearch');
 const SEARCH_URL = searchInput?.closest('form')?.getAttribute('action') || 'https://blunder.ir/search';
+const INDEX_URL = '/blog.json';
 const DEBOUNCE_MS = 200;
 const MAX_RESULTS = 10;
 const STEP = 5;
 let idCounter = 0;
 let optionEls = [];
 let activeIndex = -1;
-let postsCache = null;
+let postsPromise = null;
 let debounceTimer = null;
 let statusTimer = null;
 const currentTheme = () => (root.dataset.theme === 'dark' ? 'dark' : 'light');
@@ -241,19 +241,22 @@ if (c === 32 || c === 9 || c === 10 || c === 13 || c === 0x00A0) return ' ';
 return ch.toLowerCase();
 }
 const fold = (s) => [...String(s)].map(foldChar).join('').replace(/\s+/g, ' ').trim();
-function getPosts() {
-if (postsCache) return postsCache;
-const el = $('postsData');
-let arr = [];
-if (el) {
-try {
-const parsed = JSON.parse(el.textContent);
-if (Array.isArray(parsed)) arr = parsed.filter((x) => x?.title && x?.url).map((x) => ({ title: x.title, url: x.url, folded: fold(x.title) }));
-} catch (_) {}
-el.textContent = '';
+function loadPosts() {
+if (postsPromise) return postsPromise;
+postsPromise = fetch(INDEX_URL, { credentials: 'same-origin' })
+.then((r) => (r.ok ? r.json() : []))
+.then((parsed) => {
+const arr = [];
+if (Array.isArray(parsed)) {
+for (const p of parsed) {
+if (!p || !p.title || !p.url) continue;
+arr.push({ title: p.title, url: p.url, folded: fold(p.title) });
 }
-postsCache = arr;
+}
 return arr;
+})
+.catch(() => []);
+return postsPromise;
 }
 function announce(msg) {
 if (!liveStatus) return;
@@ -283,12 +286,15 @@ el.scrollIntoView({ block: 'nearest' });
 function renderResults(rawTerm) {
 if (!resultsBox || !searchInput) return;
 const term = fold(rawTerm);
+if (!term) { closeResults(); announce(''); return; }
+searchInput.setAttribute('aria-busy', 'true');
+loadPosts().then((allPosts) => {
+if (fold(searchInput.value) !== term) return;
 resultsBox.replaceChildren();
 optionEls = [];
 activeIndex = -1;
 searchInput.removeAttribute('aria-activedescendant');
-if (!term) return closeResults(), announce('');
-const matched = getPosts().filter((p) => p.folded.includes(term));
+const matched = allPosts.filter((p) => p.folded.includes(term));
 const total = matched.length;
 const frag = document.createDocumentFragment();
 if (!total) {
@@ -328,7 +334,9 @@ optionEls.push(li);
 resultsBox.append(frag);
 resultsBox.hidden = false;
 searchInput.setAttribute('aria-expanded', 'true');
+searchInput.setAttribute('aria-busy', 'false');
 announce(total ? `${total} نتیجه یافت شد` : 'نتیجه‌ای یافت نشد');
+});
 }
 function openSearchPanel() {
 if (!headerDefault || !headerSearch) return;
@@ -442,26 +450,36 @@ return a;
 }
 if (loadMoreBtn && postsList) {
 const seenUrls = new Set([...postsList.querySelectorAll('a')].map((a) => normalizeUrlKey(a.getAttribute('href') || a.href)).filter(Boolean));
-const remainingPosts = getPosts().filter((p) => !seenUrls.has(normalizeUrlKey(p.url)));
+let remainingPosts = null;
 let nextIndex = 0;
+function ensure() {
+if (remainingPosts) return Promise.resolve(remainingPosts);
+return loadPosts().then((allPosts) => {
+remainingPosts = allPosts.filter((p) => !seenUrls.has(normalizeUrlKey(p.url)));
 if (!remainingPosts.length && loadMoreWrap) loadMoreWrap.hidden = true;
+return remainingPosts;
+});
+}
+ensure();
 loadMoreBtn.addEventListener('click', () => {
-if (nextIndex >= remainingPosts.length) {
+ensure().then((remaining) => {
+if (nextIndex >= remaining.length) {
 if (loadMoreWrap) loadMoreWrap.hidden = true;
 return;
 }
-const end = Math.min(nextIndex + STEP, remainingPosts.length);
+const end = Math.min(nextIndex + STEP, remaining.length);
 const frag = document.createDocumentFragment();
 for (let i = nextIndex; i < end; i++) {
 const li = document.createElement('li');
-li.append(createTextCard(remainingPosts[i]));
+li.append(createTextCard(remaining[i]));
 frag.append(li);
 }
 const firstNew = frag.firstChild;
 postsList.append(frag);
 nextIndex = end;
-if (nextIndex >= remainingPosts.length && loadMoreWrap) loadMoreWrap.hidden = true;
+if (nextIndex >= remaining.length && loadMoreWrap) loadMoreWrap.hidden = true;
 firstNew?.querySelector('a')?.focus({ preventScroll: false });
+});
 });
 }
 })();
