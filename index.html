@@ -270,7 +270,6 @@ main { flex: 1; width: 100%; }
 </main>
 </div>
 <noscript><p style="text-align:center;padding:1rem;">برای جستجوی زنده و بارگذاری بیشتر، لطفاً جاوااسکریپت را فعال کنید.</p></noscript>
-<script type="application/json" id="postsData">{"b":"https://blunder.ir","p":[{%- for post in site.posts -%}{"t":{{ post.title | jsonify | replace: '<', '\u003C' }},"u":{{ post.url | jsonify | replace: '<', '\u003C' }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]}</script>
 <script>
 (() => {
 'use strict';
@@ -290,13 +289,14 @@ const headerDefault = $('headerDefault');
 const headerSearch = $('headerSearch');
 const SEARCH_URL = searchInput?.closest('form')?.getAttribute('action') || 'https://blunder.ir/search';
 const ARCHIVE_HREF = loadMoreBtn?.getAttribute('href') || 'https://blunder.ir/blog';
+const INDEX_URL = '/blog.json';
 const DEBOUNCE_MS = 200;
 const MAX_RESULTS = 10;
 const STEP = 10;
 let idCounter = 0;
 let optionEls = [];
 let activeIndex = -1;
-let postsCache = null;
+let postsPromise = null;
 let debounceTimer = null;
 let statusTimer = null;
 let prefetchAdded = false;
@@ -304,12 +304,8 @@ const saveData = Boolean(navigator.connection?.saveData);
 const currentTheme = () => (root.dataset.theme === 'dark' ? 'dark' : 'light');
 function applyTheme(theme) {
 root.dataset.theme = theme;
-if (themeToggle) {
-themeToggle.setAttribute('aria-label', theme === 'light' ? 'تغییر به تم تاریک' : 'تغییر به تم روشن');
-}
-if (themeColorMeta) {
-themeColorMeta.content = theme === 'light' ? '#ffffff' : '#131314';
-}
+if (themeToggle) themeToggle.setAttribute('aria-label', theme === 'light' ? 'تغییر به تم تاریک' : 'تغییر به تم روشن');
+if (themeColorMeta) themeColorMeta.content = theme === 'light' ? '#ffffff' : '#131314';
 }
 themeToggle?.addEventListener('click', () => {
 const next = currentTheme() === 'light' ? 'dark' : 'light';
@@ -332,17 +328,22 @@ if (c === 32 || c === 9 || c === 10 || c === 13 || c === 0x00A0) return ' ';
 return ch.toLowerCase();
 }
 const fold = (s) => [...String(s)].map(foldChar).join('').replace(/\s+/g, ' ').trim();
-function getPosts() {
-if (postsCache) return postsCache;
-const el = $('postsData');
-let arr = [];
-try {
-const { b = '', p = [] } = JSON.parse(el?.textContent || '{}');
-arr = p.filter((x) => x?.t && x?.u).map((x) => ({ title: x.t, url: b + x.u, folded: fold(x.t) }));
-} catch (_) {}
-postsCache = arr;
-if (el) el.textContent = '';
+function loadPosts() {
+if (postsPromise) return postsPromise;
+postsPromise = fetch(INDEX_URL, { credentials: 'same-origin' })
+.then((r) => (r.ok ? r.json() : []))
+.then((parsed) => {
+const arr = [];
+if (Array.isArray(parsed)) {
+for (const p of parsed) {
+if (!p || !p.title || !p.url) continue;
+arr.push({ title: p.title, url: p.url, folded: fold(p.title) });
+}
+}
 return arr;
+})
+.catch(() => []);
+return postsPromise;
 }
 function announce(msg) {
 if (!liveStatus) return;
@@ -372,12 +373,15 @@ el.scrollIntoView({ block: 'nearest' });
 function renderResults(rawTerm) {
 if (!resultsBox || !searchInput) return;
 const term = fold(rawTerm);
+if (!term) { closeResults(); announce(''); return; }
+searchInput.removeAttribute('aria-activedescendant');
+activeIndex = -1;
+searchInput.setAttribute('aria-busy', 'true');
+loadPosts().then((allPosts) => {
+if (fold(searchInput.value) !== term) return;
 resultsBox.replaceChildren();
 optionEls = [];
-activeIndex = -1;
-searchInput.removeAttribute('aria-activedescendant');
-if (!term) return closeResults(), announce('');
-const matched = getPosts().filter((p) => p.folded.includes(term));
+const matched = allPosts.filter((p) => p.folded.includes(term));
 const total = matched.length;
 const frag = document.createDocumentFragment();
 if (total === 0) {
@@ -417,7 +421,9 @@ optionEls.push(li);
 resultsBox.append(frag);
 resultsBox.hidden = false;
 searchInput.setAttribute('aria-expanded', 'true');
+searchInput.setAttribute('aria-busy', 'false');
 announce(total === 0 ? 'نتیجه‌ای یافت نشد' : `${total} نتیجه یافت شد`);
+});
 }
 function openSearchPanel() {
 if (!headerDefault || !headerSearch) return;
@@ -456,12 +462,8 @@ if (resultsBox && !resultsBox.hidden && !e.target.closest?.('.live-search-wrappe
 searchInput?.addEventListener('input', () => {
 clearTimeout(debounceTimer);
 const val = searchInput.value;
-searchInput.setAttribute('aria-busy', 'true');
-debounceTimer = setTimeout(() => {
-renderResults(val);
-searchInput.setAttribute('aria-busy', 'false');
-}, DEBOUNCE_MS);
 if (clearBtn) clearBtn.hidden = val === '';
+debounceTimer = setTimeout(() => { renderResults(val); }, DEBOUNCE_MS);
 });
 searchInput?.addEventListener('focus', () => {
 const val = searchInput.value;
@@ -545,12 +547,13 @@ obs.observe(loadMoreBtn);
 }
 loadMoreBtn.addEventListener('click', (e) => {
 if (loadMoreBtn.dataset.expanded === 'true') return;
-const allPosts = getPosts();
+e.preventDefault();
+loadPosts().then((allPosts) => {
 if (currentIndex >= allPosts.length) {
 loadMoreBtn.dataset.expanded = 'true';
+window.location.href = ARCHIVE_HREF;
 return;
 }
-e.preventDefault();
 if (currentIndex >= allPosts.length * 0.7) prefetchArchive();
 const end = Math.min(currentIndex + STEP, allPosts.length);
 const frag = document.createDocumentFragment();
@@ -564,6 +567,7 @@ postsList.append(frag);
 currentIndex = end;
 if (currentIndex >= allPosts.length) loadMoreBtn.dataset.expanded = 'true';
 firstNew?.querySelector('a')?.focus({ preventScroll: false });
+});
 });
 }
 })();
