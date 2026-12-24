@@ -140,20 +140,11 @@ main { flex: 1; width: 100%; }
 .page-subtitle strong { color: var(--md-on-surface); font-weight: 600; }
 .tags-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; padding-block: 0.25rem; margin-bottom: 1.5rem; }
 @media (max-width: 599px) { .tags-bar { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; scrollbar-width: none; scroll-snap-type: x proximity; padding-bottom: 0.5rem; } .tags-bar::-webkit-scrollbar { display: none; } }
-.tag-chip { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.5rem 0.85rem; border-radius: var(--shape-full); border: 1px solid var(--md-outline-v); background: transparent; color: var(--md-on-surface); font-size: 0.875rem; font-weight: 500; white-space: nowrap; cursor: pointer; min-height: 40px; flex-shrink: 0; transition: background-color var(--dur-s) var(--ease), border-color var(--dur-s) var(--ease), color var(--dur-s) var(--ease); scroll-snap-align: start; user-select: none; }
+.tag-chip { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.5rem 0.85rem; border-radius: var(--shape-full); border: 1px solid var(--md-outline-v); background: transparent; color: var(--md-on-surface); font-family: inherit; font-size: 0.875rem; font-weight: 500; white-space: nowrap; cursor: pointer; min-height: 40px; flex-shrink: 0; transition: background-color var(--dur-s) var(--ease), border-color var(--dur-s) var(--ease), color var(--dur-s) var(--ease); scroll-snap-align: start; user-select: none; }
 .tag-chip:hover { background: var(--md-surface-c); border-color: var(--md-outline); }
 .tag-chip__count { font-size: 0.75rem; font-weight: 600; opacity: 0.6; padding: 0 0.15rem; min-width: 1.25em; text-align: center; }
-.tag-content { display: none; }
-#tag-0:checked ~ main #content-0 { display: block; }
-#tag-0:checked ~ main .tags-bar label[for="tag-0"] { background: var(--md-primary); border-color: var(--md-primary); color: var(--md-on-primary); }
-#tag-0:checked ~ main .tags-bar label[for="tag-0"] .tag-chip__count { opacity: 0.85; }
-#tag-0:focus-visible ~ main .tags-bar label[for="tag-0"] { outline: 3px solid var(--md-primary); outline-offset: 2px; }
-{%- for tag in sorted_tags -%}{%- assign i = forloop.index -%}
-#tag-{{ i }}:checked ~ main #content-{{ i }} { display: block; }
-#tag-{{ i }}:checked ~ main .tags-bar label[for="tag-{{ i }}"] { background: var(--md-primary); border-color: var(--md-primary); color: var(--md-on-primary); }
-#tag-{{ i }}:checked ~ main .tags-bar label[for="tag-{{ i }}"] .tag-chip__count { opacity: 0.85; }
-#tag-{{ i }}:focus-visible ~ main .tags-bar label[for="tag-{{ i }}"] { outline: 3px solid var(--md-primary); outline-offset: 2px; }
-{%- endfor -%}
+.tag-chip.is-active { background: var(--md-primary); border-color: var(--md-primary); color: var(--md-on-primary); }
+.tag-chip.is-active .tag-chip__count { opacity: 0.85; }
 .posts-list { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
 .post-card { display: block; border-radius: var(--shape-lg); text-decoration: none; color: var(--md-on-surface); background: var(--md-surface); border: 1px solid var(--md-outline-v); transition: background-color var(--dur-s), border-color var(--dur-s), box-shadow var(--dur-s), transform var(--dur-s); }
 .post-card:hover { background: var(--md-surface-c); border-color: var(--md-outline); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06); transform: translateY(-1px); }
@@ -171,7 +162,6 @@ main { flex: 1; width: 100%; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
 @media (min-width: 600px) { :root { --header-h: 4.25rem; } .main-content { padding-top: calc(var(--header-h) + 2rem); } }
 </style>
-<noscript><style>.tag-content .posts-list li[hidden] { display: list-item !important; } .load-more-wrap[hidden] { display: none !important; }</style></noscript>
 </head>
 <body>
 <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -188,10 +178,6 @@ main { flex: 1; width: 100%; }
 </svg>
 <a class="skip-link" href="#main">پرش به محتوا</a>
 <div class="page-wrapper">
-<input type="radio" name="tag-filter" id="tag-0" class="sr-only" checked>
-{%- for tag in sorted_tags -%}
-<input type="radio" name="tag-filter" id="tag-{{ forloop.index }}" class="sr-only">
-{%- endfor -%}
 <header class="site-header">
 <div class="header-inner" id="headerDefault">
 <div class="header-actions">
@@ -228,21 +214,17 @@ main { flex: 1; width: 100%; }
 <p class="page-subtitle">آرشیو کامل مطالب بلاندر — <strong>{{ total_fa }}</strong> مقاله</p>
 </header>
 {%- if sorted_tags.size > 0 -%}
-<nav class="tags-bar" aria-label="فیلتر بر اساس تگ">
-<label for="tag-0" class="tag-chip">همه<span class="tag-chip__count">{{ total_fa }}</span></label>
+<nav class="tags-bar" id="tagsBar" aria-label="فیلتر بر اساس تگ">
+<button type="button" class="tag-chip is-active" data-tag="">همه<span class="tag-chip__count">{{ total_fa }}</span></button>
 {%- for tag in sorted_tags -%}
 {%- assign tag_count_fa = tag[1].size | append: "" | replace: "0","۰" | replace: "1","۱" | replace: "2","۲" | replace: "3","۳" | replace: "4","۴" | replace: "5","۵" | replace: "6","۶" | replace: "7","۷" | replace: "8","۸" | replace: "9","۹" -%}
-<label for="tag-{{ forloop.index }}" class="tag-chip">{{ tag[0] | escape }}<span class="tag-chip__count">{{ tag_count_fa }}</span></label>
+<button type="button" class="tag-chip" data-tag="{{ tag[0] | escape }}">{{ tag[0] | escape }}<span class="tag-chip__count">{{ tag_count_fa }}</span></button>
 {%- endfor -%}
 </nav>
 {%- endif -%}
-<div class="tag-content" id="content-0">
-{%- if site.posts.size == 0 -%}
-<div class="empty-state">هنوز مقاله‌ای منتشر نشده است.</div>
-{%- else -%}
-<ul class="posts-list">
-{%- for post in site.posts -%}
-<li{% if forloop.index > initial_visible %} hidden{% endif %}>
+<ul class="posts-list" id="postsList">
+{%- for post in site.posts limit:20 -%}
+<li>
 <a href="https://blunder.ir{{ post.url | escape }}" class="post-card">
 <span class="post-text">
 <span class="post-title-text">{{ post.title | escape }}</span>
@@ -252,26 +234,8 @@ main { flex: 1; width: 100%; }
 </li>
 {%- endfor -%}
 </ul>
-{%- endif -%}
-</div>
-{%- for tag in sorted_tags -%}
-{%- assign i = forloop.index -%}
-<div class="tag-content" id="content-{{ i }}">
-<ul class="posts-list">
-{%- for post in tag[1] -%}
-<li{% if forloop.index > initial_visible %} hidden{% endif %}>
-<a href="https://blunder.ir{{ post.url | escape }}" class="post-card">
-<span class="post-text">
-<span class="post-title-text">{{ post.title | escape }}</span>
-<svg class="icon post-source-icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>
-</span>
-</a>
-</li>
-{%- endfor -%}
-</ul>
-</div>
-{%- endfor -%}
-<div class="load-more-wrap" id="loadMoreWrap" hidden>
+<div class="empty-state" id="emptyState" hidden>هیچ مطلبی یافت نشد.</div>
+<div class="load-more-wrap" id="loadMoreWrap"{% if site.posts.size <= 20 %} hidden{% endif %}>
 <button type="button" id="loadMoreBtn" class="load-more-btn">مقالات بیشتر<svg class="icon" aria-hidden="true"><use href="#i-expand-more"/></svg></button>
 </div>
 </main>
@@ -285,6 +249,9 @@ const searchInput = $('liveSearch');
 const resultsBox = $('liveSearchResults');
 const clearBtn = $('searchClearBtn');
 const liveStatus = $('liveSearchStatus');
+const tagsBar = $('tagsBar');
+const postsList = $('postsList');
+const emptyState = $('emptyState');
 const loadMoreWrap = $('loadMoreWrap');
 const loadMoreBtn = $('loadMoreBtn');
 const searchToggle = $('searchToggle');
@@ -293,20 +260,20 @@ const themeToggle = $('themeToggle');
 const themeColorMeta = $('themeColorMeta');
 const headerDefault = $('headerDefault');
 const headerSearch = $('headerSearch');
-const radios = [...document.querySelectorAll('input[name="tag-filter"]')];
 const SEARCH_URL = searchInput?.closest('form')?.getAttribute('action') || 'https://blunder.ir/search';
 const INDEX_URL = '/blog.json';
 const DEBOUNCE_MS = 200;
 const MAX_RESULTS = 10;
-const STEP = 5;
+const STEP = 20;
+const INITIAL_VISIBLE = 20;
 let idCounter = 0;
 let optionEls = [];
 let activeIndex = -1;
-let postsCache = null;
-let indexPromise = null;
+let postsPromise = null;
 let debounceTimer = null;
 let statusTimer = null;
 const saveData = Boolean(navigator.connection?.saveData);
+const state = { tag: null, visible: INITIAL_VISIBLE };
 const currentTheme = () => (root.dataset.theme === 'dark' ? 'dark' : 'light');
 function applyTheme(theme) {
 root.dataset.theme = theme;
@@ -334,23 +301,22 @@ if (c === 32 || c === 9 || c === 10 || c === 13 || c === 0x00A0) return ' ';
 return ch.toLowerCase();
 }
 const fold = (s) => [...String(s)].map(foldChar).join('').replace(/\s+/g, ' ').trim();
-function loadSearchIndex() {
-if (postsCache !== null) return Promise.resolve(postsCache);
-if (indexPromise) return indexPromise;
-indexPromise = fetch(INDEX_URL, { credentials: 'same-origin' })
+function loadPosts() {
+if (postsPromise) return postsPromise;
+postsPromise = fetch(INDEX_URL, { credentials: 'same-origin' })
 .then((r) => (r.ok ? r.json() : []))
 .then((parsed) => {
 const arr = [];
 if (Array.isArray(parsed)) {
 for (const p of parsed) {
-if (p && p.title && p.url) arr.push({ title: p.title, url: p.url, folded: fold(p.title) });
+if (!p || !p.title || !p.url) continue;
+arr.push({ title: p.title, url: p.url, tags: Array.isArray(p.tags) ? p.tags : [], folded: fold(p.title) });
 }
 }
-postsCache = arr;
 return arr;
 })
-.catch(() => { postsCache = []; return []; });
-return indexPromise;
+.catch(() => []);
+return postsPromise;
 }
 function announce(msg) {
 if (!liveStatus) return;
@@ -381,13 +347,13 @@ function renderResults(rawTerm) {
 if (!resultsBox || !searchInput) return;
 const term = fold(rawTerm);
 if (!term) { closeResults(); announce(''); return; }
+searchInput.removeAttribute('aria-activedescendant');
+activeIndex = -1;
 searchInput.setAttribute('aria-busy', 'true');
-loadSearchIndex().then((allPosts) => {
+loadPosts().then((allPosts) => {
 if (fold(searchInput.value) !== term) return;
 resultsBox.replaceChildren();
 optionEls = [];
-activeIndex = -1;
-searchInput.removeAttribute('aria-activedescendant');
 const matched = allPosts.filter((p) => p.folded.includes(term));
 const total = matched.length;
 const frag = document.createDocumentFragment();
@@ -438,7 +404,6 @@ headerDefault.hidden = true;
 headerSearch.hidden = false;
 searchToggle?.setAttribute('aria-expanded', 'true');
 searchInput?.focus();
-if (!saveData) loadSearchIndex();
 }
 function closeSearchPanel() {
 if (!headerDefault || !headerSearch) return;
@@ -472,6 +437,11 @@ clearTimeout(debounceTimer);
 const val = searchInput.value;
 if (clearBtn) clearBtn.hidden = val === '';
 debounceTimer = setTimeout(() => { renderResults(val); }, DEBOUNCE_MS);
+});
+searchInput?.addEventListener('focus', () => {
+const val = searchInput.value;
+if (clearBtn) clearBtn.hidden = val === '';
+if (fold(val)) renderResults(val);
 });
 searchInput?.addEventListener('keydown', (e) => {
 if (e.isComposing) return;
@@ -511,29 +481,57 @@ if (headerDefault) headerDefault.hidden = false;
 if (headerSearch) headerSearch.hidden = true;
 searchToggle?.setAttribute('aria-expanded', 'false');
 if (clearBtn) clearBtn.hidden = true;
-updateLoadMoreVisibility();
 });
-function getActiveContainer() {
-const checked = radios.find((r) => r.checked);
-return $(checked ? checked.id.replace('tag-', 'content-') : 'content-0') || $('content-0');
+function createCard(post) {
+const li = document.createElement('li');
+const a = document.createElement('a');
+a.href = post.url;
+a.className = 'post-card';
+const wrap = document.createElement('span');
+wrap.className = 'post-text';
+const title = document.createElement('span');
+title.className = 'post-title-text';
+title.textContent = post.title;
+const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+svg.setAttribute('class', 'icon post-source-icon');
+svg.setAttribute('aria-hidden', 'true');
+const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+use.setAttribute('href', '#i-chevron-left');
+svg.append(use);
+wrap.append(title, svg);
+a.append(wrap);
+li.append(a);
+return li;
 }
-function updateLoadMoreVisibility() {
-if (!loadMoreWrap) return;
-const container = getActiveContainer();
-loadMoreWrap.hidden = !container || container.querySelectorAll('.posts-list li[hidden]').length === 0;
+function renderList(posts) {
+const frag = document.createDocumentFragment();
+for (const p of posts) frag.append(createCard(p));
+postsList.replaceChildren(frag);
+emptyState.hidden = posts.length > 0;
 }
-radios.forEach((r) => r.addEventListener('change', updateLoadMoreVisibility));
-loadMoreBtn?.addEventListener('click', () => {
-const container = getActiveContainer();
-if (!container) return;
-const hiddenItems = container.querySelectorAll('.posts-list li[hidden]');
-const toShow = Math.min(STEP, hiddenItems.length);
-const firstNew = hiddenItems[0]?.querySelector('a');
-for (let i = 0; i < toShow; i++) hiddenItems[i].hidden = false;
-updateLoadMoreVisibility();
-firstNew?.focus({ preventScroll: false });
+function updateLoadMore(hasMore) {
+if (loadMoreWrap) loadMoreWrap.hidden = !hasMore;
+}
+async function refresh() {
+const all = await loadPosts();
+const filtered = state.tag ? all.filter((p) => p.tags.includes(state.tag)) : all;
+renderList(filtered.slice(0, state.visible));
+updateLoadMore(filtered.length > state.visible);
+}
+tagsBar?.addEventListener('click', async (e) => {
+const btn = e.target.closest('.tag-chip');
+if (!btn) return;
+const newTag = btn.dataset.tag || null;
+if (newTag === state.tag) return;
+state.tag = newTag;
+state.visible = INITIAL_VISIBLE;
+tagsBar.querySelectorAll('.tag-chip').forEach((b) => b.classList.toggle('is-active', b === btn));
+await refresh();
 });
-updateLoadMoreVisibility();
+loadMoreBtn?.addEventListener('click', async () => {
+state.visible += STEP;
+await refresh();
+});
 })();
 </script>
 <script>
