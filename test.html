@@ -155,10 +155,8 @@ a.post-meta__item { transition: color var(--dur-s) var(--ease); }
 a.post-meta__item:hover { color: var(--md-primary); }
 .post-meta__item .icon { width: 18px; height: 18px; opacity: 0.85; }
 .article-content { line-height: 1.95; font-size: 1.0625rem; text-wrap: pretty; }
-.article-content h2 { position: relative; padding-top: 1.75rem; font-weight: 700; margin: 2.5rem 0 0.5rem; font-size: clamp(1.35rem, 3.5vw, 1.65rem); line-height: 1.4; }
-.article-content h2::before { content: ""; position: absolute; top: 0; inset-inline: 0; height: 1px; background: linear-gradient(to right, transparent, var(--md-outline-v) 20%, var(--md-outline-v) 80%, transparent); }
-.article-content h2:first-child { padding-top: 0; margin-top: 0; }
-.article-content h2:first-child::before { content: none; }
+.article-content h2 { position: relative; font-weight: 700; margin: 2.5rem 0 1.25rem; padding-bottom: 0.6rem; font-size: clamp(1.35rem, 3.5vw, 1.65rem); line-height: 1.4; }
+.article-content h2::after { content: ""; position: absolute; bottom: 0; inset-inline-start: 0; width: 3.5rem; height: 3px; background: var(--md-primary); border-radius: 2px; }
 .article-content h3, .article-content h4 { margin: 1.5rem 0 0.4rem; font-weight: 600; line-height: 1.4; }
 .article-content p { margin-bottom: 1.5rem; }
 .article-content a { color: var(--md-primary); text-decoration: none; font-weight: 500; border-bottom: 1px dashed currentColor; overflow-wrap: anywhere; }
