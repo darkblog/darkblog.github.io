@@ -11,6 +11,8 @@ sitemap: false
 <meta name="robots" content="noindex, follow">
 <meta name="format-detection" content="telephone=no">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="author" content="احسان چهری">
+<link rel="author" href="https://www.facebook.com/ehsanchehri/">
 <link rel="icon" type="image/svg+xml" href="https://blunder.ir/blog/icon.svg">
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/blog/icon.svg">
@@ -24,6 +26,7 @@ sitemap: false
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap"></noscript>
 <meta name="theme-color" content="#ffffff" id="themeColorMeta">
+<meta name="twitter:creator" content="@pbstwi">
 <script>
 (()=>{try{const s=localStorage.getItem('theme');const mq=window.matchMedia('(prefers-color-scheme: dark)');const t=(s==='dark'||s==='light')?s:(mq.matches?'dark':'light');document.documentElement.dataset.theme=t;const m=document.getElementById('themeColorMeta');if(m)m.content=t==='dark'?'#131314':'#ffffff';}catch{}})();
 </script>
@@ -181,102 +184,19 @@ let currentMatches=[];
 let currentVisible=0;
 const toFa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const currentTheme=()=>root.dataset.theme==='dark'?'dark':'light';
-const applyTheme=theme=>{
-root.dataset.theme=theme;
-if(themeToggle)themeToggle.setAttribute('aria-label',theme==='light'?'تغییر به تم تاریک':'تغییر به تم روشن');
-if(themeColorMeta)themeColorMeta.content=theme==='light'?'#ffffff':'#131314';
-};
-themeToggle?.addEventListener('click',()=>{
-const next=currentTheme()==='light'?'dark':'light';
-applyTheme(next);
-try{localStorage.setItem('theme',next);}catch{}
-});
+const applyTheme=theme=>{root.dataset.theme=theme;if(themeToggle)themeToggle.setAttribute('aria-label',theme==='light'?'تغییر به تم تاریک':'تغییر به تم روشن');if(themeColorMeta)themeColorMeta.content=theme==='light'?'#ffffff':'#131314';};
+themeToggle?.addEventListener('click',()=>{const next=currentTheme()==='light'?'dark':'light';applyTheme(next);try{localStorage.setItem('theme',next);}catch{}});
 applyTheme(currentTheme());
-const foldChar=ch=>{
-const c=ch.charCodeAt(0);
-if(c>=0x06F0&&c<=0x06F9)return String.fromCharCode(c-0x06F0+48);
-if(c>=0x0660&&c<=0x0669)return String.fromCharCode(c-0x0660+48);
-if(c===0x064A||c===0x0649||c===0x06CC||c===0x0626)return '\u06CC';
-if(c===0x0643||c===0x06A9)return '\u06A9';
-if(c===0x0623||c===0x0625||c===0x0622||c===0x0671)return '\u0627';
-if(c===0x0629)return '\u0647';
-if(c===0x0624)return '\u0648';
-if(c>=0x064B&&c<=0x0652)return '';
-if(c===0x0640||(c>=0x200C&&c<=0x200F))return '';
-if(c===32||c===9||c===10||c===13||c===0x00A0)return ' ';
-return ch.toLowerCase();
-};
+const foldChar=ch=>{const c=ch.charCodeAt(0);if(c>=0x06F0&&c<=0x06F9)return String.fromCharCode(c-0x06F0+48);if(c>=0x0660&&c<=0x0669)return String.fromCharCode(c-0x0660+48);if(c===0x064A||c===0x0649||c===0x06CC||c===0x0626)return '\u06CC';if(c===0x0643||c===0x06A9)return '\u06A9';if(c===0x0623||c===0x0625||c===0x0622||c===0x0671)return '\u0627';if(c===0x0629)return '\u0647';if(c===0x0624)return '\u0648';if(c>=0x064B&&c<=0x0652)return '';if(c===0x0640||(c>=0x200C&&c<=0x200F))return '';if(c===32||c===9||c===10||c===13||c===0x00A0)return ' ';return ch.toLowerCase();};
 const fold=s=>[...String(s)].map(foldChar).join('').replace(/\s+/g,' ').trim();
-const loadPosts=async()=>{
-if(postsPromise)return postsPromise;
-postsPromise=(async()=>{
-try{
-const r=await fetch(INDEX_URL,{credentials:'same-origin'});
-const parsed=r.ok?await r.json():[];
-const arr=[];
-if(Array.isArray(parsed)){
-for(const p of parsed){
-if(!p||!p.title||!p.url)continue;
-arr.push({title:p.title,url:p.url,folded:fold(p.title)});
-}
-}
-return arr;
-}catch{
-return [];
-}
-})();
-return postsPromise;
-};
+const loadPosts=async()=>{if(postsPromise)return postsPromise;postsPromise=(async()=>{try{const r=await fetch(INDEX_URL,{credentials:'same-origin'});const parsed=r.ok?await r.json():[];const arr=[];if(Array.isArray(parsed)){for(const p of parsed){if(!p||!p.title||!p.url)continue;arr.push({title:p.title,url:p.url,folded:fold(p.title)});}}return arr;}catch{return [];}})();return postsPromise;};
 const getQueryParamQ=()=>new URLSearchParams(location.search).get('q')||'';
-const setUrlQuery=q=>{
-try{
-const url=new URL(location.href);
-if(q)url.searchParams.set('q',q);else url.searchParams.delete('q');
-history.replaceState({},'',url);
-}catch{}
-};
-const announce=msg=>{
-if(!searchStatus)return;
-clearTimeout(statusTimer);
-statusTimer=setTimeout(()=>{searchStatus.textContent=msg;},300);
-};
-const createCard=post=>{
-const a=document.createElement('a');
-a.href=post.url;
-a.className='post-card';
-const wrap=document.createElement('span');
-wrap.className='post-text';
-const title=document.createElement('span');
-title.className='post-title-text';
-title.textContent=post.title;
-const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
-svg.setAttribute('class','icon post-source-icon');
-svg.setAttribute('aria-hidden','true');
-const use=document.createElementNS('http://www.w3.org/2000/svg','use');
-use.setAttribute('href','#i-chevron-left');
-svg.append(use);
-wrap.append(title,svg);
-a.append(wrap);
-return a;
-};
-const showEmptyState=(title,text)=>{
-if(emptyTitle)emptyTitle.textContent=title;
-if(emptyText)emptyText.textContent=text;
-if(emptyState)emptyState.hidden=false;
-};
-const updateLoadMore=()=>{
-if(loadMoreWrap)loadMoreWrap.hidden=currentVisible>=currentMatches.length||!currentMatches.length;
-};
-const renderSlice=(start,end)=>{
-if(!postsList)return;
-const frag=document.createDocumentFragment();
-for(let i=start;i<end;i++){
-const li=document.createElement('li');
-li.append(createCard(currentMatches[i]));
-frag.append(li);
-}
-postsList.append(frag);
-};
+const setUrlQuery=q=>{try{const url=new URL(location.href);if(q)url.searchParams.set('q',q);else url.searchParams.delete('q');history.replaceState({},'',url);}catch{}};
+const announce=msg=>{if(!searchStatus)return;clearTimeout(statusTimer);statusTimer=setTimeout(()=>{searchStatus.textContent=msg;},300);};
+const createCard=post=>{const a=document.createElement('a');a.href=post.url;a.className='post-card';const wrap=document.createElement('span');wrap.className='post-text';const title=document.createElement('span');title.className='post-title-text';title.textContent=post.title;const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','icon post-source-icon');svg.setAttribute('aria-hidden','true');const use=document.createElementNS('http://www.w3.org/2000/svg','use');use.setAttribute('href','#i-chevron-left');svg.append(use);wrap.append(title,svg);a.append(wrap);return a;};
+const showEmptyState=(title,text)=>{if(emptyTitle)emptyTitle.textContent=title;if(emptyText)emptyText.textContent=text;if(emptyState)emptyState.hidden=false;};
+const updateLoadMore=()=>{if(loadMoreWrap)loadMoreWrap.hidden=currentVisible>=currentMatches.length||!currentMatches.length;};
+const renderSlice=(start,end)=>{if(!postsList)return;const frag=document.createDocumentFragment();for(let i=start;i<end;i++){const li=document.createElement('li');li.append(createCard(currentMatches[i]));frag.append(li);}postsList.append(frag);};
 const renderResults=async rawTerm=>{
 const raw=String(rawTerm||'');
 const normalizedTerm=fold(raw);
@@ -307,76 +227,24 @@ currentMatches=filtered;
 currentVisible=Math.min(INITIAL_VISIBLE,filtered.length);
 renderSlice(0,currentVisible);
 updateLoadMore();
-if(searchMeta){
-const strong=document.createElement('strong');
-strong.textContent=toFa(filtered.length);
-searchMeta.replaceChildren(strong,' نتیجه یافت شد');
-}
+if(searchMeta){const strong=document.createElement('strong');strong.textContent=toFa(filtered.length);searchMeta.replaceChildren(strong,' نتیجه یافت شد');}
 announce('');
 setUrlQuery(raw);
 };
-const setInput=value=>{
-if(searchInput&&searchInput.value!==value)searchInput.value=value;
-if(clearBtn)clearBtn.hidden=!value;
-};
-searchForm?.addEventListener('submit',e=>{
-e.preventDefault();
-clearTimeout(debounceTimer);
-if(searchInput)renderResults(searchInput.value);
-});
-searchInput?.addEventListener('input',()=>{
-const val=searchInput.value;
-if(clearBtn)clearBtn.hidden=!val;
-clearTimeout(debounceTimer);
-debounceTimer=setTimeout(()=>renderResults(val),DEBOUNCE_MS);
-});
-clearBtn?.addEventListener('click',()=>{
-if(!searchInput)return;
-clearTimeout(debounceTimer);
-setInput('');
-searchInput.focus();
-renderResults('');
-});
-loadMoreBtn?.addEventListener('click',()=>{
-if(currentVisible>=currentMatches.length)return updateLoadMore();
-const start=currentVisible;
-const end=Math.min(start+LOAD_STEP,currentMatches.length);
-renderSlice(start,end);
-const firstNew=postsList?.children[start]?.querySelector('a');
-currentVisible=end;
-updateLoadMore();
-firstNew?.focus({preventScroll:false});
-});
-document.addEventListener('keydown',e=>{
-if(e.isComposing)return;
-if(e.defaultPrevented)return;
-const inInput=document.activeElement?.matches?.('input, textarea, [contenteditable]');
-if(!inInput&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&e.key==='/'){e.preventDefault();return searchInput?.focus();}
-if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();return searchInput?.focus();}
-});
-window.addEventListener('popstate',()=>{
-const q=getQueryParamQ();
-setInput(q);
-renderResults(q);
-});
+const setInput=value=>{if(searchInput&&searchInput.value!==value)searchInput.value=value;if(clearBtn)clearBtn.hidden=!value;};
+searchForm?.addEventListener('submit',e=>{e.preventDefault();clearTimeout(debounceTimer);if(searchInput)renderResults(searchInput.value);});
+searchInput?.addEventListener('input',()=>{const val=searchInput.value;if(clearBtn)clearBtn.hidden=!val;clearTimeout(debounceTimer);debounceTimer=setTimeout(()=>renderResults(val),DEBOUNCE_MS);});
+clearBtn?.addEventListener('click',()=>{if(!searchInput)return;clearTimeout(debounceTimer);setInput('');searchInput.focus();renderResults('');});
+loadMoreBtn?.addEventListener('click',()=>{if(currentVisible>=currentMatches.length)return updateLoadMore();const start=currentVisible;const end=Math.min(start+LOAD_STEP,currentMatches.length);renderSlice(start,end);const firstNew=postsList?.children[start]?.querySelector('a');currentVisible=end;updateLoadMore();firstNew?.focus({preventScroll:false});});
+document.addEventListener('keydown',e=>{if(e.isComposing)return;if(e.defaultPrevented)return;const inInput=document.activeElement?.matches?.('input, textarea, [contenteditable]');if(!inInput&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&e.key==='/'){e.preventDefault();return searchInput?.focus();}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();return searchInput?.focus();}});
+window.addEventListener('popstate',()=>{const q=getQueryParamQ();setInput(q);renderResults(q);});
 const initialQuery=getQueryParamQ();
-if(initialQuery){
-setInput(initialQuery);
-renderResults(initialQuery);
-}else{
-showEmptyState('جستجو را شروع کن','عبارت مورد نظر خود را در کادر بالا وارد کنید تا مطالب مرتبط با آن نمایش داده شود.');
-}
-if(window.matchMedia('(hover: hover) and (pointer: fine)').matches){
-searchInput?.focus();
-}
+if(initialQuery){setInput(initialQuery);renderResults(initialQuery);}else{showEmptyState('جستجو را شروع کن','عبارت مورد نظر خود را در کادر بالا وارد کنید تا مطالب مرتبط با آن نمایش داده شود.');}
+if(window.matchMedia('(hover: hover) and (pointer: fine)').matches){searchInput?.focus();}
 })();
 </script>
 <script>
-if('serviceWorker' in navigator){
-window.addEventListener('load',()=>{
-navigator.serviceWorker.register('/sw.js').catch(()=>{});
-});
-}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').catch(()=>{});});}
 </script>
 </body>
 </html>
