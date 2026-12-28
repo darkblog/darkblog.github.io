@@ -8,6 +8,7 @@ layout: null
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 {%- assign site_url = 'https://blunder.ir' -%}
 {%- assign page_title = page.title | default: site.title | default: 'بلاندر' -%}
+{%- assign page_h1 = page.h1 | default: page_title -%}
 {%- assign page_title_json = page_title | jsonify | replace: '</', '<\/' -%}
 {%- assign post_image = '' -%}
 {%- if page.image and page.image != '' -%}
@@ -248,7 +249,7 @@ a.post-meta__item:hover { color: var(--md-primary); }
 <main id="main" class="main-content" tabindex="-1">
 <article class="post-single">
 <header class="post-header">
-<h1 class="post-title">{{ page_title | escape }}</h1>
+<h1 class="post-title">{{ page_h1 | escape }}</h1>
 </header>
 {%- if post_image != '' -%}
 <figure class="post-featured-image">
