@@ -102,8 +102,38 @@ layout: null
 <script>
 (()=>{try{const s=localStorage.getItem('theme');const mq=window.matchMedia('(prefers-color-scheme: dark)');const t=(s==='dark'||s==='light')?s:(mq.matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);const m=document.getElementById('themeColorMeta');if(m)m.setAttribute('content',t==='dark'?'#131314':'#ffffff');}catch{}})();
 </script>
+{%- comment -%} ===== Structured data: @graph ===== {%- endcomment -%}
+{%- assign blog_url = site_url | append: '/blog' -%}
+{%- assign website_id = site_url | append: '/#website' -%}
+{%- assign org_id = site_url | append: '/#organization' -%}
+{%- assign person_id = site_url | append: '/#author' -%}
+{%- assign blog_id = blog_url | append: '#blog' -%}
+{%- assign webpage_id = canonical_url | append: '#webpage' -%}
+{%- assign article_id = canonical_url | append: '#article' -%}
+{%- assign crumb_id = canonical_url | append: '#breadcrumb' -%}
+{%- assign image_id = canonical_url | append: '#primaryimage' -%}
+{%- assign section_name = page.tags | first | default: 'وبلاگ' -%}
+{%- assign headline_text = page_title | truncate: 110 -%}
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":{{canonical_url|jsonify}}},"headline":{{page_title_json}},"description":{{desc_json}},"inLanguage":"fa-IR","datePublished":{{published_iso|jsonify}},"dateModified":{{modified_iso|jsonify}},"image":{{og_img|jsonify}},"wordCount":{{word_count}},"timeRequired":"PT{{reading_time}}M",{%- if page.tags and page.tags.size > 0 -%}"keywords":{{page.tags|join:', '|jsonify|replace:'</','<\/'}},{%- endif -%}"author":{"@type":"Person","name":"احسان چهری","url":"https://www.facebook.com/ehsanchehri/"},"publisher":{"@type":"Organization","name":"بلاندر","url":"https://blunder.ir/","logo":{"@type":"ImageObject","url":"https://blunder.ir/blog/icon.svg"}}}
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","@id":{{ website_id | jsonify }},"url":{{ site_url | append: '/' | jsonify }},"name":"بلاندر","inLanguage":"fa-IR","publisher":{"@id":{{ org_id | jsonify }}}},
+{"@type":"Organization","@id":{{ org_id | jsonify }},"name":"بلاندر","url":{{ site_url | append: '/' | jsonify }},"logo":{"@type":"ImageObject","url":"https://blunder.ir/blog/icon.svg"},"founder":{"@id":{{ person_id | jsonify }}},"sameAs":["https://x.com/pbstwi"]},
+{"@type":"Person","@id":{{ person_id | jsonify }},"name":"احسان چهری","url":"https://www.facebook.com/ehsanchehri/","sameAs":["https://www.facebook.com/ehsanchehri/","https://x.com/pbstwi","https://www.instagram.com/ehsanchehri/","https://www.linkedin.com/in/ehsanchehri/","https://www.youtube.com/channel/UC1px0dny1ZW4PiAvK_WIKzA","https://www.threads.com/@ehsanchehri"],"worksFor":{"@id":{{ org_id | jsonify }}}},
+{"@type":"Blog","@id":{{ blog_id | jsonify }},"url":{{ blog_url | jsonify }},"name":"بلاندر","inLanguage":"fa-IR","publisher":{"@id":{{ org_id | jsonify }}},"isPartOf":{"@id":{{ website_id | jsonify }}}},
+{"@type":"BreadcrumbList","@id":{{ crumb_id | jsonify }},"itemListElement":[
+{"@type":"ListItem","position":1,"name":"بلاندر","item":{{ site_url | append: '/' | jsonify }}},
+{"@type":"ListItem","position":2,"name":"وبلاگ","item":{{ blog_url | jsonify }}},
+{"@type":"ListItem","position":3,"name":{{ page_title | jsonify }}}
+]},
+{"@type":"WebPage","@id":{{ webpage_id | jsonify }},"url":{{ canonical_url | jsonify }},"name":{{ page_title | jsonify }},"description":{{ desc | jsonify }},"inLanguage":"fa-IR","isPartOf":{"@id":{{ website_id | jsonify }}},"breadcrumb":{"@id":{{ crumb_id | jsonify }}},"datePublished":{{ published_iso | jsonify }},"dateModified":{{ modified_iso | jsonify }}{%- if post_image != '' -%},"primaryImageOfPage":{"@id":{{ image_id | jsonify }}}{%- endif -%}},
+{%- if post_image != '' -%}
+{"@type":"ImageObject","@id":{{ image_id | jsonify }},"url":{{ post_image | jsonify }},"contentUrl":{{ post_image | jsonify }},"caption":{{ page_title | jsonify }},"inLanguage":"fa-IR"},
+{%- endif -%}
+{"@type":"BlogPosting","@id":{{ article_id | jsonify }},"url":{{ canonical_url | jsonify }},"mainEntityOfPage":{"@id":{{ webpage_id | jsonify }}},"isPartOf":{"@id":{{ blog_id | jsonify }}},"headline":{{ headline_text | jsonify }},"description":{{ desc | jsonify }},"inLanguage":"fa-IR","datePublished":{{ published_iso | jsonify }},"dateModified":{{ modified_iso | jsonify }},"author":{"@id":{{ person_id | jsonify }}},"publisher":{"@id":{{ org_id | jsonify }}},"articleSection":{{ section_name | jsonify }},"wordCount":{{ word_count }},"timeRequired":"PT{{ reading_time }}M","isAccessibleForFree":true
+{%- if post_image != '' -%},"image":[{{ post_image | jsonify }}],"thumbnailUrl":{{ post_image | jsonify }}{%- endif -%}
+{%- if page.tags and page.tags.size > 0 -%},"keywords":{{ page.tags | join: ', ' | jsonify }},"about":[{%- for tag in page.tags -%}{"@type":"Thing","name":{{ tag | jsonify }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]{%- endif -%}
+}
+]}
 </script>
 <style>
 *,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
