@@ -1,5 +1,5 @@
 ---
-title: "زندگینامه محمدرضا پهلوی؛ آخرین پادشاه ایران"
+title: "زندگینامه کامل محمدرضا شاه پهلوی"
 tags: پهلوی
 image: /blog/mohammadreza-pahlavi.jpeg
 ---
