@@ -10,6 +10,7 @@ Allow: /search
 Allow: /sw.js
 Allow: /manifest.json
 Allow: /favicon.ico
+Allow: /apple-touch-icon.png
 Allow: /sitemap.xml
 Disallow: /
 
