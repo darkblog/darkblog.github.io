@@ -59,7 +59,6 @@ layout: null
 {%- assign jy_fa = jy | append: "" | replace: "0","۰" | replace: "1","۱" | replace: "2","۲" | replace: "3","۳" | replace: "4","۴" | replace: "5","۵" | replace: "6","۶" | replace: "7","۷" | replace: "8","۸" | replace: "9","۹" -%}
 <title>{{ page_title | escape }}</title>
 <meta name="description" content="{{ desc | escape_once }}">
-<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="{{ canonical_url | escape }}">
 <link rel="alternate" type="application/atom+xml" title="بلاندر" href="https://blunder.ir/blog.xml">
 <link rel="icon" type="image/svg+xml" href="https://blunder.ir/blog/icon.svg">
@@ -95,6 +94,7 @@ layout: null
 <meta name="twitter:description" content="{{ desc | escape_once }}">
 <meta name="twitter:image" content="{{ og_img | escape }}">
 <meta name="theme-color" content="#ffffff" id="themeColorMeta">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <script>
 (()=>{try{const s=localStorage.getItem('theme');const mq=window.matchMedia('(prefers-color-scheme: dark)');const t=(s==='dark'||s==='light')?s:(mq.matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);const m=document.getElementById('themeColorMeta');if(m)m.setAttribute('content',t==='dark'?'#131314':'#ffffff');}catch{}})();
 </script>
