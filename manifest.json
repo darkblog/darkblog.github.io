@@ -26,8 +26,8 @@ sitemap: false
       "purpose": "any"
     },
     {
-      "src": "/icon-maskable.png",
-      "sizes": "1024x1024",
+      "src": "/logo.png",
+      "sizes": "1254x1254",
       "type": "image/png",
       "purpose": "maskable"
     }
