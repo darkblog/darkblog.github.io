@@ -14,9 +14,9 @@ sitemap: false
   "display": "standalone",
   "icons": [
     {
-      "src": "/blog.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "/192.png",
+      "sizes": "192x192",
+      "type": "image/png",
       "purpose": "any"
     },
     {
