@@ -63,9 +63,12 @@ sitemap: false
 <meta name="twitter:title" content="بلاندر">
 <meta name="twitter:description" content="وب‌سایت بلاندر با کنجکاوی در تاریخ ایران و جهان شما رو با خودش همراه می‌کنه.">
 <meta name="twitter:image" content="{{ og_img | escape }}">
-<meta name="theme-color" content="#ffffff" id="themeColorMeta">
+<noscript>
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131314" media="(prefers-color-scheme: dark)">
+</noscript>
 <script>
-(()=>{try{const s=localStorage.getItem('theme');const mq=window.matchMedia('(prefers-color-scheme: dark)');const t=(s==='dark'||s==='light')?s:(mq.matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);const m=document.getElementById('themeColorMeta');if(m)m.setAttribute('content',t==='dark'?'#131314':'#ffffff');}catch{}})();
+(()=>{try{const s=localStorage.getItem('theme');const mq=window.matchMedia('(prefers-color-scheme: dark)');const t=(s==='dark'||s==='light')?s:(mq.matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);const m=document.createElement('meta');m.name='theme-color';m.id='themeColorMeta';m.content=t==='dark'?'#131314':'#ffffff';document.head.appendChild(m);}catch{}})();
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","@id":"https://blunder.ir/#website","url":"https://blunder.ir/","name":"بلاندر","description":"وب‌سایت بلاندر با کنجکاوی در تاریخ ایران و جهان شما رو با خودش همراه می‌کنه. مقالات دست اول تحلیلی از مشاهیر و کشورهای جهان.","inLanguage":"fa-IR"{%- if lp_pub_iso != '' -%},"datePublished":{{ lp_pub_iso | jsonify }},"dateModified":{{ lp_mod_iso | jsonify }}{%- endif -%},"primaryImageOfPage":{"@type":"ImageObject","url":{{ og_img | jsonify }}},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://blunder.ir/search?q={search_term_string}"},"query-input":"required name=search_term_string"},"publisher":{"@type":"Organization","@id":"https://blunder.ir/#organization","name":"بلاندر","url":"https://blunder.ir/","logo":{"@type":"ImageObject","url":"https://blunder.ir/logo.png"},"sameAs":["https://www.facebook.com/ehsanchehri/","https://www.youtube.com/@endchess","https://www.instagram.com/ehsanchehri","https://x.com/pbstwi","https://www.linkedin.com/in/ehsanchehri","https://t.me/s/linkedulist","https://www.pinterest.com/ehsanchehri/"]},"mainEntity":{"@type":"ItemList","name":"مقالات بلاندر","numberOfItems":{{ site.posts.size }},"itemListElement":[{%- for post in site.posts limit:20 -%}{"@type":"ListItem","position":{{ forloop.index }},"url":"https://blunder.ir{{ post.url }}","name":{{ post.title | jsonify | replace: '</', '<\/' }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]}}
@@ -245,7 +248,6 @@ const loadMoreBtn=$('loadMoreBtn');
 const searchToggle=$('searchToggle');
 const searchClose=$('searchClose');
 const themeToggle=$('themeToggle');
-const themeColorMeta=$('themeColorMeta');
 const headerDefault=$('headerDefault');
 const headerSearch=$('headerSearch');
 const SEARCH_URL=searchInput?.closest('form')?.getAttribute('action')||'https://blunder.ir/search';
@@ -263,9 +265,10 @@ let statusTimer=null;
 let prefetchAdded=false;
 const saveData=Boolean(navigator.connection?.saveData);
 const currentTheme=()=>root.dataset.theme==='dark'?'dark':'light';
-const applyTheme=theme=>{root.dataset.theme=theme;if(themeToggle)themeToggle.setAttribute('aria-label',theme==='light'?'تغییر به تم تاریک':'تغییر به تم روشن');if(themeColorMeta)themeColorMeta.content=theme==='light'?'#ffffff':'#131314';};
+const applyTheme=theme=>{root.dataset.theme=theme;if(themeToggle)themeToggle.setAttribute('aria-label',theme==='light'?'تغییر به تم تاریک':'تغییر به تم روشن');let m=document.getElementById('themeColorMeta');if(!m){m=document.createElement('meta');m.name='theme-color';m.id='themeColorMeta';document.head.appendChild(m);}m.content=theme==='light'?'#ffffff':'#131314';};
 themeToggle?.addEventListener('click',()=>{const next=currentTheme()==='light'?'dark':'light';applyTheme(next);try{localStorage.setItem('theme',next);}catch{}});
 applyTheme(currentTheme());
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',e=>{const s=localStorage.getItem('theme');if(s!=='dark'&&s!=='light'){applyTheme(e.matches?'dark':'light');}});
 const foldChar=ch=>{const c=ch.charCodeAt(0);if(c>=0x06F0&&c<=0x06F9)return String.fromCharCode(c-0x06F0+48);if(c>=0x0660&&c<=0x0669)return String.fromCharCode(c-0x0660+48);if(c===0x064A||c===0x0649||c===0x06CC||c===0x0626)return '\u06CC';if(c===0x0643||c===0x06A9)return '\u06A9';if(c===0x0623||c===0x0625||c===0x0622||c===0x0671)return '\u0627';if(c===0x0629)return '\u0647';if(c===0x0624)return '\u0648';if(c>=0x064B&&c<=0x0652)return '';if(c===0x0640||(c>=0x200C&&c<=0x200F))return '';if(c===32||c===9||c===10||c===13||c===0x00A0)return ' ';return ch.toLowerCase();};
 const fold=s=>[...String(s)].map(foldChar).join('').replace(/\s+/g,' ').trim();
 const loadPosts=async()=>{if(postsPromise)return postsPromise;postsPromise=(async()=>{try{const r=await fetch(INDEX_URL,{credentials:'same-origin'});const parsed=r.ok?await r.json():[];const arr=[];if(Array.isArray(parsed)){for(const p of parsed){if(!p||!p.title||!p.url)continue;arr.push({title:p.title,url:p.url,folded:fold(p.title)});}}return arr;}catch{return [];}})();return postsPromise;};
