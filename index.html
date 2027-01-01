@@ -46,7 +46,7 @@ layout: null
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap"></noscript>
-{%- assign og_img = hero_img | default: 'https://blunder.ir/logo.png' -%}
+{%- assign og_img = hero_img | default: 'https://blunder.ir/blog.png' -%}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="بلاندر">
 <meta property="og:title" content="بلاندر؛ تاریخ ایران و جهان">
@@ -207,7 +207,7 @@ main { flex: 1; width: 100%; }
 </a>
 {%- else -%}
 <a href="https://blunder.ir{{ post.url | escape }}" class="post-card--hero post-card--fallback" aria-label="{{ post.title | escape }}">
-<img src="https://blunder.ir/logo.png" alt="" loading="eager" fetchpriority="high" decoding="async" width="800" height="800">
+<img src="https://blunder.ir/blog.png" alt="" loading="eager" fetchpriority="high" decoding="async" width="800" height="800">
 <span class="post-badge">جدیدترین</span>
 <span class="post-overlay"><span class="post-title">{{ post.title | escape }}</span></span>
 </a>
