@@ -1,6 +1,6 @@
 const CACHE_IMAGES = 'blunder-images-v1';
 const IMAGE_EXTENSIONS = /\.(avif|webp|png|jpe?g|gif|svg|ico)(\?.*)?$/i;
-const PRECACHE_IMAGES = ['/blog/icon.svg', '/blog/logo.svg'];
+const PRECACHE_IMAGES = ['/logo.svg', '/logo.png', '/favicon.ico', '/apple-touch-icon.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
