@@ -14,7 +14,7 @@ sitemap: false
   "display": "standalone",
   "icons": [
     {
-      "src": "/blunder-logo.svg",
+      "src": "/blog.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
