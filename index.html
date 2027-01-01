@@ -49,15 +49,15 @@ layout: null
 {%- assign og_img = hero_img | default: 'https://blunder.ir/logo.png' -%}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="بلاندر">
-<meta property="og:title" content="بلاندر">
-<meta property="og:description" content="وب‌سایت بلاندر با کنجکاوی در تاریخ ایران و جهان شما رو با خودش همراه می‌کنه. مقالات دست اول تحلیلی از مشاهیر و کشورهای جهان.">
+<meta property="og:title" content="بلاندر؛ تاریخ ایران و جهان">
+<meta property="og:description" content="وب‌سایت بلاندر برای کنجکاوی در تاریخ ایران و جهان، مشاهیر و تاریخ کشورها شما رو با خودش همراه می‌کنه">
 <meta property="og:url" content="https://blunder.ir/">
 <meta property="og:image" content="{{ og_img | escape }}">
 <meta property="og:image:alt" content="بلاندر">
 <meta property="og:locale" content="fa_IR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@pbstwi">
-<meta name="twitter:title" content="بلاندر">
+<meta name="twitter:title" content="بلاندر؛ تاریخ ایران و جهان">
 <meta name="twitter:description" content="وب‌سایت بلاندر با کنجکاوی در تاریخ ایران و جهان شما رو با خودش همراه می‌کنه.">
 <meta name="twitter:image" content="{{ og_img | escape }}">
 <noscript>
@@ -68,7 +68,7 @@ layout: null
 (()=>{try{const s=localStorage.getItem('theme');const mq=window.matchMedia('(prefers-color-scheme: dark)');const t=(s==='dark'||s==='light')?s:(mq.matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);const m=document.createElement('meta');m.name='theme-color';m.id='themeColorMeta';m.content=t==='dark'?'#131314':'#ffffff';document.head.appendChild(m);}catch{}})();
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","@id":"https://blunder.ir/#website","url":"https://blunder.ir/","name":"بلاندر","description":"وب‌سایت بلاندر با کنجکاوی در تاریخ ایران و جهان شما رو با خودش همراه می‌کنه. مقالات دست اول تحلیلی از مشاهیر و کشورهای جهان.","inLanguage":"fa-IR"{%- if lp_pub_iso != '' -%},"datePublished":{{ lp_pub_iso | jsonify }},"dateModified":{{ lp_mod_iso | jsonify }}{%- endif -%},"primaryImageOfPage":{"@type":"ImageObject","url":{{ og_img | jsonify }}},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://blunder.ir/search?q={search_term_string}"},"query-input":"required name=search_term_string"},"publisher":{"@type":"Organization","@id":"https://blunder.ir/#organization","name":"بلاندر","url":"https://blunder.ir/","logo":{"@type":"ImageObject","url":"https://blunder.ir/logo.png"},"sameAs":["https://www.facebook.com/ehsanchehri/","https://www.youtube.com/@endchess","https://www.instagram.com/ehsanchehri","https://x.com/pbstwi","https://www.linkedin.com/in/ehsanchehri","https://t.me/s/linkedulist","https://www.pinterest.com/ehsanchehri/"]},"mainEntity":{"@type":"ItemList","name":"مقالات بلاندر","numberOfItems":{{ site.posts.size }},"itemListElement":[{%- for post in site.posts limit:20 -%}{"@type":"ListItem","position":{{ forloop.index }},"url":"https://blunder.ir{{ post.url }}","name":{{ post.title | jsonify | replace: '</', '<\/' }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]}}
+{"@context":"https://schema.org","@type":"WebSite","@id":"https://blunder.ir/#website","url":"https://blunder.ir/","name":"بلاندر","description":"وب‌سایت بلاندر برای کنجکاوی در تاریخ ایران و جهان، مشاهیر و تاریخ کشورها شما رو با خودش همراه می‌کنه","inLanguage":"fa-IR"{%- if lp_pub_iso != '' -%},"datePublished":{{ lp_pub_iso | jsonify }},"dateModified":{{ lp_mod_iso | jsonify }}{%- endif -%},"primaryImageOfPage":{"@type":"ImageObject","url":{{ og_img | jsonify }}},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://blunder.ir/search?q={search_term_string}"},"query-input":"required name=search_term_string"},"publisher":{"@type":"Organization","@id":"https://blunder.ir/#organization","name":"بلاندر","url":"https://blunder.ir/","logo":{"@type":"ImageObject","url":"https://blunder.ir/logo.png"},"sameAs":["https://www.facebook.com/ehsanchehri/","https://www.youtube.com/@endchess","https://www.instagram.com/ehsanchehri","https://x.com/pbstwi","https://www.linkedin.com/in/ehsanchehri","https://t.me/s/linkedulist","https://www.pinterest.com/ehsanchehri/"]},"mainEntity":{"@type":"ItemList","name":"مقالات بلاندر","numberOfItems":{{ site.posts.size }},"itemListElement":[{%- for post in site.posts limit:20 -%}{"@type":"ListItem","position":{{ forloop.index }},"url":"https://blunder.ir{{ post.url }}","name":{{ post.title | jsonify | replace: '</', '<\/' }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]}}
 </script>
 <style>
 *,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
